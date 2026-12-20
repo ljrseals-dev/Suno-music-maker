@@ -187,8 +187,8 @@ def main() -> int:
     resume.add_argument("--output", required=True)
     resume.add_argument("--rhythm-model")
     resume.add_argument("--duration-model")
-    resume.add_argument("--harmonic-substitution-probability", type=float, default=0.0)
-    resume.add_argument("--enable-voice-leading", action="store_true")
+    resume.add_argument("--harmonic-substitution-probability", type=float)
+    resume.add_argument("--enable-voice-leading", action="store_true", default=None)
     inspect_state = compose_sub.add_parser("inspect-state", help="inspect a composition checkpoint without exposing RNG internals")
     inspect_state.add_argument("--state", required=True)
     for command_name in ("progression", "melody", "bass", "drums", "arrangement"):
@@ -269,11 +269,21 @@ def main() -> int:
                 parser.error("--segments and --segment-bars must produce between 1 and 512 bars")
             rhythm_model = RhythmModel.load(args.rhythm_model) if args.rhythm_model else None
             duration_model = DurationModel.load(args.duration_model) if args.duration_model else None
+            harmonic_probability = (
+                args.harmonic_substitution_probability
+                if args.harmonic_substitution_probability is not None
+                else state.arrangement_state.get("harmonic_substitution_probability", 0.0)
+            )
+            voice_leading = (
+                args.enable_voice_leading
+                if args.enable_voice_leading is not None
+                else state.arrangement_state.get("enable_voice_leading", False)
+            )
             engine = ContinuousComposer.resume_from_checkpoint(
                 config, args.state, segment_bars=args.segment_bars,
                 rhythm_model=rhythm_model, duration_model=duration_model,
-                harmonic_substitution_probability=args.harmonic_substitution_probability,
-                enable_voice_leading=args.enable_voice_leading)
+                harmonic_substitution_probability=harmonic_probability,
+                enable_voice_leading=voice_leading)
             song = engine.generate_finite(args.segments * args.segment_bars)
             output = write_midi(song, args.output)
             engine.checkpoint(args.state)
