@@ -1,4 +1,5 @@
 import random
+import struct
 import tempfile
 import unittest
 from pathlib import Path
@@ -80,6 +81,20 @@ class MarkovCompositionTests(unittest.TestCase):
                                pitch_model=loaded_pitch,interval_model=loaded_interval).generate()
             self.assertEqual(set(generated.provenance["model_hashes"]),{"pitch","interval"})
             self.assertGreater(sum(len(t.notes) for t in generated.tracks),0)
+
+    def test_zero_velocity_note_on_closes_overlapping_notes(self):
+        events=(b"\\x00\\x90\\x3c\\x5a" + b"\\x00\\x90\\x3c\\x50" +
+                b"\\x83\\x60\\x90\\x3c\\x00" + b"\\x83\\x60\\x80\\x3c\\x00" +
+                b"\\x00\\xff\\x2f\\x00")
+        midi=(b"MThd"+struct.pack(">IHHH",6,0,1,480)+
+              b"MTrk"+struct.pack(">I",len(events))+events)
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/"overlap.mid"
+            path.write_bytes(midi)
+            parsed=read_midi(path)
+            notes=midi_notes(parsed)[0].notes
+            self.assertEqual([n.duration for n in notes],[480,960])
+            self.assertEqual([n.velocity for n in notes],[90,80])
 
     def test_song_metrics_are_descriptive(self):
         song=Composer(CompositionConfig(bars=8,seed=9)).generate()
