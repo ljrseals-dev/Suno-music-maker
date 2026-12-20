@@ -5,7 +5,7 @@ from .core import (
     TempoEvent, TimeSignatureEvent, Track, evaluate_song, midi_to_hz,
     parse_key, scale_pitches,
 )
-from .midi import MidiFile, midi_notes, read_midi, validate_midi, write_midi
+from .continuous import CompositionSegment, ContinuousComposer\nfrom .midi import MidiFile, midi_notes, read_midi, validate_midi, write_midi
 from .state import CompositionState
 from .timing import (
     BeatPosition, BarPosition, MusicalDuration, TempoChange, TempoMap,
@@ -17,7 +17,7 @@ __all__ = [
     "CHORDS", "MODES", "TICKS_PER_QUARTER", "ChordEvent", "CompositionConfig",
     "Composer", "MarkovModel", "MidiFile", "NoteEvent", "ProgramEvent",
     "Section", "Song", "TempoEvent", "TimeSignatureEvent", "Track",
-    "CompositionState", "Tick", "BeatPosition", "BarPosition", "MusicalDuration",
+    "CompositionState", "CompositionSegment", "ContinuousComposer", "Tick", "BeatPosition", "BarPosition", "MusicalDuration",
     "TickRange", "TempoChange", "TempoMap", "TimeSignatureChange", "TimeSignatureMap",
     "evaluate_song", "ingest_midi_directory", "midi_notes", "midi_to_hz",
     "parse_key", "read_midi", "scale_pitches", "train_interval_model",
