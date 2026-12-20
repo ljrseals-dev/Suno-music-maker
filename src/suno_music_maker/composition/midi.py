@@ -106,7 +106,7 @@ def read_midi(path: str | Path) -> MidiFile:
             command=status&0xF0; channel=status&0x0F
             width=1 if command in (0xC0,0xD0) else 2
             if pos+width>len(payload): raise ValueError("truncated channel event")
-            if payload[pos]<0x80 or (width==2 and payload[pos+1]<0x80):
+            if payload[pos]>=0x80 or (width==2 and payload[pos+1]>=0x80):
                 raise ValueError(f"invalid MIDI data byte at offset {pos}: {payload[pos:pos+width].hex()} (status=0x{status:02x}, running={running})")
             a=payload[pos]; b=payload[pos+1] if width==2 else 0; pos+=width
             if command==0x90 and b>0:
