@@ -13,9 +13,9 @@ import random
 from typing import Iterable, Sequence
 
 from .core import (
-    CHORDS, TICKS_PER_QUARTER, ChordEvent, CompositionConfig, Composer,
+    CHORDS, MODES, TICKS_PER_QUARTER, ChordEvent, CompositionConfig, Composer,
     MarkovModel, NoteEvent, Section, Song, TempoEvent, TimeSignatureEvent,
-    Track,
+    Track, parse_key, scale_pitches,
 )
 from .state import CompositionState
 from .intelligence import (DurationModel, RhythmModel, optimize_voice_leading, substitute_chord)
@@ -211,10 +211,7 @@ class ContinuousComposer:
             if (self.c13_context.current_tick != self.state.current_tick
                     or self.c13_context.current_bar != self.state.current_bar):
                 raise ValueError("checkpoint C13 context position does not match composition state")
-        self.scale = __import__("suno_music_maker.composition.core", fromlist=["scale_pitches"]).scale_pitches(
-            __import__("suno_music_maker.composition.core", fromlist=["parse_key"]).parse_key(self.state.current_key),
-            self.state.current_mode,
-        )
+        self.scale = scale_pitches(parse_key(self.state.current_key), self.state.current_mode)
         self.state.arrangement_state["modulation_schedule"] = list(self.modulation_schedule)
         self.state.arrangement_state["c13_context"] = self.c13_context.to_dict()
 
@@ -227,7 +224,6 @@ class ContinuousComposer:
                     desired_tension=item["desired_tension"], decision_seed=item["decision_seed"],
                 )
                 self.modulation_engine.apply(self.c13_context, event)
-                from .core import parse_key, scale_pitches
                 self.state.current_key = event.destination_key
                 self.state.current_mode = event.destination_mode
                 self.scale = scale_pitches(parse_key(self.state.current_key), self.state.current_mode)
@@ -301,11 +297,12 @@ class ContinuousComposer:
                     root_pc, quality = candidate_root, candidate_quality
                     substitution = rule
                     break
+        source_quality = quality
         if substitution:
             history = self.state.arrangement_state.setdefault("harmonic_substitution_history", [])
             history.append({
                 "tick": start, "section": section, "degree": degree,
-                "source_root_pc": scale_degree, "source_quality": self.root._quality(degree),
+                "source_root_pc": scale_degree, "source_quality": source_quality,
                 "result_root_pc": root_pc, "result_quality": quality, "rule": substitution,
             })
             del history[:-256]
@@ -491,6 +488,7 @@ class ContinuousComposer:
         duration_model: DurationModel | None = None,
         harmonic_substitution_probability: float = 0.0,
         enable_voice_leading: bool = False,
+        modulation_schedule: Sequence[dict] = (),
     ) -> "ContinuousComposer":
         state = CompositionState.load_state(path)
         return cls(config, segment_bars=segment_bars,
