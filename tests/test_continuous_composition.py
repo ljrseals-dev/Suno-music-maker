@@ -74,6 +74,61 @@ class ContinuousCompositionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ContinuousComposer(self.config(), max_events_per_segment=0)
 
+    def test_c13_substitutions_change_generated_harmony_and_are_reported(self):
+        composer = ContinuousComposer(
+            self.config(), segment_bars=8,
+            harmonic_substitution_probability=1.0,
+            enable_voice_leading=True,
+        )
+        song = composer.generate_finite(32)
+        history = composer.state.arrangement_state["harmonic_substitution_history"]
+        self.assertGreater(len(history), 0)
+        self.assertTrue(all(item["rule"] for item in history))
+        self.assertTrue(any(
+            (chord.root_pc, chord.quality) !=
+            (item["source_root_pc"], item["source_quality"])
+            for chord, item in zip(song.chords, history)
+        ))
+        self.assertIn("last_piano_voicing", composer.state.instrument_states)
+        self.assertTrue(song.provenance["voice_leading_optimization"])
+        self.assertEqual(len(song.provenance["harmonic_substitution_history"]), len(history))
+
+    def test_c13_harmony_and_voice_leading_checkpoint_resume_is_exact(self):
+        config = self.config()
+        options = {
+            "segment_bars": 8,
+            "harmonic_substitution_probability": 0.7,
+            "enable_voice_leading": True,
+        }
+        expected_engine = ContinuousComposer(config, **options)
+        expected = [expected_engine.generate_segment() for _ in range(8)]
+        first = ContinuousComposer(config, **options)
+        actual = [first.generate_segment() for _ in range(4)]
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "c13-state.json"
+            first.checkpoint(str(path))
+            resumed = ContinuousComposer.resume_from_checkpoint(
+                config, str(path), **options
+            )
+            actual.extend(resumed.generate_segment() for _ in range(4))
+        self.assertEqual(
+            [part.event_fingerprint() for part in actual],
+            [part.event_fingerprint() for part in expected],
+        )
+        self.assertEqual(
+            resumed.state.arrangement_state["harmonic_substitution_history"],
+            expected_engine.state.arrangement_state["harmonic_substitution_history"],
+        )
+        self.assertEqual(resumed.state.rng_state, expected_engine.state.rng_state)
+
+    def test_c13_harmonic_options_are_validated(self):
+        with self.assertRaises(ValueError):
+            ContinuousComposer(self.config(), harmonic_substitution_probability=1.1)
+        with self.assertRaises(ValueError):
+            ContinuousComposer(self.config(), harmonic_substitution_probability=True)
+        with self.assertRaises(ValueError):
+            ContinuousComposer(self.config(), enable_voice_leading=1)
+
 
 if __name__ == "__main__":
     unittest.main()
