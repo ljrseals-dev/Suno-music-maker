@@ -332,12 +332,20 @@ class Composer:
         return tuple(sections)
     def _quality(self, degree: int) -> str:
         c=self.config
-        if c.mode in ("natural_minor","harmonic_minor","melodic_minor"):
+        minor = c.mode in ("natural_minor","harmonic_minor","melodic_minor","dorian","phrygian","locrian")
+        if c.style == "pop":
+            choices=("min","dim","maj","min","maj","maj","dim") if minor else ("maj","min","min","maj","maj","min","dim")
+        elif c.style == "ambient":
+            choices=("min9","sus2","maj9","sus4","min9","maj9","sus2")
+        elif c.style == "jazz":
+            choices=("min9","9","maj9","13","min9","maj9","m7b5")
+        elif minor:
             choices=("min7","min9","maj7","7","min7","maj9","m7b5")
         else:
             choices=("maj7","min7","min7","maj7","7","min7","m7b5")
         if c.harmonic_complexity < .3:
-            choices=tuple("min" if q.startswith("min") else "maj" if q in ("maj7","maj9") else q for q in choices)
+            choices=tuple("min" if q.startswith("min") else "maj" if q.startswith("maj") else q
+                          for q in choices)
         return choices[degree % 7]
     def _progression(self, section: Section, rng: random.Random) -> list[ChordEvent]:
         c=self.config; tpb=c.ticks_per_bar
@@ -378,8 +386,11 @@ class Composer:
             for step in range(c.numerator*2):
                 if rng.random()>min(.95,section.density*c.melody_density*1.8): continue
                 start=chord.start+step*grid
+                if step % 2 and c.style in ("neo_soul","rnb","jazz") and rng.random()<c.syncopation*.35:
+                    start += grid//4
                 tones=[(chord.root_pc+x)%12 for x in CHORDS[chord.quality]]
-                pool=tones if rng.random()<.72 else list(self.scale)
+                chord_bias={"neo_soul":.78,"rnb":.72,"soul":.68,"jazz":.74,"pop":.58,"ambient":.62}[c.style]
+                pool=tones if rng.random()<chord_bias else list(self.scale)
                 target=rng.choice(pool)
                 candidates=[p for p in range(60,85) if p%12==target and abs(p-last)<=7]
                 if not candidates: candidates=[p for p in range(60,85) if p%12==target]
@@ -397,7 +408,12 @@ class Composer:
             fifth= root+7
             beat=TICKS_PER_QUARTER*4//c.denominator
             positions=[0,2*beat]
-            if c.syncopation>.6: positions=[0,beat+beat//2,2*beat,3*beat+beat//2]
+            if c.style in ("neo_soul","rnb") and c.syncopation>.35:
+                positions=[0,beat+beat//2,2*beat,3*beat+beat//2]
+            elif c.style=="jazz":
+                positions=[i*beat for i in range(c.numerator)]
+            elif c.style=="ambient":
+                positions=[0]
             for i,pos in enumerate(positions):
                 pitch=root if i%2==0 else fifth
                 start=chord.start+min(pos,tpb-1)
@@ -412,13 +428,15 @@ class Composer:
                 base=bar*tpb
                 for beat_index in range(c.numerator):
                     pos=beat_index*beat
-                    if beat_index==0 or (beat_index%2==0 and rng.random()<.55):
+                    kick_probability={"neo_soul":.62,"rnb":.58,"soul":.52,"jazz":.48,"pop":.72,"ambient":.25}[c.style]
+                    if beat_index==0 or (beat_index%2==0 and rng.random()<kick_probability):
                         notes.append(NoteEvent(base+pos,beat//2,36,92+rng.randint(-10,8),9,"drums",section=section.name))
-                    if beat_index in (1,3) and c.numerator==4:
+                    if (beat_index in (1,3) and c.numerator==4) or (c.style=="jazz" and beat_index%2==1):
                         notes.append(NoteEvent(base+pos,beat//2,38,80+rng.randint(-8,8),9,"drums",section=section.name))
                 subdivision=beat//2
+                hat_density={"neo_soul":.95,"rnb":.88,"soul":.72,"jazz":.82,"pop":.78,"ambient":.38}[c.style]
                 for index in range(c.numerator*2):
-                    if rng.random()<(.95 if section.density>.5 else .65):
+                    if rng.random()<hat_density*(1.0 if section.density>.5 else .72):
                         shift=round(subdivision*c.swing) if index%2 else 0
                         start=base+index*subdivision+shift
                         if start<base+tpb:
