@@ -15,7 +15,8 @@ from .compiler import compile_prompt
 from .model_registry import load_registry, verify_model_file
 from .models import ProjectSpec
 from .toolchains import discover_toolchains
-from .music_analysis import (analyze_music, estimate_tempo, track_beats, estimate_key,\n                             track_pitch, extract_notes)
+from .music_analysis import (analyze_music, estimate_tempo, track_beats, estimate_key,
+                             track_pitch, extract_notes)
 
 
 def _json(data: object) -> None:
