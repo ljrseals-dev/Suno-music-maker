@@ -81,8 +81,8 @@ jobs:
           suno-music-maker music notes /tmp/smm-tone.wav --frame-size 1024 --hop-size 256 > /tmp/smm-notes.json
           suno-music-maker music chords /tmp/smm-tone.wav > /tmp/smm-chords.json
           suno-music-maker music melody /tmp/smm-tone.wav --frame-size 1024 --hop-size 256 > /tmp/smm-melody.json
-          suno-music-maker music features /tmp/smm-tone.wav --frame-size 1024 --hop-size 256 > /tmp/smm-features.json
-          suno-music-maker music structure /tmp/smm-tone.wav --frame-size 1024 --hop-size 256 > /tmp/smm-structure.json
+          suno-music-maker music features /tmp/smm-tone.wav > /tmp/smm-features.json
+          suno-music-maker music structure /tmp/smm-tone.wav > /tmp/smm-structure.json
           suno-music-maker music similarity /tmp/smm-tone.wav /tmp/smm-tone.wav > /tmp/smm-similarity.json
           python - <<'PY'
           import json
