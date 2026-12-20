@@ -12,7 +12,7 @@ suno-music-maker music tempo input.wav --min-bpm 50 --max-bpm 200
 suno-music-maker music beats input.wav
 suno-music-maker music key input.wav
 suno-music-maker music pitch input.wav --frame-size 2048 --hop-size 512
-suno-music-maker music notes input.wav
+suno-music-maker music notes input.wav\nsuno-music-maker music chords input.wav\nsuno-music-maker music melody input.wav\nsuno-music-maker music structure input.wav\nsuno-music-maker music features input.wav\nsuno-music-maker music similarity reference.wav target.wav
 ```
 
 Commands emit JSON with algorithm identity, parameters/provenance and limitations.
@@ -38,7 +38,7 @@ can make octave errors on harmonic-rich audio, and is not polyphonic transcripti
 Note boundaries are quantized to analysis frames; velocity is left unset because no
 calibrated amplitude-to-MIDI mapping is defined.
 
-The beat grid is uniform and does not infer downbeats, meter or expressive timing.
+Chord labels are nearest-template hypotheses; inversions are not distinguished and bass notes are not estimated. Melody analysis follows the monophonic pitch tracker. Feature vectors are signal descriptors. Section analysis uses fixed four-second chroma windows and recurrence; it does not calculate a full self-similarity matrix or infer formal labels. Similarity is aggregate chroma cosine and ignores timing, arrangement, timbre and production.\n\nThe beat grid is uniform and does not infer downbeats, meter or expressive timing.
 Instrument, genre and tag classification, learned embeddings, chord transcription,
 polyphonic note transcription, section labelling and model-based predictions are not
 implemented by this baseline. No MusicNN checkpoint is loaded. The registry's MusicNN
