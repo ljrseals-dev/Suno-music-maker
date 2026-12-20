@@ -312,11 +312,19 @@ class CompositionConfig:
 
 class Composer:
     """Hierarchical, deterministic symbolic song composer."""
-    def __init__(self, config: CompositionConfig):
+    def __init__(self, config: CompositionConfig, *, pitch_model: MarkovModel | None = None,
+                 interval_model: MarkovModel | None = None):
         self.config=config
         self.root=parse_key(config.key)
         self.scale=scale_pitches(self.root,config.mode)
         self._rng=random.Random(config.seed)
+        self.pitch_model=pitch_model
+        self.interval_model=interval_model
+        self.model_hashes={}
+        for label,model in (("pitch",pitch_model),("interval",interval_model)):
+            if model is not None:
+                raw=json.dumps(model.to_dict(),sort_keys=True,separators=(",",":")).encode("utf-8")
+                self.model_hashes[label]=hashlib.sha256(raw).hexdigest()
     def _sections(self) -> tuple[Section,...]:
         c=self.config
         templates=[("intro",4,.25,.30),("verse",8,.48,.45),("chorus",8,.88,.72),
@@ -378,7 +386,7 @@ class Composer:
         return tuple(chosen or candidates[:3])
     def _generate_melody(self, chords: Sequence[ChordEvent], sections: Sequence[Section], rng: random.Random) -> tuple[NoteEvent,...]:
         c=self.config; tpb=c.ticks_per_bar; beat= TICKS_PER_QUARTER*4//c.denominator
-        notes=[]; last=72; motif=[]
+        notes=[]; last=72; motif=[]; history_pitches=[last]; history_intervals=[]
         for chord in chords:
             section=next(s for s in sections if s.name==chord.section and s.start_bar*tpb <= chord.start < (s.start_bar+s.bars)*tpb)
             steps= max(1, round(c.numerator*2*c.melody_density))
@@ -395,11 +403,21 @@ class Composer:
                 candidates=[p for p in range(60,85) if p%12==target and abs(p-last)<=7]
                 if not candidates: candidates=[p for p in range(60,85) if p%12==target]
                 pitch=min(candidates,key=lambda p:abs(p-last))
+                if self.interval_model is not None:
+                    sampled_interval=self.interval_model.sample(history_intervals,rng)
+                    proposed=last+sampled_interval if isinstance(sampled_interval,int) else last
+                    if -12 <= sampled_interval <= 12 and proposed in candidates:
+                        pitch=proposed
+                elif self.pitch_model is not None:
+                    sampled_pitch=self.pitch_model.sample(history_pitches,rng)
+                    if isinstance(sampled_pitch,int) and sampled_pitch in candidates:
+                        pitch=sampled_pitch
                 duration=max(60,grid*rng.choice((1,1,2)))
                 if start+duration>chord.start+chord.duration: duration=chord.start+chord.duration-start
                 velocity=max(48,min(112,78+round(section.energy*20)+rng.randint(-7,7)))
                 notes.append(NoteEvent(start,duration,pitch,velocity,0,"lead",section=section.name))
-                motif.append(pitch); last=pitch
+                motif.append(pitch); history_intervals.append(pitch-last)
+                history_pitches.append(pitch); last=pitch
         return tuple(notes)
     def _generate_bass(self, chords: Sequence[ChordEvent], rng: random.Random) -> tuple[NoteEvent,...]:
         c=self.config; tpb=c.ticks_per_bar; notes=[]
@@ -466,8 +484,11 @@ class Composer:
         )
         provenance={"engine":"Suno Music Maker symbolic composer","engine_version":ENGINE_VERSION,
                     "schema_version":SCHEMA_VERSION,"seed":c.seed,"style":c.style,
-                    "parameters":asdict(c),"model_ids":["builtin-functional-harmony-v1","builtin-groove-v1"],
-                    "source_corpus":[],"generated_at_utc":datetime.now(timezone.utc).isoformat(),
+                    "parameters":asdict(c),
+                    "model_ids":["builtin-functional-harmony-v1","builtin-groove-v1"]+
+                        (["corpus-pitch-markov-v1"] if self.pitch_model is not None else [])+
+                        (["corpus-interval-markov-v1"] if self.interval_model is not None else []),
+                    "model_hashes":dict(self.model_hashes),"source_corpus":[],"generated_at_utc":datetime.now(timezone.utc).isoformat(),
                     "note":"Built-in procedural models; no external corpus or trained model was used."}
         return Song("Generated composition",TICKS_PER_QUARTER,
                     (TempoEvent(0,c.tempo),),

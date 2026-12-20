@@ -124,6 +124,8 @@ def main() -> int:
     generate.add_argument("--syncopation", type=float, default=.55)
     generate.add_argument("--harmonic-complexity", type=float, default=.65)
     generate.add_argument("--melody-density", type=float, default=.55)
+    generate.add_argument("--pitch-model")
+    generate.add_argument("--interval-model")
     generate.add_argument("--output", required=True)
     evaluate = compose_sub.add_parser("evaluate", help="inspect MIDI structure and compute descriptive metrics")
     evaluate.add_argument("--input", required=True)
@@ -150,7 +152,9 @@ def main() -> int:
                 style=args.style, seed=args.seed, numerator=numerator, denominator=denominator,
                 swing=args.swing, syncopation=args.syncopation,
                 harmonic_complexity=args.harmonic_complexity, melody_density=args.melody_density)
-            song = Composer(config).generate()
+            pitch_model = load_model(args.pitch_model) if args.pitch_model else None
+            interval_model = load_model(args.interval_model) if args.interval_model else None
+            song = Composer(config, pitch_model=pitch_model, interval_model=interval_model).generate()
             output = write_midi(song, args.output)
             validation = validate_midi(output, expected_tracks=len(song.tracks))
             _json({"output": str(output), "song_sha256": song.digest(),

@@ -47,6 +47,15 @@ class MarkovCompositionTests(unittest.TestCase):
             self.assertEqual(parsed.ticks_per_quarter,960)
             self.assertEqual(len(midi_notes(parsed)),4)
             with self.assertRaises(FileExistsError): write_midi(song,path)
+    def test_corpus_models_condition_generation_and_record_hashes(self):
+        pitch=MarkovModel(1,.1).train([[72,74,76,74,72,71,72]])
+        intervals=MarkovModel(1,.1).train([[2,2,-2,-2,-1,1]])
+        song=Composer(CompositionConfig(bars=12,seed=21),
+                      pitch_model=pitch,interval_model=intervals).generate()
+        self.assertIn("pitch",song.provenance["model_hashes"])
+        self.assertIn("interval",song.provenance["model_hashes"])
+        self.assertIn("corpus-interval-markov-v1",song.provenance["model_ids"])
+
     def test_song_metrics_are_descriptive(self):
         song=Composer(CompositionConfig(bars=8,seed=9)).generate()
         report=evaluate_song(song)
