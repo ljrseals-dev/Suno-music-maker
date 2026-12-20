@@ -172,6 +172,8 @@ def main() -> int:
     continuous.add_argument("--segment-bars", type=int, default=8)
     continuous.add_argument("--segments", type=int, default=1)
     continuous.add_argument("--max-events-per-segment", type=int, default=100000)
+    continuous.add_argument("--rhythm-model")
+    continuous.add_argument("--duration-model")
     continuous.add_argument("--state")
     continuous.add_argument("--output", required=True)
     checkpoint = compose_sub.add_parser("checkpoint", help="validate and atomically rewrite a composition checkpoint")
@@ -181,6 +183,8 @@ def main() -> int:
     resume.add_argument("--segments", type=int, default=16)
     resume.add_argument("--segment-bars", type=int, default=8)
     resume.add_argument("--output", required=True)
+    resume.add_argument("--rhythm-model")
+    resume.add_argument("--duration-model")
     inspect_state = compose_sub.add_parser("inspect-state", help="inspect a composition checkpoint without exposing RNG internals")
     inspect_state.add_argument("--state", required=True)
     for command_name in ("progression", "melody", "bass", "drums", "arrangement"):
@@ -212,9 +216,12 @@ def main() -> int:
                 bars=args.segments * args.segment_bars, tempo=args.tempo, key=args.key,
                 mode=args.mode, style=args.style, seed=args.seed, numerator=numerator,
                 denominator=denominator)
+            rhythm_model = RhythmModel.load(args.rhythm_model) if args.rhythm_model else None
+            duration_model = DurationModel.load(args.duration_model) if args.duration_model else None
             engine = ContinuousComposer(
                 config, segment_bars=args.segment_bars,
-                max_events_per_segment=args.max_events_per_segment)
+                max_events_per_segment=args.max_events_per_segment,
+                rhythm_model=rhythm_model, duration_model=duration_model)
             song = engine.generate_finite(args.segments * args.segment_bars)
             output = write_midi(song, args.output)
             state_path = args.state or (args.output + ".state.json")
@@ -254,8 +261,11 @@ def main() -> int:
                 parser.error(f"checkpoint configuration is invalid: {exc}")
             if args.segments < 1 or args.segment_bars < 1 or args.segments * args.segment_bars > 512:
                 parser.error("--segments and --segment-bars must produce between 1 and 512 bars")
+            rhythm_model = RhythmModel.load(args.rhythm_model) if args.rhythm_model else None
+            duration_model = DurationModel.load(args.duration_model) if args.duration_model else None
             engine = ContinuousComposer.resume_from_checkpoint(
-                config, args.state, segment_bars=args.segment_bars)
+                config, args.state, segment_bars=args.segment_bars,
+                rhythm_model=rhythm_model, duration_model=duration_model)
             song = engine.generate_finite(args.segments * args.segment_bars)
             output = write_midi(song, args.output)
             engine.checkpoint(args.state)
