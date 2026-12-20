@@ -19,6 +19,7 @@ from .intelligence import (
     substitute_chord, transform_motif,
 )
 from .training_intelligence import train_duration_model, train_rhythm_model
+from .c13 import (C13CompositionContext, GlobalEventScheduler, GroovePattern, InstrumentModelBinding, ScheduledEvent)
 
 __all__ = [
     "CHORDS", "MODES", "TICKS_PER_QUARTER", "ChordEvent", "CompositionConfig",
@@ -33,4 +34,6 @@ __all__ = [
     "chord_pitch_classes", "evaluate_symbolic_events", "optimize_voice_leading",
     "plan_modulation", "substitute_chord", "transform_motif",
     "train_duration_model", "train_rhythm_model",
+    "C13CompositionContext", "GlobalEventScheduler", "GroovePattern",
+    "InstrumentModelBinding", "ScheduledEvent",
 ]
