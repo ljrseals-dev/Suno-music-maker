@@ -42,3 +42,23 @@ This commit does **not** yet connect the new context or scheduler to `Continuous
 5. Apply one shared groove to multiple tracks and quantify overlap.
 6. Persist motif IDs and transformations through the scheduler.
 7. Export, reopen and independently inspect 32-, 64-, 128- and 512-bar MIDI fixtures.
+
+## Second integration tranche — harmonic generation
+
+The continuous generator now accepts two opt-in C13 controls:
+
+- `harmonic_substitution_probability` selects from the existing C12 substitution rules during chord selection. Selected substitutions alter the emitted `ChordEvent`, and therefore affect the voicings, bass root and melody chord-tone vocabulary used for that bar.
+- `enable_voice_leading` invokes the existing dynamic-programming voicing optimizer against the previous chord and current chord. The selected voicing is used for piano, electric piano, guitar and pad note events.
+
+Both options are included in the composer configuration fingerprint when enabled. Substitution history is bounded to 256 entries, stored in JSON checkpoint state, and included in Song provenance. Legacy C11/C12 configuration digests remain unchanged when both C13 options are disabled. The resume CLI reads these options from checkpoint state unless explicitly overridden.
+
+CLI example:
+
+```bash
+suno-music-maker compose continuous --style neo_soul --tempo 82 --key C \\
+  --mode natural_minor --seed 20261220 --segment-bars 8 --segments 4 \\
+  --harmonic-substitution-probability 0.35 --enable-voice-leading \\
+  --output c13-harmony.mid
+```
+
+Focused tests were added for generated substitution history, enabled voice-leading state, invalid option rejection, and exact checkpoint continuation with both options enabled. These tests are committed but remain NOT RUN until CI reports a result for the latest head.
