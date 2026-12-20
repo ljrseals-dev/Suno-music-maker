@@ -85,6 +85,30 @@ class MusicAnalysisTests(unittest.TestCase):
         self.assertIn("uniform", report["algorithm"])
         self.assertIsNone(report["confidence"])
 
+    def test_chord_template_and_melody_contour(self):
+        chord = tone(16000, 1.5, (261.63, 329.63, 392.0))
+        report = estimate_chords(chord, frame_size=4096, hop_size=2048)
+        self.assertTrue(report["chords"])
+        self.assertIn(report["chords"][0]["quality"], ("major", "minor", "diminished", "augmented", "sus2", "sus4", "dominant7", "major7", "minor7"))
+        melody = analyze_melody(tone(8000, 1.0, (440.0,)), frame_size=1024, hop_size=256)
+        self.assertTrue(melody["notes"])
+        self.assertIn("intervals", melody)
+
+    def test_audio_features_and_chroma_similarity(self):
+        audio = tone(8000, 1.0, (440.0,))
+        report = audio_features(audio, frame_size=1024, hop_size=256)
+        self.assertTrue(report["frames"])
+        self.assertGreater(report["mean_spectral_centroid_hz"], 0)
+        similarity = compare_audio_features(audio, audio)
+        self.assertAlmostEqual(similarity["similarity_score"], 1.0, places=6)
+
+    def test_structure_analysis_uses_neutral_labels(self):
+        audio = tone(8000, 8.0, (440.0,))
+        report = analyze_structure(audio, frame_size=1024, hop_size=512)
+        self.assertTrue(report["section_windows"])
+        self.assertEqual(report["section_windows"][0]["label"], "unclassified_section")
+        self.assertIn("repeated_windows", report)
+
     def test_short_input_and_bad_parameters_rejected(self):
         short = AudioBuffer(8000, 1, (0.0,) * 7)
         with self.assertRaises(ValueError):
