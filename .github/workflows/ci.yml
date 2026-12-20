@@ -3,7 +3,7 @@ on:
   push:
     branches: ["main", "suno-music-maker/**"]
   pull_request:
-    branches: ["main"]
+    branches: ["main", "suno-music-maker/smm-02-r2-c12-musical-intelligence"]
   workflow_dispatch:
 
 permissions:

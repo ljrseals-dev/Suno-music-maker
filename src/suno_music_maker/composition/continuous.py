@@ -18,7 +18,7 @@ from .core import (
     Track,
 )
 from .state import CompositionState
-from .intelligence import DurationModel, RhythmModel
+from .intelligence import (DurationModel, RhythmModel, optimize_voice_leading, substitute_chord)
 
 _SECTION_BARS = {
     "intro": 4, "verse": 8, "pre_chorus": 4, "chorus": 8,
@@ -67,6 +67,8 @@ class ContinuousComposer:
         max_events_per_segment: int = 100_000,
         rhythm_model: RhythmModel | None = None,
         duration_model: DurationModel | None = None,
+        harmonic_substitution_probability: float = 0.0,
+        enable_voice_leading: bool = False,
         state: CompositionState | None = None,
     ) -> None:
         if isinstance(segment_bars, bool) or not isinstance(segment_bars, int) or not 1 <= segment_bars <= 256:
@@ -79,6 +81,14 @@ class ContinuousComposer:
         self.ticks_per_bar = config.ticks_per_bar
         self.rhythm_model = rhythm_model
         self.duration_model = duration_model
+        if (isinstance(harmonic_substitution_probability, bool)
+                or not isinstance(harmonic_substitution_probability, (int, float))
+                or not 0.0 <= float(harmonic_substitution_probability) <= 1.0):
+            raise ValueError("harmonic_substitution_probability must be in [0, 1]")
+        if not isinstance(enable_voice_leading, bool):
+            raise ValueError("enable_voice_leading must be boolean")
+        self.harmonic_substitution_probability = float(harmonic_substitution_probability)
+        self.enable_voice_leading = enable_voice_leading
         if rhythm_model is not None and rhythm_model.tokenizer.bar_ticks != self.ticks_per_bar:
             raise ValueError("rhythm model bar_ticks must match the composition time signature")
         self.model_fingerprints = {
@@ -100,11 +110,18 @@ class ContinuousComposer:
         ])
         self.rng = random.Random(config.seed)
         config_payload = asdict(config)
-        if rhythm_model is None and duration_model is None:
-            # Preserve the exact C11 digest for backwards-compatible restores.
-            digest_payload = config_payload
+        if self.harmonic_substitution_probability == 0.0 and not self.enable_voice_leading:
+            # Preserve exact legacy digests when no C13 harmonic behavior is enabled.
+            digest_payload = (config_payload if rhythm_model is None and duration_model is None
+                              else {"config": config_payload, "models": self.model_fingerprints})
         else:
-            digest_payload = {"config": config_payload, "models": self.model_fingerprints}
+            digest_payload = {
+                "config": config_payload, "models": self.model_fingerprints,
+                "c13": {
+                    "harmonic_substitution_probability": self.harmonic_substitution_probability,
+                    "enable_voice_leading": self.enable_voice_leading,
+                },
+            }
         self._config_digest = hashlib.sha256(
             json.dumps(digest_payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
         ).hexdigest()
@@ -125,6 +142,9 @@ class ContinuousComposer:
                     "bars_generated": 0,
                     "rhythm_model_sha256": self.model_fingerprints["rhythm"],
                     "duration_model_sha256": self.model_fingerprints["duration"],
+                    "harmonic_substitution_probability": self.harmonic_substitution_probability,
+                    "enable_voice_leading": self.enable_voice_leading,
+                    "harmonic_substitution_history": [],
                 },
                 instrument_states={"last_lead": 72, "last_bass": 36, "motif_cursor": 0},
                 active_motifs=[],
@@ -185,6 +205,27 @@ class ContinuousComposer:
         scale_degree = self.scale[degree % len(self.scale)]
         root_pc = scale_degree
         quality = self.root._quality(degree)
+        substitution = None
+        if (self.harmonic_substitution_probability > 0.0
+                and self.rng.random() < self.harmonic_substitution_probability):
+            rules = (
+                "tritone", "secondary_dominant", "backdoor",
+                "diminished_passing", "modal_interchange", "chromatic_approach",
+            )
+            for rule in self.rng.sample(rules, len(rules)):
+                candidate_root, candidate_quality = substitute_chord(root_pc, quality, rule)
+                if candidate_quality in CHORDS:
+                    root_pc, quality = candidate_root, candidate_quality
+                    substitution = rule
+                    break
+        if substitution:
+            history = self.state.arrangement_state.setdefault("harmonic_substitution_history", [])
+            history.append({
+                "tick": start, "section": section, "degree": degree,
+                "source_root_pc": scale_degree, "source_quality": self.root._quality(degree),
+                "result_root_pc": root_pc, "result_quality": quality, "rule": substitution,
+            })
+            del history[:-256]
         symbol = ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")[root_pc] + quality
         chord = ChordEvent(start, self.ticks_per_bar, root_pc, quality, symbol, section)
         self.state.current_chord = {"degree": degree, "root_pc": root_pc, "quality": quality, "symbol": symbol}
@@ -201,6 +242,17 @@ class ContinuousComposer:
 
         # Piano / electric piano: stable chord voicing and syncopated comping.
         voicing = self.root._voice(chord, 48, 79)
+        if self.enable_voice_leading:
+            previous = self.state.arrangement_state.get("last_chord_for_voice_leading")
+            sequence = ([tuple(previous)] if isinstance(previous, list) and previous else [])
+            sequence.append((chord.root_pc, chord.quality))
+            optimized = optimize_voice_leading(sequence, low=48, high=79, max_leap=12)
+            if optimized:
+                voicing = optimized[-1]
+            self.state.arrangement_state["last_chord_for_voice_leading"] = [
+                chord.root_pc, chord.quality
+            ]
+            self.state.instrument_states["last_piano_voicing"] = list(voicing)
         for pitch in voicing:
             notes.append(NoteEvent(start, min(self.ticks_per_bar, beat * 2), pitch, 62 + round(energy * 24), channel["Piano"], "piano", section=section))
         if c.style in ("neo_soul", "rnb", "jazz"):
@@ -348,11 +400,15 @@ class ContinuousComposer:
         max_events_per_segment: int = 100_000,
         rhythm_model: RhythmModel | None = None,
         duration_model: DurationModel | None = None,
+        harmonic_substitution_probability: float = 0.0,
+        enable_voice_leading: bool = False,
     ) -> "ContinuousComposer":
         state = CompositionState.load_state(path)
         return cls(config, segment_bars=segment_bars,
                    max_events_per_segment=max_events_per_segment,
-                   rhythm_model=rhythm_model, duration_model=duration_model, state=state)
+                   rhythm_model=rhythm_model, duration_model=duration_model,
+                   harmonic_substitution_probability=harmonic_substitution_probability,
+                   enable_voice_leading=enable_voice_leading, state=state)
 
     def generate_finite(self, bars: int | None = None) -> Song:
         total = self.config.bars if bars is None else bars
@@ -397,6 +453,9 @@ class ContinuousComposer:
                 "rhythm_model_sha256": self.model_fingerprints["rhythm"],
                 "duration_model_sha256": self.model_fingerprints["duration"],
                 "model_fingerprints": dict(self.model_fingerprints),
+                "harmonic_substitution_probability": self.harmonic_substitution_probability,
+                "harmonic_substitution_history": list(self.state.arrangement_state.get("harmonic_substitution_history", [])),
+                "voice_leading_optimization": self.enable_voice_leading,
                 "config_sha256": self._config_digest,
                 "segments": len(segments),
                 "note": "Procedural Markov-conditioned symbolic generation; not a claim of trained artist imitation.",
