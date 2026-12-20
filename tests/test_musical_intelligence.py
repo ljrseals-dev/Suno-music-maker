@@ -95,6 +95,37 @@ class ContinuousModelIntegrationTests(unittest.TestCase):
         self.assertEqual(after.event_fingerprint(), expected[1].event_fingerprint())
         self.assertEqual(resumed.state.rng_state, uninterrupted.state.rng_state)
 
+    def test_128_bar_three_stage_checkpoint_continuation_matches(self):
+        config = CompositionConfig(
+            bars=128, tempo=82, key="C", mode="natural_minor",
+            style="neo_soul", seed=20261220,
+        )
+        uninterrupted = ContinuousComposer(config, segment_bars=128)
+        expected = uninterrupted.generate_segment(128)
+        staged = ContinuousComposer(config, segment_bars=32)
+        first = staged.generate_segment(32)
+        with tempfile.TemporaryDirectory() as temp:
+            checkpoint = Path(temp) / "state.json"
+            staged.checkpoint(checkpoint)
+            second_engine = ContinuousComposer.resume_from_checkpoint(
+                config, str(checkpoint), segment_bars=32,
+            )
+            second = second_engine.generate_segment(32)
+            second_engine.checkpoint(checkpoint)
+            third_engine = ContinuousComposer.resume_from_checkpoint(
+                config, str(checkpoint), segment_bars=64,
+            )
+            third = third_engine.generate_segment(64)
+        combined_notes = first.notes + second.notes + third.notes
+        combined_chords = first.chords + second.chords + third.chords
+        combined_sections = first.sections + second.sections + third.sections
+        combined_tempos = first.tempo_events + second.tempo_events + third.tempo_events
+        self.assertEqual(combined_notes, expected.notes)
+        self.assertEqual(combined_chords, expected.chords)
+        self.assertEqual(combined_sections, expected.sections)
+        self.assertEqual(combined_tempos, expected.tempo_events)
+        self.assertEqual(third_engine.state.to_dict(), uninterrupted.state.to_dict())
+
     def test_checkpoint_rejects_model_fingerprint_mismatch(self):
         records = [{"sequences": [{"track": "Lead", "onsets": [0, 480],
                                    "durations": [240, 480]}]}]
