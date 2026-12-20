@@ -339,18 +339,16 @@ def optimize_voice_leading(chords: Sequence[tuple[int, str]], *, low: int = 48,
         raise ValueError("invalid voicing register or maximum leap")
     candidates: list[tuple[tuple[int, ...], ...]] = []
     for root, quality in chords:
-        pcs = chord_pitch_classes(root, quality)
+        pcs = set(chord_pitch_classes(root, quality))
         options = []
-        for size in range(3, min(6, len(pcs)) + 1):
-            for subset in itertools.combinations(pcs, size):
-                for pitches in itertools.product(*(range(low, high + 1) for _ in subset)):
-                    if all(p % 12 == pc for p, pc in zip(pitches, subset)) and all(a < b for a, b in zip(pitches, pitches[1:])):
-                        options.append(tuple(pitches))
-                    if len(options) >= 512:
+        for size in range(min(6, len(pcs)), 2, -1):
+            for pitches in itertools.combinations(range(low, high + 1), size):
+                pitch_classes = {pitch % 12 for pitch in pitches}
+                if pitch_classes.issubset(pcs) and len(pitch_classes) == size:
+                    options.append(pitches)
+                    if len(options) >= 128:
                         break
-                if len(options) >= 512:
-                    break
-            if len(options) >= 512:
+            if len(options) >= 128:
                 break
         if not options:
             options = [tuple(p for p in range(low, high + 1) if p % 12 in pcs)[:3]]
