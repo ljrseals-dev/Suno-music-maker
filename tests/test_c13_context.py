@@ -60,5 +60,47 @@ class C13ContextTests(unittest.TestCase):
             scheduler.add(ScheduledEvent(240, 1, "lead", "overflow", "note_on", {}))
 
 
+    def test_scheduler_cancel_replace_and_checkpoint_round_trip(self):
+        scheduler = GlobalEventScheduler(max_events=3)
+        original = ScheduledEvent(120, 2, "bass", "bass-1", "note_on", {"pitch": 36})
+        scheduler.add(original)
+        scheduler.replace(
+            "bass-1",
+            ScheduledEvent(240, 1, "bass", "bass-1", "note_on", {"pitch": 38}),
+        )
+        self.assertEqual(scheduler.ordered()[0].tick, 240)
+        restored = GlobalEventScheduler.from_dict(scheduler.to_dict())
+        self.assertEqual(restored.to_dict(), scheduler.to_dict())
+        self.assertTrue(restored.cancel("bass-1"))
+        self.assertFalse(restored.cancel("bass-1"))
+        self.assertEqual(restored.ordered(), ())
+
+    def test_scheduler_rejects_identity_changes_and_malformed_restore(self):
+        scheduler = GlobalEventScheduler(max_events=2)
+        scheduler.add(ScheduledEvent(0, 1, "lead", "lead-1", "note_on", {"pitch": 72}))
+        with self.assertRaises(ValueError):
+            scheduler.replace(
+                "lead-1",
+                ScheduledEvent(0, 1, "lead", "different-id", "note_on", {"pitch": 72}),
+            )
+        with self.assertRaises(ValueError):
+            GlobalEventScheduler.from_dict({
+                "schema": "smm.c13.global-event-scheduler.v0",
+                "max_events": 2,
+                "events": [],
+            })
+        with self.assertRaises(ValueError):
+            GlobalEventScheduler.from_dict({
+                "schema": "smm.c13.global-event-scheduler.v1",
+                "max_events": 2,
+                "events": [
+                    {"tick": 0, "priority": 0, "track_id": "lead",
+                     "event_id": "dup", "kind": "note_on", "payload": {}},
+                    {"tick": 1, "priority": 0, "track_id": "lead",
+                     "event_id": "dup", "kind": "note_off", "payload": {}},
+                ],
+            })
+
+
 if __name__ == "__main__":
     unittest.main()
