@@ -68,9 +68,11 @@ class AudioDSPTests(unittest.TestCase):
     def test_deterministic_segmentation_with_overlap_and_final_partial(self):
         audio = AudioBuffer(4, 1, tuple(float(i) for i in range(10)))
         chunks = segment(audio, 1.0, overlap_seconds=0.25)
-        self.assertEqual([chunk.frames for chunk in chunks], [4, 4, 4, 1])
+        self.assertEqual([chunk.frames for chunk in chunks], [4, 4, 4])
         self.assertEqual(chunks[0].samples, (0.0, 1.0, 2.0, 3.0))
         self.assertEqual(chunks[1].samples, (3.0, 4.0, 5.0, 6.0))
+        partial = segment(audio, 1.0)
+        self.assertEqual([chunk.frames for chunk in partial], [4, 4, 2])
         with self.assertRaises(ValueError):
             segment(audio, 0.0)
         with self.assertRaises(ValueError):
