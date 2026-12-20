@@ -20,7 +20,7 @@
     {"repository":"ljrseals-dev/MSD_musicnn_optimized","commit":"32cf5d3a73accdfbcfd5ea39e496560d26f19d69","license_file":"MIT","integration":"audio-tagging-adapter-candidate","restriction":"Checkpoint SHA is documented; forward-pass parity, upstream rights and task-level evaluation remain unverified."}
   ],
   "implementation_status": {
-    "project_schema": "implemented",
+    "project_schema": "implemented",\n    "project_atomic_save_load": "implemented",\n    "lyrics_diagnostics": "implemented-low-confidence",\n    "music_theory_helpers": "implemented-limited-major-natural-minor",\n    "arrangement_section_validation": "implemented",
     "deterministic_prompt_compiler": "implemented",
     "pcm_wav_metadata_inspection": "implemented",
     "checkpoint_sha256_verification": "implemented",
