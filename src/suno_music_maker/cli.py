@@ -97,6 +97,8 @@ def main() -> int:
     ):
         command = music_commands.add_parser(name, help=help_text)
         command.add_argument("input")
+        if name == "similarity":
+            command.add_argument("target")
         if name in {"tempo", "beats"}:
             command.add_argument("--min-bpm", type=float, default=50.0)
             command.add_argument("--max-bpm", type=float, default=200.0)
