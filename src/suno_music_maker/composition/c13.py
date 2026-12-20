@@ -230,8 +230,12 @@ class ScheduledEvent:
     def __post_init__(self) -> None:
         _bounded_int(self.tick, "event tick", 0, 2**53)
         _bounded_int(self.priority, "event priority", 0, 255)
-        if not self.track_id or not self.event_id or not self.kind:
-            raise ValueError("scheduled event identity and kind are required")
+        for name in ("track_id", "event_id", "kind"):
+            value = getattr(self, name)
+            if not isinstance(value, str) or not value:
+                raise ValueError(f"scheduled event {name} is required")
+        if not isinstance(self.payload, dict):
+            raise ValueError("scheduled event payload must be an object")
         json.dumps(self.payload, sort_keys=True, allow_nan=False)
 
 
@@ -261,6 +265,31 @@ class GlobalEventScheduler:
         for item in pending:
             self.add(item)
 
+    def cancel(self, event_id: str) -> bool:
+        """Remove one pending event; return False when its ID is not present."""
+        if not isinstance(event_id, str) or not event_id:
+            raise ValueError("event_id is required")
+        for index, event in enumerate(self._events):
+            if event.event_id == event_id:
+                del self._events[index]
+                self._ids.remove(event_id)
+                return True
+        return False
+
+    def replace(self, event_id: str, event: ScheduledEvent) -> None:
+        """Replace an event without changing its stable identity or queue size."""
+        if not isinstance(event_id, str) or not event_id:
+            raise ValueError("event_id is required")
+        if not isinstance(event, ScheduledEvent):
+            raise ValueError("replacement must be a ScheduledEvent")
+        if event.event_id != event_id:
+            raise ValueError("replacement must preserve the original event_id")
+        for index, current in enumerate(self._events):
+            if current.event_id == event_id:
+                self._events[index] = event
+                return
+        raise KeyError(f"unknown scheduled event_id: {event_id}")
+
     def ordered(self) -> tuple[ScheduledEvent, ...]:
         return tuple(sorted(self._events, key=lambda item: (
             item.tick, item.priority, item.track_id, item.event_id
@@ -272,3 +301,24 @@ class GlobalEventScheduler:
             "max_events": self.max_events,
             "events": [asdict(item) for item in self.ordered()],
         }
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> "GlobalEventScheduler":
+        """Restore a bounded scheduler from its explicit versioned JSON schema."""
+        if not isinstance(data, dict):
+            raise ValueError("scheduler state must be an object")
+        if set(data) != {"schema", "max_events", "events"}:
+            raise ValueError("scheduler state has missing or unknown fields")
+        if data["schema"] != "smm.c13.global-event-scheduler.v1":
+            raise ValueError("unsupported scheduler schema")
+        events = data["events"]
+        if not isinstance(events, list):
+            raise ValueError("scheduler events must be an array")
+        scheduler = cls(max_events=data["max_events"])
+        if len(events) > scheduler.max_events:
+            raise ValueError("scheduler event count exceeds capacity")
+        try:
+            scheduler.extend(ScheduledEvent(**item) for item in events)
+        except (TypeError, KeyError) as exc:
+            raise ValueError(f"invalid scheduled event record: {exc}") from exc
+        return scheduler
