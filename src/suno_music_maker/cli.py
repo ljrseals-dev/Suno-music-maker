@@ -16,7 +16,7 @@ from .model_registry import load_registry, verify_model_file
 from .models import ProjectSpec
 from .toolchains import discover_toolchains
 from .music_analysis import (analyze_music, estimate_tempo, track_beats, estimate_key,
-                             track_pitch, extract_notes)
+                             track_pitch, extract_notes, estimate_chords,\n                             analyze_melody, analyze_structure, audio_features,\n                             compare_audio_features)
 
 
 def _json(data: object) -> None:
@@ -86,7 +86,7 @@ def main() -> int:
         ("beats", "estimate a uniform beat grid"),
         ("key", "estimate tonal center and mode"),
         ("pitch", "track monophonic fundamental frequency"),
-        ("notes", "extract frame-quantized note events from monophonic pitch"),
+        ("notes", "extract frame-quantized note events from monophonic pitch"),\n        ("chords", "estimate framewise chord-template hypotheses"),\n        ("melody", "analyze monophonic melody contour"),\n        ("structure", "find repeated chroma windows and coarse boundaries"),\n        ("features", "extract deterministic frame-level audio features"),\n        ("similarity", "compare aggregate chroma of two audio files"),
     ):
         command = music_commands.add_parser(name, help=help_text)
         command.add_argument("input")
@@ -171,6 +171,21 @@ def main() -> int:
                                 min_frequency=args.min_frequency,
                                 max_frequency=args.max_frequency)
             _json(extract_notes(pitch) if args.music_command == "notes" else pitch)
+            return 0
+        if args.music_command == "chords":
+            _json(estimate_chords(audio))
+            return 0
+        if args.music_command == "melody":
+            _json(analyze_melody(audio))
+            return 0
+        if args.music_command == "structure":
+            _json(analyze_structure(audio))
+            return 0
+        if args.music_command == "features":
+            _json(audio_features(audio))
+            return 0
+        if args.music_command == "similarity":
+            _json(compare_audio_features(audio, read_wav(args.target)))
             return 0
     if args.command == "verify-checkpoint":
         result = (verify_msd_musicnn_checkpoint(args.checkpoint, args.sha256)
