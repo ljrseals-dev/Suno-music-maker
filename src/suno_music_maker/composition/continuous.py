@@ -432,6 +432,7 @@ class ContinuousComposer:
         if isinstance(count, bool) or not isinstance(count, int) or not 1 <= count <= 256:
             raise ValueError("segment bars must be in [1, 256]")
         start_tick = self.state.current_tick
+        modulation_event_start = len(self.state.arrangement_state.get("modulation_events", []))
         all_notes: list[NoteEvent] = []
         chords: list[ChordEvent] = []
         sections: list[Section] = []
@@ -512,6 +513,13 @@ class ContinuousComposer:
                 tick=tempo.tick, priority=1, track_id="conductor",
                 event_id=hashlib.sha256(f"{start_tick}:tempo:{index}:{tempo.tick}".encode()).hexdigest()[:24],
                 kind="TEMPO_CHANGE", payload=asdict(tempo),
+            ))
+        new_modulations = self.state.arrangement_state.get("modulation_events", [])[modulation_event_start:]
+        for item in new_modulations:
+            self.scheduler.add(ScheduledEvent(
+                tick=item["bar_position"] * self.ticks_per_bar, priority=1,
+                track_id="conductor", event_id=item["event_id"],
+                kind="MODULATION", payload=item,
             ))
         ordered_events = self.scheduler.ordered()
         scheduled_notes = tuple(sorted((
