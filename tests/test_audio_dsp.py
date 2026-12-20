@@ -7,7 +7,7 @@ from pathlib import Path
 from suno_music_maker.audio_dsp import (
     AudioBuffer, clipping_count, convert_channels, crossfade, detect_silence,
     dynamic_range_db, equalize_one_pole, fade, fft, frequency_analysis, gain,
-    normalize_peak, read_wav, resample, rms_level, spectrogram, trim, write_wav,
+    normalize_peak, read_wav, resample, rms_level, segment, spectrogram, trim, write_wav,
 )
 
 
@@ -64,6 +64,17 @@ class AudioDSPTests(unittest.TestCase):
             trim(audio, 2.0, 3.0)
         with self.assertRaises(ValueError):
             crossfade(audio, audio, 3.0)
+
+    def test_deterministic_segmentation_with_overlap_and_final_partial(self):
+        audio = AudioBuffer(4, 1, tuple(float(i) for i in range(10)))
+        chunks = segment(audio, 1.0, overlap_seconds=0.25)
+        self.assertEqual([chunk.frames for chunk in chunks], [4, 4, 4, 1])
+        self.assertEqual(chunks[0].samples, (0.0, 1.0, 2.0, 3.0))
+        self.assertEqual(chunks[1].samples, (3.0, 4.0, 5.0, 6.0))
+        with self.assertRaises(ValueError):
+            segment(audio, 0.0)
+        with self.assertRaises(ValueError):
+            segment(audio, 1.0, overlap_seconds=1.0)
 
     def test_silence_detection_and_windowed_dynamic_range(self):
         audio = AudioBuffer(10, 1, (0.0,) * 5 + (0.5,) * 5)
