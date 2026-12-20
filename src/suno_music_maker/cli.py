@@ -139,6 +139,21 @@ def main() -> int:
     train.add_argument("--alpha", type=float, default=.1)
     models = compose_sub.add_parser("models", help="validate and inspect a saved JSON Markov model")
     models.add_argument("--input", required=True)
+    for command_name in ("progression", "melody", "bass", "drums", "arrangement"):
+        command = compose_sub.add_parser(command_name, help=f"generate and inspect the {command_name} layer")
+        command.add_argument("--style", choices=("rnb","neo_soul","soul","jazz","pop","ambient"), default="neo_soul")
+        command.add_argument("--tempo", type=float, default=84.0)
+        command.add_argument("--key", default="C")
+        command.add_argument("--mode", default="natural_minor")
+        command.add_argument("--bars", type=int, default=32)
+        command.add_argument("--seed", type=int, default=20261220)
+        command.add_argument("--time-signature", default="4/4")
+        command.add_argument("--swing", type=float, default=.56)
+        command.add_argument("--syncopation", type=float, default=.55)
+        command.add_argument("--harmonic-complexity", type=float, default=.65)
+        command.add_argument("--melody-density", type=float, default=.55)
+        command.add_argument("--pitch-model")
+        command.add_argument("--interval-model")
 
     args = parser.parse_args()
     if args.command == "compose":
@@ -193,6 +208,31 @@ def main() -> int:
             model = load_model(args.input)
             _json({"schema": "smm.markov.v1", "order": model.order, "alpha": model.alpha,
                    "vocabulary_size": len(model.vocabulary), "context_count": len(model.counts)})
+            return 0
+        if args.compose_command in ("progression", "melody", "bass", "drums", "arrangement"):
+            try:
+                numerator, denominator = (int(x) for x in args.time_signature.split("/", 1))
+            except (ValueError, AttributeError):
+                parser.error("--time-signature must be N/D, such as 4/4")
+            config = CompositionConfig(
+                bars=args.bars, tempo=args.tempo, key=args.key, mode=args.mode,
+                style=args.style, seed=args.seed, numerator=numerator, denominator=denominator,
+                swing=args.swing, syncopation=args.syncopation,
+                harmonic_complexity=args.harmonic_complexity, melody_density=args.melody_density)
+            pitch_model = load_model(args.pitch_model) if args.pitch_model else None
+            interval_model = load_model(args.interval_model) if args.interval_model else None
+            song = Composer(config, pitch_model=pitch_model, interval_model=interval_model).generate()
+            if args.compose_command == "progression":
+                payload = {"chords": [vars(item) for item in song.chords]}
+            elif args.compose_command == "arrangement":
+                payload = {"sections": [vars(item) for item in song.sections]}
+            else:
+                track_index = {"melody": 0, "bass": 1, "drums": 3}[args.compose_command]
+                payload = {"track": song.tracks[track_index].name,
+                           "notes": [vars(item) for item in song.tracks[track_index].notes]}
+            payload["seed"] = song.seed
+            payload["provenance"] = song.provenance
+            _json(payload)
             return 0
     if args.command == "compile":
         data = json.loads(Path(args.project_json).read_text(encoding="utf-8"))
