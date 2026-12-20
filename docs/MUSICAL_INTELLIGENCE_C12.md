@@ -15,6 +15,10 @@ open, draft and unmerged. Do not merge either tranche without explicit authoriza
   backoff and temperature sampling. The serialized representation is JSON.
 - `DurationModel` trains bounded empirical duration histograms by instrument
   name and samples positive durations deterministically from an explicit seed.
+- The continuous composer can consume both trained models. Model fingerprints are
+  stored in composition state and mismatched model files are rejected on restore.
+  Rhythm tokens determine lead onset/duration patterns; the duration model predicts
+  lead-note lengths within the current bar boundary.
 - `training_intelligence` adapts the existing MIDI corpus records to both
   models. Training reports retain the source-file SHA-256 hashes produced by
   the existing corpus reader.
@@ -44,11 +48,11 @@ rhythm or duration models. The training adapters currently train from the
 corpus reader's bar-relative onset and duration sequences; they do not perform
 expressive beat tracking, swing inference or polyphonic voice separation.
 
-The harmonic helpers produce candidates and voicing plans, but the current
-continuous composition path has not yet been changed to schedule modulation
-events, export key-signature changes or use globally optimized voicings for
-every instrument. The modulation planner is a deterministic planning utility,
-not evidence that a generated song has modulated.
+The harmonic helpers produce substitution candidates, deterministic voicing plans
+and validated modulation plans, but the current continuous composition path has
+not yet been changed to schedule modulation events, export key-signature changes
+or use globally optimized voicings for every instrument. The modulation planner is
+a deterministic planning utility, not evidence that a generated song has modulated.
 
 The current motif transformation helpers are standalone and are not yet
 connected to a persistent multi-motif identity graph in the segment scheduler.
@@ -87,3 +91,21 @@ have not been run in this execution. Python 3.10/3.12 CI for the C12 head is
 therefore NOT RUN until GitHub Actions reports a run for the C12 head. No real
 MIDI corpus was present in the repository tree inspected for this tranche, so
 corpus training and model quality evaluation are NOT RUN.
+
+## Research repository compatibility matrix
+
+The following records were inspected for this tranche. Heads are the observed
+`main` tree SHAs; source reuse is deliberately conservative.
+
+| Repository | Observed head | Relevant capability | Compatibility / decision |
+|---|---|---|---|
+| `ljrseals-dev/Markov` | `66a3fa39adcaa3a396159b1a0461907ac3056c56` | Markov-chain theory manuscript and cover | Manuscript is all-rights-reserved; research reference only. No manuscript text or artwork reused. |
+| `ljrseals-dev/midi-markov` | `3d1f24fb047ee53899e660e318370836bd207037` | Macro structure, micro pitch generation, separate rhythm layer, seeded generation, evaluation | MIT; service uses FastAPI/arq/Redis and NumPy in the inspected implementation. Concepts reviewed; no runtime dependency or code vendoring. |
+| `ljrseals-dev/markov-music` | `dc2d6eab28c619297279c5713903757a87dbd538` | Standard-library Markov primitives, higher-order contexts, smoothing and analysis | MIT; strongest conceptual fit. Existing primary MarkovModel retained to avoid duplicate implementations; no wholesale source copied. |
+| `ljrseals-dev/R-B-Neo-Soul-Markov-Generator` | `282a72b276c9cd56de2a64aefafd1bebd0bf2da8` | Separate pitch/duration chains, temperature, backoff and R&B scoring | MIT; implementation imports NumPy/SciPy and optional mido. Synthetic seed and reported scores are not treated as trained-style evidence. Concepts only. |
+| `ljrseals-dev/gm-helpers` | `9ed099326b4d9950cd3d9d09a422412e08279ad8` | Pure-Python rhythm, voicing, voice-leading, harmony, GM drums and MIDI helpers | MIT; broad single-file catalogue. Relevant algorithms are independently implemented against the primary engine's 960-PPQ records; no wholesale vendoring. |
+| `ljrseals-dev/endless-engine` | `9984f041fe3341102871755c278a0ff5ff435ee2` | Seeded continuous tick/song stream, forms and diatonic Markov harmony | Root LICENSE is MIT and is authoritative for repository-level reuse. The earlier C11 integration independently implemented concepts; this tranche does not copy upstream code. |
+
+The current implementation is dependency-free and does not import any of the
+research repositories. File-level notices and third-party assets remain subject
+to review before any future source-level reuse.
