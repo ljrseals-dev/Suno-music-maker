@@ -13,6 +13,12 @@ from .timing import (
     Tick, TickRange, TimeSignatureChange, TimeSignatureMap,
 )
 from .training import ingest_midi_directory, train_interval_model, train_pitch_model
+from .intelligence import (
+    DurationModel, RhythmModel, RhythmToken, RhythmTokenizer, chord_pitch_classes,
+    evaluate_symbolic_events, optimize_voice_leading, plan_modulation,
+    substitute_chord, transform_motif,
+)
+from .training_intelligence import train_duration_model, train_rhythm_model
 
 __all__ = [
     "CHORDS", "MODES", "TICKS_PER_QUARTER", "ChordEvent", "CompositionConfig",
@@ -23,4 +29,8 @@ __all__ = [
     "evaluate_song", "ingest_midi_directory", "midi_notes", "midi_to_hz",
     "parse_key", "read_midi", "scale_pitches", "train_interval_model",
     "train_pitch_model", "validate_midi", "write_midi",
+    "DurationModel", "RhythmModel", "RhythmToken", "RhythmTokenizer",
+    "chord_pitch_classes", "evaluate_symbolic_events", "optimize_voice_leading",
+    "plan_modulation", "substitute_chord", "transform_motif",
+    "train_duration_model", "train_rhythm_model",
 ]
