@@ -5,7 +5,8 @@ from .core import (
     TempoEvent, TimeSignatureEvent, Track, evaluate_song, midi_to_hz,
     parse_key, scale_pitches,
 )
-from .continuous import CompositionSegment, ContinuousComposer\nfrom .midi import MidiFile, midi_notes, read_midi, validate_midi, write_midi
+from .continuous import CompositionSegment, ContinuousComposer
+from .midi import MidiFile, midi_notes, read_midi, validate_midi, write_midi
 from .state import CompositionState
 from .timing import (
     BeatPosition, BarPosition, MusicalDuration, TempoChange, TempoMap,
