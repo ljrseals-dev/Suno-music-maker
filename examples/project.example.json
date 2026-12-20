@@ -1,0 +1,14 @@
+{
+  "title": "Midnight Train",
+  "concept": "A hopeful late-night journey told through original lyrics",
+  "genre": "soul",
+  "mood": "warm and reflective",
+  "bpm": 92,
+  "key": "A minor",
+  "time_signature": "4/4",
+  "vocal": "lead vocal",
+  "instruments": ["piano", "bass", "live drums"],
+  "exclude": ["harsh distortion"],
+  "lyrics": "[Verse 1]\nWrite or paste your own original lyrics here.",
+  "seed": 42
+}
