@@ -73,6 +73,36 @@ jobs:
           with wave.open('/tmp/smm-processed.wav', 'rb') as wav:
               assert wav.getframerate() == 16000 and wav.getnframes() == 16000
           PY
+      - name: Music analysis CLI smoke test
+        run: |
+          suno-music-maker music tempo /tmp/smm-tone.wav --min-bpm 50 --max-bpm 200 > /tmp/smm-tempo.json
+          suno-music-maker music key /tmp/smm-tone.wav > /tmp/smm-key.json
+          suno-music-maker music pitch /tmp/smm-tone.wav --frame-size 1024 --hop-size 256 > /tmp/smm-pitch.json
+          suno-music-maker music notes /tmp/smm-tone.wav --frame-size 1024 --hop-size 256 > /tmp/smm-notes.json
+          suno-music-maker music chords /tmp/smm-tone.wav > /tmp/smm-chords.json
+          suno-music-maker music melody /tmp/smm-tone.wav > /tmp/smm-melody.json
+          suno-music-maker music features /tmp/smm-tone.wav > /tmp/smm-features.json
+          suno-music-maker music structure /tmp/smm-tone.wav > /tmp/smm-structure.json
+          suno-music-maker music similarity /tmp/smm-tone.wav /tmp/smm-tone.wav > /tmp/smm-similarity.json
+          python - <<'PY'
+          import json
+          tempo = json.load(open('/tmp/smm-tempo.json'))
+          key = json.load(open('/tmp/smm-key.json'))
+          pitch = json.load(open('/tmp/smm-pitch.json'))
+          notes = json.load(open('/tmp/smm-notes.json'))
+          chords = json.load(open('/tmp/smm-chords.json'))
+          melody = json.load(open('/tmp/smm-melody.json'))
+          features = json.load(open('/tmp/smm-features.json'))
+          structure = json.load(open('/tmp/smm-structure.json'))
+          similarity = json.load(open('/tmp/smm-similarity.json'))
+          assert 'algorithm' in tempo and 'estimated_bpm' in tempo
+          assert 'algorithm' in key and 'candidates' in key
+          assert pitch['frames'] and 'voiced' in pitch['frames'][0]
+          assert 'notes' in notes and 'chords' in chords
+          assert 'intervals' in melody and features['frames']
+          assert structure['section_windows']
+          assert similarity['similarity_score'] > 0.99
+          PY
       - name: Toolchain doctor smoke test
         run: |
           suno-music-maker doctor --json > /tmp/smm-doctor.json
