@@ -49,3 +49,40 @@ class AudioAndCheckpointTests(unittest.TestCase):
             self.assertFalse(verify_msd_musicnn_checkpoint(p,"0"*64)["verified"])
 
 if __name__ == "__main__": unittest.main()
+
+from suno_music_maker.arrangement import Arrangement, Section
+from suno_music_maker.lyrics import analyze_lyrics, estimate_syllables
+from suno_music_maker.project_store import load_project, save_project
+from suno_music_maker.theory import note_to_midi, midi_to_note, transpose_note, scale_notes, triad
+
+class TheoryLyricsArrangementTests(unittest.TestCase):
+    def test_note_roundtrip_and_transposition(self):
+        self.assertEqual(midi_to_note(note_to_midi("C4")), "C4")
+        self.assertEqual(transpose_note("C4", 2), "D4")
+        self.assertEqual(scale_notes("C", "major"), ("C4","D4","E4","F4","G4","A4","B4"))
+        self.assertEqual(triad("A", "minor"), ("A4","C5","E5"))
+    def test_invalid_theory_inputs_rejected(self):
+        with self.assertRaises(ValueError): note_to_midi("H4")
+        with self.assertRaises(ValueError): scale_notes("C", "lydian")
+    def test_lyric_estimates_are_marked_approximate(self):
+        report = analyze_lyrics("Sing a melody\\nCarry me home")
+        self.assertEqual(report["line_count"], 2)
+        self.assertEqual(report["confidence"], "low")
+        self.assertGreaterEqual(estimate_syllables("melody"), 2)
+    def test_arrangement_bars_and_energy(self):
+        plan = Arrangement((Section("Verse", 16, 4), Section("Chorus", 8, 8)))
+        self.assertEqual(plan.total_bars, 24)
+        with self.assertRaises(ValueError): Section("Bad", 0, 11)
+
+class ProjectStoreTests(unittest.TestCase):
+    def test_atomic_project_round_trip(self):
+        project = ProjectSpec("Title","Concept","soul","warm", instruments=("piano",))
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "project.json"
+            save_project(project, path)
+            self.assertEqual(load_project(path), project)
+    def test_malformed_project_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "project.json"
+            path.write_text('{"title": "only"}')
+            with self.assertRaises((TypeError, ValueError)): load_project(path)
