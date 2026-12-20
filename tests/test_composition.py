@@ -28,6 +28,7 @@ class MarkovCompositionTests(unittest.TestCase):
         self.assertEqual(first.tracks,second.tracks)
         self.assertEqual(first.chords,second.chords)
         self.assertEqual(first.sections,second.sections)
+        self.assertEqual(first.digest(),second.digest())
         self.assertNotEqual(Composer(CompositionConfig(bars=16,seed=1235)).generate().tracks,first.tracks)
     def test_complete_song_exports_and_round_trips_midi(self):
         song=Composer(CompositionConfig(bars=12,seed=42)).generate()

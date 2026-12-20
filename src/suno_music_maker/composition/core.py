@@ -191,7 +191,12 @@ class Song:
     def canonical_json(self) -> str:
         return json.dumps(self.to_dict(), sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     def digest(self) -> str:
-        return hashlib.sha256(self.canonical_json().encode("utf-8")).hexdigest()
+        payload = self.to_dict()
+        provenance = dict(payload.get("provenance", {}))
+        provenance.pop("generated_at_utc", None)
+        payload["provenance"] = provenance
+        canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+        return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 class MarkovModel:
     """Variable-order transition model with additive smoothing and backoff."""
