@@ -129,6 +129,68 @@ class ContinuousCompositionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ContinuousComposer(self.config(), enable_voice_leading=1)
 
+    def test_global_modulation_changes_generated_chords_and_instrument_notes(self):
+        schedule = [{
+            "bar": 8, "key": "G", "mode": "major",
+            "phrase_position": 0, "decision_seed": 2026,
+        }]
+        composer = ContinuousComposer(self.config(), segment_bars=8,
+                                      modulation_schedule=schedule)
+        song = composer.generate_finite(16)
+        self.assertEqual((composer.state.current_key, composer.state.current_mode), ("G", "major"))
+        self.assertEqual(song.provenance["final_key"], "G")
+        self.assertEqual(song.provenance["final_mode"], "major")
+        self.assertEqual(len(song.provenance["modulation_history"]), 1)
+        g_major = {7, 9, 11, 0, 2, 4, 6}
+        post_modulation = [chord for chord in song.chords if chord.start >= 8 * self.config().ticks_per_bar]
+        self.assertEqual(len(post_modulation), 8)
+        self.assertTrue(all(chord.root_pc in g_major for chord in post_modulation))
+        post_notes = [note for track in song.tracks for note in track.notes
+                      if note.start >= 8 * self.config().ticks_per_bar and note.channel not in (6, 9)]
+        self.assertTrue(post_notes)
+        self.assertTrue(all(note.pitch % 12 in g_major for note in post_notes))
+
+    def test_modulated_checkpoint_resume_matches_uninterrupted_output(self):
+        schedule = [{
+            "bar": 8, "key": "G", "mode": "major",
+            "phrase_position": 0, "decision_seed": 77,
+        }]
+        config = self.config()
+        options = {"segment_bars": 8, "modulation_schedule": schedule}
+        uninterrupted = ContinuousComposer(config, **options)
+        expected = [uninterrupted.generate_segment() for _ in range(4)]
+        first = ContinuousComposer(config, **options)
+        actual = [first.generate_segment()]
+        with tempfile.TemporaryDirectory() as temp:
+            checkpoint = Path(temp) / "modulated-state.json"
+            first.checkpoint(str(checkpoint))
+            resumed = ContinuousComposer.resume_from_checkpoint(
+                config, str(checkpoint), **options,
+            )
+            actual.extend(resumed.generate_segment() for _ in range(3))
+        self.assertEqual(
+            [segment.event_fingerprint() for segment in actual],
+            [segment.event_fingerprint() for segment in expected],
+        )
+        self.assertEqual(
+            resumed.c13_context.modulation_history,
+            uninterrupted.c13_context.modulation_history,
+        )
+        self.assertEqual(resumed.state.current_key, "G")
+        self.assertEqual(resumed.state.current_mode, "major")
+        self.assertEqual(resumed.state.rng_state, uninterrupted.state.rng_state)
+
+    def test_modulation_schedule_rejects_unordered_or_invalid_transitions(self):
+        with self.assertRaises(ValueError):
+            ContinuousComposer(self.config(), modulation_schedule=[
+                {"bar": 8, "key": "G", "mode": "major"},
+                {"bar": 7, "key": "D", "mode": "major"},
+            ])
+        with self.assertRaises(ValueError):
+            ContinuousComposer(self.config(), modulation_schedule=[
+                {"bar": 8, "key": "G", "mode": "unsupported"},
+            ])
+
 
 if __name__ == "__main__":
     unittest.main()
