@@ -16,7 +16,9 @@ from .model_registry import load_registry, verify_model_file
 from .models import ProjectSpec
 from .toolchains import discover_toolchains
 from .music_analysis import (analyze_music, estimate_tempo, track_beats, estimate_key,
-                             track_pitch, extract_notes, estimate_chords,\n                             analyze_melody, analyze_structure, audio_features,\n                             compare_audio_features)
+                             track_pitch, extract_notes, estimate_chords,
+                             analyze_melody, analyze_structure, audio_features,
+                             compare_audio_features)
 
 
 def _json(data: object) -> None:
@@ -86,7 +88,12 @@ def main() -> int:
         ("beats", "estimate a uniform beat grid"),
         ("key", "estimate tonal center and mode"),
         ("pitch", "track monophonic fundamental frequency"),
-        ("notes", "extract frame-quantized note events from monophonic pitch"),\n        ("chords", "estimate framewise chord-template hypotheses"),\n        ("melody", "analyze monophonic melody contour"),\n        ("structure", "find repeated chroma windows and coarse boundaries"),\n        ("features", "extract deterministic frame-level audio features"),\n        ("similarity", "compare aggregate chroma of two audio files"),
+        ("notes", "extract frame-quantized note events from monophonic pitch"),
+        ("chords", "estimate framewise chord-template hypotheses"),
+        ("melody", "analyze monophonic melody contour"),
+        ("structure", "find repeated chroma windows and coarse boundaries"),
+        ("features", "extract deterministic frame-level audio features"),
+        ("similarity", "compare aggregate chroma of two audio files"),
     ):
         command = music_commands.add_parser(name, help=help_text)
         command.add_argument("input")
