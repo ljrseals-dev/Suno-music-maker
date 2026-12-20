@@ -18,6 +18,7 @@ from .core import (
     Track,
 )
 from .state import CompositionState
+from .intelligence import DurationModel, RhythmModel
 
 _SECTION_BARS = {
     "intro": 4, "verse": 8, "pre_chorus": 4, "chorus": 8,
@@ -64,6 +65,8 @@ class ContinuousComposer:
         *,
         segment_bars: int = 8,
         max_events_per_segment: int = 100_000,
+        rhythm_model: RhythmModel | None = None,
+        duration_model: DurationModel | None = None,
         state: CompositionState | None = None,
     ) -> None:
         if isinstance(segment_bars, bool) or not isinstance(segment_bars, int) or not 1 <= segment_bars <= 256:
@@ -74,6 +77,14 @@ class ContinuousComposer:
         self.segment_bars = segment_bars
         self.max_events_per_segment = max_events_per_segment
         self.ticks_per_bar = config.ticks_per_bar
+        self.rhythm_model = rhythm_model
+        self.duration_model = duration_model
+        if rhythm_model is not None and rhythm_model.tokenizer.bar_ticks != self.ticks_per_bar:
+            raise ValueError("rhythm model bar_ticks must match the composition time signature")
+        self.model_fingerprints = {
+            "rhythm": rhythm_model.fingerprint if rhythm_model is not None else None,
+            "duration": duration_model.fingerprint if duration_model is not None else None,
+        }
         self.root = Composer(config)
         self.scale = self.root.scale
         self._macro = MarkovModel(order=2, alpha=0.15).train([
@@ -88,8 +99,14 @@ class ContinuousComposer:
             [0, 4, 5, 3, 0, 5, 4, 0],
         ])
         self.rng = random.Random(config.seed)
+        config_payload = asdict(config)
+        if rhythm_model is None and duration_model is None:
+            # Preserve the exact C11 digest for backwards-compatible restores.
+            digest_payload = config_payload
+        else:
+            digest_payload = {"config": config_payload, "models": self.model_fingerprints}
         self._config_digest = hashlib.sha256(
-            json.dumps(asdict(config), sort_keys=True, separators=(",", ":")).encode("utf-8")
+            json.dumps(digest_payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
         ).hexdigest()
         if state is None:
             self.state = CompositionState.capture_rng(
@@ -106,15 +123,21 @@ class ContinuousComposer:
                     "degree_history": [0],
                     "last_tempo": round(config.tempo),
                     "bars_generated": 0,
+                    "rhythm_model_sha256": self.model_fingerprints["rhythm"],
+                    "duration_model_sha256": self.model_fingerprints["duration"],
                 },
                 instrument_states={"last_lead": 72, "last_bass": 36, "motif_cursor": 0},
                 active_motifs=[],
-                markov_model_ids=["smm-macro-form-v1", "smm-functional-harmony-v1"],
+                markov_model_ids=["smm-macro-form-v1", "smm-functional-harmony-v1"] + (["smm-rhythm-markov-v1"] if rhythm_model else []) + (["smm-duration-distribution-v1"] if duration_model else []),
             )
         else:
             state.validate_state()
             if state.master_seed != config.seed or state.arrangement_state.get("config_sha256") != self._config_digest:
-                raise ValueError("checkpoint configuration does not match composer configuration")
+                raise ValueError("checkpoint configuration or model fingerprints do not match composer configuration")
+            if state.arrangement_state.get("rhythm_model_sha256") != self.model_fingerprints["rhythm"]:
+                raise ValueError("checkpoint rhythm-model fingerprint mismatch")
+            if state.arrangement_state.get("duration_model_sha256") != self.model_fingerprints["duration"]:
+                raise ValueError("checkpoint duration-model fingerprint mismatch")
             self.state = state
             self.rng = state.resume()
 
@@ -207,7 +230,16 @@ class ContinuousComposer:
         last = self.state.instrument_states.get("last_lead", 72)
         subdivisions = max(2, c.numerator * 2)
         grid = self.ticks_per_bar // subdivisions
-        for step in range(subdivisions):
+        if self.rhythm_model is not None:
+            rhythm_seed = (c.seed ^ (self.state.current_bar * 0x9E3779B1)) & 0x7FFFFFFF
+            rhythm_tokens = self.rhythm_model.generate(seed=rhythm_seed, max_events=min(32, subdivisions * 2))
+            rhythm_events = [(token.onset * self.rhythm_model.tokenizer.grid_ticks,
+                              token.duration * self.rhythm_model.tokenizer.grid_ticks)
+                             for token in rhythm_tokens]
+        else:
+            rhythm_events = [(step * grid, grid * self.rng.choice((1, 1, 2)))
+                             for step in range(subdivisions)]
+        for event_index, (relative_onset, predicted_duration) in enumerate(rhythm_events):
             if self.rng.random() > min(.95, density * c.melody_density * 1.8):
                 continue
             target_interval = motif[cursor % len(motif)]
@@ -217,12 +249,18 @@ class ContinuousComposer:
             if not candidates:
                 candidates = [p for p in range(60, 85) if p % 12 in self.scale]
             pitch = min(candidates, key=lambda p: (abs(p - proposed), p))
-            onset = start + step * grid
-            if step % 2 and c.style in ("neo_soul", "rnb", "jazz") and self.rng.random() < c.syncopation * .35:
-                onset += grid // 4
+            onset = start + relative_onset
             if onset >= start + self.ticks_per_bar:
                 continue
-            duration = min(max(60, grid * self.rng.choice((1, 1, 2))), start + self.ticks_per_bar - onset)
+            duration = predicted_duration
+            if self.duration_model is not None:
+                available_units = max(1, (start + self.ticks_per_bar - onset) // self.duration_model.grid_ticks)
+                duration = self.duration_model.predict(
+                    instrument="lead",
+                    seed=(c.seed ^ (self.state.current_bar * 0x85EBCA6B) ^ event_index) & 0x7FFFFFFF,
+                    context=section, max_units=available_units,
+                )
+            duration = min(max(1, duration), start + self.ticks_per_bar - onset)
             notes.append(NoteEvent(onset, duration, pitch, max(48, min(112, 72 + round(energy * 24) + self.rng.randint(-6, 6))), channel["Lead"], "lead", section=section))
             last = pitch
             cursor += 1
@@ -308,10 +346,13 @@ class ContinuousComposer:
     def resume_from_checkpoint(
         cls, config: CompositionConfig, path: str, *, segment_bars: int = 8,
         max_events_per_segment: int = 100_000,
+        rhythm_model: RhythmModel | None = None,
+        duration_model: DurationModel | None = None,
     ) -> "ContinuousComposer":
         state = CompositionState.load_state(path)
         return cls(config, segment_bars=segment_bars,
-                   max_events_per_segment=max_events_per_segment, state=state)
+                   max_events_per_segment=max_events_per_segment,
+                   rhythm_model=rhythm_model, duration_model=duration_model, state=state)
 
     def generate_finite(self, bars: int | None = None) -> Song:
         total = self.config.bars if bars is None else bars
@@ -348,11 +389,14 @@ class ContinuousComposer:
             self.config.seed,
             provenance={
                 "engine": "Suno Music Maker ContinuousComposer",
-                "engine_version": "smm-c11.0",
+                "engine_version": "smm-c12.0",
                 "seed": self.config.seed,
                 "style": self.config.style,
                 "macro_model_id": "smm-macro-form-v1",
                 "harmony_model_id": "smm-functional-harmony-v1",
+                "rhythm_model_sha256": self.model_fingerprints["rhythm"],
+                "duration_model_sha256": self.model_fingerprints["duration"],
+                "model_fingerprints": dict(self.model_fingerprints),
                 "config_sha256": self._config_digest,
                 "segments": len(segments),
                 "note": "Procedural Markov-conditioned symbolic generation; not a claim of trained artist imitation.",
