@@ -19,6 +19,8 @@ from .music_analysis import (analyze_music, estimate_tempo, track_beats, estimat
                              track_pitch, extract_notes, estimate_chords,
                              analyze_melody, analyze_structure, audio_features,
                              compare_audio_features)
+from .composition import CompositionConfig, Composer, evaluate_song, write_midi, validate_midi, read_midi, midi_notes
+from .composition.training import ingest_midi_directory, train_pitch_model, train_interval_model, save_model, load_model
 
 
 def _json(data: object) -> None:
@@ -108,7 +110,130 @@ def main() -> int:
             command.add_argument("--min-frequency", type=float, default=65.0)
             command.add_argument("--max-frequency", type=float, default=1000.0)
 
+    compose = sub.add_parser("compose", help="generate and inspect symbolic multi-track compositions")
+    compose_sub = compose.add_subparsers(dest="compose_command", required=True)
+    generate = compose_sub.add_parser("generate", help="generate a deterministic multi-track MIDI song")
+    generate.add_argument("--style", choices=("rnb","neo_soul","soul","jazz","pop","ambient"), default="neo_soul")
+    generate.add_argument("--tempo", type=float, default=84.0)
+    generate.add_argument("--key", default="C")
+    generate.add_argument("--mode", default="natural_minor")
+    generate.add_argument("--bars", type=int, default=32)
+    generate.add_argument("--seed", type=int, default=20261220)
+    generate.add_argument("--time-signature", default="4/4")
+    generate.add_argument("--swing", type=float, default=.56)
+    generate.add_argument("--syncopation", type=float, default=.55)
+    generate.add_argument("--harmonic-complexity", type=float, default=.65)
+    generate.add_argument("--melody-density", type=float, default=.55)
+    generate.add_argument("--pitch-model")
+    generate.add_argument("--interval-model")
+    generate.add_argument("--output", required=True)
+    evaluate = compose_sub.add_parser("evaluate", help="inspect MIDI structure and compute descriptive metrics")
+    evaluate.add_argument("--input", required=True)
+    evaluate.add_argument("--report")
+    inspect = compose_sub.add_parser("inspect", help="inspect MIDI tracks and events")
+    inspect.add_argument("--input", required=True)
+    train = compose_sub.add_parser("train", help="train local pitch and interval Markov models from MIDI files")
+    train.add_argument("--input", required=True)
+    train.add_argument("--output", required=True)
+    train.add_argument("--order", type=int, default=2)
+    train.add_argument("--alpha", type=float, default=.1)
+    models = compose_sub.add_parser("models", help="validate and inspect a saved JSON Markov model")
+    models.add_argument("--input", required=True)
+    for command_name in ("progression", "melody", "bass", "drums", "arrangement"):
+        command = compose_sub.add_parser(command_name, help=f"generate and inspect the {command_name} layer")
+        command.add_argument("--style", choices=("rnb","neo_soul","soul","jazz","pop","ambient"), default="neo_soul")
+        command.add_argument("--tempo", type=float, default=84.0)
+        command.add_argument("--key", default="C")
+        command.add_argument("--mode", default="natural_minor")
+        command.add_argument("--bars", type=int, default=32)
+        command.add_argument("--seed", type=int, default=20261220)
+        command.add_argument("--time-signature", default="4/4")
+        command.add_argument("--swing", type=float, default=.56)
+        command.add_argument("--syncopation", type=float, default=.55)
+        command.add_argument("--harmonic-complexity", type=float, default=.65)
+        command.add_argument("--melody-density", type=float, default=.55)
+        command.add_argument("--pitch-model")
+        command.add_argument("--interval-model")
+
     args = parser.parse_args()
+    if args.command == "compose":
+        if args.compose_command == "generate":
+            try:
+                numerator, denominator = (int(x) for x in args.time_signature.split("/", 1))
+            except (ValueError, AttributeError):
+                parser.error("--time-signature must be N/D, such as 4/4")
+            config = CompositionConfig(
+                bars=args.bars, tempo=args.tempo, key=args.key, mode=args.mode,
+                style=args.style, seed=args.seed, numerator=numerator, denominator=denominator,
+                swing=args.swing, syncopation=args.syncopation,
+                harmonic_complexity=args.harmonic_complexity, melody_density=args.melody_density)
+            pitch_model = load_model(args.pitch_model) if args.pitch_model else None
+            interval_model = load_model(args.interval_model) if args.interval_model else None
+            song = Composer(config, pitch_model=pitch_model, interval_model=interval_model).generate()
+            output = write_midi(song, args.output)
+            validation = validate_midi(output, expected_tracks=len(song.tracks))
+            _json({"output": str(output), "song_sha256": song.digest(),
+                   "seed": song.seed, "tracks": len(song.tracks),
+                   "sections": len(song.sections), "chords": len(song.chords),
+                   "validation": validation, "provenance": song.provenance})
+            return 0
+        if args.compose_command in ("evaluate", "inspect"):
+            parsed = read_midi(args.input)
+            tracks = midi_notes(parsed)
+            report = {"format": parsed.format, "ticks_per_quarter": parsed.ticks_per_quarter,
+                      "track_count": len(parsed.tracks), "note_track_count": len(tracks),
+                      "note_count": sum(len(t.notes) for t in tracks),
+                      "tracks": [{"name": t.name, "channel": t.channel, "program": t.program,
+                                  "notes": len(t.notes)} for t in tracks],
+                      "duration_ticks": max((n.start+n.duration for t in tracks for n in t.notes), default=0),
+                      "interpretation": "Descriptive MIDI structure metrics; not a subjective music-quality score."}
+            if args.compose_command == "evaluate" and args.report:
+                Path(args.report).write_text(json.dumps(report, indent=2), encoding="utf-8")
+            _json(report)
+            return 0
+        if args.compose_command == "train":
+            records, corpus = ingest_midi_directory(args.input)
+            pitch = train_pitch_model(records, order=args.order, alpha=args.alpha)
+            interval = train_interval_model(records, order=args.order, alpha=args.alpha)
+            target = Path(args.output)
+            target.mkdir(parents=True, exist_ok=True)
+            save_model(pitch, target / "pitch-model.json")
+            save_model(interval, target / "interval-model.json")
+            _json({"corpus": {"files_seen": corpus.files_seen, "files_loaded": corpus.files_loaded,
+                              "files_rejected": corpus.files_rejected, "note_count": corpus.note_count,
+                              "warnings": list(corpus.warnings), "source_hashes": list(corpus.source_hashes)},
+                   "models": ["pitch-model.json", "interval-model.json"]})
+            return 0
+        if args.compose_command == "models":
+            model = load_model(args.input)
+            _json({"schema": "smm.markov.v1", "order": model.order, "alpha": model.alpha,
+                   "vocabulary_size": len(model.vocabulary), "context_count": len(model.counts)})
+            return 0
+        if args.compose_command in ("progression", "melody", "bass", "drums", "arrangement"):
+            try:
+                numerator, denominator = (int(x) for x in args.time_signature.split("/", 1))
+            except (ValueError, AttributeError):
+                parser.error("--time-signature must be N/D, such as 4/4")
+            config = CompositionConfig(
+                bars=args.bars, tempo=args.tempo, key=args.key, mode=args.mode,
+                style=args.style, seed=args.seed, numerator=numerator, denominator=denominator,
+                swing=args.swing, syncopation=args.syncopation,
+                harmonic_complexity=args.harmonic_complexity, melody_density=args.melody_density)
+            pitch_model = load_model(args.pitch_model) if args.pitch_model else None
+            interval_model = load_model(args.interval_model) if args.interval_model else None
+            song = Composer(config, pitch_model=pitch_model, interval_model=interval_model).generate()
+            if args.compose_command == "progression":
+                payload = {"chords": [vars(item) for item in song.chords]}
+            elif args.compose_command == "arrangement":
+                payload = {"sections": [vars(item) for item in song.sections]}
+            else:
+                track_index = {"melody": 0, "bass": 1, "drums": 3}[args.compose_command]
+                payload = {"track": song.tracks[track_index].name,
+                           "notes": [vars(item) for item in song.tracks[track_index].notes]}
+            payload["seed"] = song.seed
+            payload["provenance"] = song.provenance
+            _json(payload)
+            return 0
     if args.command == "compile":
         data = json.loads(Path(args.project_json).read_text(encoding="utf-8"))
         output = json.dumps(compile_prompt(ProjectSpec.from_dict(data)).to_dict(),

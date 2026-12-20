@@ -111,5 +111,37 @@ jobs:
         run: |
           suno-music-maker models list --registry models/registry.json > /tmp/smm-models.json
           python -c "import json; d=json.load(open('/tmp/smm-models.json')); assert d['models'][0]['enabled'] is False"
+      - name: Symbolic composition and MIDI corpus end-to-end smoke test
+        run: |
+          suno-music-maker compose generate --style neo_soul --tempo 82 --key C --mode natural_minor --bars 8 --seed 20261220 --output /tmp/smm-composition.mid > /tmp/smm-compose.json
+          suno-music-maker compose inspect --input /tmp/smm-composition.mid > /tmp/smm-midi-inspect.json
+          suno-music-maker compose evaluate --input /tmp/smm-composition.mid --report /tmp/smm-evaluation.json > /tmp/smm-evaluation-stdout.json
+          suno-music-maker compose progression --bars 8 > /tmp/smm-progression.json
+          suno-music-maker compose melody --bars 8 > /tmp/smm-melody.json
+          suno-music-maker compose bass --bars 8 > /tmp/smm-bass.json
+          suno-music-maker compose drums --bars 8 > /tmp/smm-drums.json
+          suno-music-maker compose arrangement --bars 8 > /tmp/smm-arrangement.json
+          mkdir -p /tmp/smm-midi-corpus
+          cp /tmp/smm-composition.mid /tmp/smm-midi-corpus/source.mid
+          suno-music-maker compose train --input /tmp/smm-midi-corpus --output /tmp/smm-trained-models > /tmp/smm-training.json
+          suno-music-maker compose models --input /tmp/smm-trained-models/pitch-model.json > /tmp/smm-model-inspect.json
+          suno-music-maker compose generate --bars 8 --seed 20261221 --pitch-model /tmp/smm-trained-models/pitch-model.json --interval-model /tmp/smm-trained-models/interval-model.json --output /tmp/smm-trained.mid > /tmp/smm-trained-compose.json
+          python - <<'PY'
+          import json
+          generated = json.load(open('/tmp/smm-compose.json'))
+          inspected = json.load(open('/tmp/smm-midi-inspect.json'))
+          evaluated = json.load(open('/tmp/smm-evaluation.json'))
+          training = json.load(open('/tmp/smm-training.json'))
+          model = json.load(open('/tmp/smm-model-inspect.json'))
+          trained = json.load(open('/tmp/smm-trained-compose.json'))
+          assert generated['validation']['note_track_count'] == 4
+          assert generated['validation']['note_count'] > 0
+          assert inspected['note_count'] == evaluated['note_count']
+          assert inspected['track_count'] == 5
+          assert all(json.load(open('/tmp/smm-' + name + '.json')) for name in ('progression','melody','bass','drums','arrangement'))
+          assert training['corpus']['files_loaded'] == 1
+          assert model['vocabulary_size'] > 0
+          assert set(trained['provenance']['model_hashes']) == {'pitch','interval'}
+          PY
       - name: Build wheel
         run: python -m build --wheel --no-isolation
