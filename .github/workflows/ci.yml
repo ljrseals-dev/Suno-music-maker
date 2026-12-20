@@ -124,6 +124,11 @@ jobs:
           mkdir -p /tmp/smm-midi-corpus
           cp /tmp/smm-composition.mid /tmp/smm-midi-corpus/source.mid
           suno-music-maker compose train --input /tmp/smm-midi-corpus --output /tmp/smm-trained-models > /tmp/smm-training.json
+          suno-music-maker models train-rhythm --input /tmp/smm-midi-corpus --order 3 --output /tmp/smm-trained-models/rhythm.json --style neo_soul > /tmp/smm-rhythm-training.json
+          suno-music-maker models train-duration --input /tmp/smm-midi-corpus --output /tmp/smm-trained-models/duration.json > /tmp/smm-duration-training.json
+          suno-music-maker models inspect-rhythm --input /tmp/smm-trained-models/rhythm.json > /tmp/smm-rhythm-inspect.json
+          suno-music-maker models inspect-duration --input /tmp/smm-trained-models/duration.json > /tmp/smm-duration-inspect.json
+          suno-music-maker compose continuous --style neo_soul --tempo 82 --key C --mode natural_minor --seed 20261220 --segment-bars 4 --segments 2 --rhythm-model /tmp/smm-trained-models/rhythm.json --duration-model /tmp/smm-trained-models/duration.json --output /tmp/smm-continuous-learned.mid > /tmp/smm-continuous-learned.json
           suno-music-maker compose models --input /tmp/smm-trained-models/pitch-model.json > /tmp/smm-model-inspect.json
           suno-music-maker compose generate --bars 8 --seed 20261221 --pitch-model /tmp/smm-trained-models/pitch-model.json --interval-model /tmp/smm-trained-models/interval-model.json --output /tmp/smm-trained.mid > /tmp/smm-trained-compose.json
           python - <<'PY'
@@ -133,6 +138,11 @@ jobs:
           evaluated = json.load(open('/tmp/smm-evaluation.json'))
           training = json.load(open('/tmp/smm-training.json'))
           model = json.load(open('/tmp/smm-model-inspect.json'))
+          rhythm_training = json.load(open('/tmp/smm-rhythm-training.json'))
+          duration_training = json.load(open('/tmp/smm-duration-training.json'))
+          rhythm_inspect = json.load(open('/tmp/smm-rhythm-inspect.json'))
+          duration_inspect = json.load(open('/tmp/smm-duration-inspect.json'))
+          continuous_learned = json.load(open('/tmp/smm-continuous-learned.json'))
           trained = json.load(open('/tmp/smm-trained-compose.json'))
           assert generated['validation']['note_track_count'] == 4
           assert generated['validation']['note_count'] > 0
@@ -141,6 +151,11 @@ jobs:
           assert all(json.load(open('/tmp/smm-' + name + '.json')) for name in ('progression','melody','bass','drums','arrangement'))
           assert training['corpus']['files_loaded'] == 1
           assert model['vocabulary_size'] > 0
+          assert rhythm_training['vocabulary_size'] > 0 and len(rhythm_training['fingerprint']) == 64
+          assert duration_training['training_notes'] > 0 and len(duration_training['fingerprint']) == 64
+          assert rhythm_inspect['training_bars'] > 0 and duration_inspect['training_notes'] > 0
+          assert continuous_learned['validation']['note_count'] > 0
+          assert set(continuous_learned['provenance']['model_fingerprints']) == {'rhythm','duration'}
           assert set(trained['provenance']['model_hashes']) == {'pitch','interval'}
           PY
       - name: Build wheel

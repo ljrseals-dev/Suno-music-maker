@@ -47,6 +47,25 @@ def _tuple_tree(value: Any) -> Any:
     return value
 
 
+def migrate_c11_checkpoint(data: dict[str, Any]) -> dict[str, Any]:
+    """Apply the additive C11→C12 checkpoint migration without changing v1 schema.
+
+    C12 model fingerprints are optional arrangement metadata. Existing C11
+    checkpoints omit these keys and are upgraded in-memory to explicit nulls.
+    """
+    if not isinstance(data, dict) or data.get("schema") != SCHEMA:
+        raise ValueError("only C11 composition-state.v1 checkpoints can be migrated")
+    migrated = dict(data)
+    arrangement = migrated.get("arrangement_state", {})
+    if not isinstance(arrangement, dict):
+        raise ValueError("checkpoint arrangement_state must be an object")
+    arrangement = dict(arrangement)
+    arrangement.setdefault("rhythm_model_sha256", None)
+    arrangement.setdefault("duration_model_sha256", None)
+    migrated["arrangement_state"] = arrangement
+    return migrated
+
+
 @dataclass
 class CompositionState:
     master_seed: int
@@ -138,6 +157,7 @@ class CompositionState:
             raise ValueError("checkpoint is not valid UTF-8 JSON") from exc
         if not isinstance(data, dict) or data.get("schema") != SCHEMA:
             raise ValueError("unsupported or malformed checkpoint schema")
+        data = migrate_c11_checkpoint(data)
         allowed = set(cls.__dataclass_fields__)
         if set(data) != allowed:
             raise ValueError("checkpoint fields do not match the schema")
