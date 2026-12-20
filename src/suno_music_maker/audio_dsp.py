@@ -234,6 +234,29 @@ def crossfade(first: AudioBuffer, second: AudioBuffer, duration_seconds: float) 
     return AudioBuffer(first.sample_rate, first.channels, tuple(output))
 
 
+def segment(audio: AudioBuffer, segment_seconds: float, *,
+            overlap_seconds: float = 0.0) -> tuple[AudioBuffer, ...]:
+    """Split audio into deterministic fixed-duration chunks, retaining a final partial chunk."""
+    if not math.isfinite(segment_seconds) or segment_seconds <= 0:
+        raise ValueError("segment_seconds must be positive and finite")
+    if not math.isfinite(overlap_seconds) or overlap_seconds < 0:
+        raise ValueError("overlap_seconds must be non-negative and finite")
+    segment_frames = round(segment_seconds * audio.sample_rate)
+    overlap_frames = round(overlap_seconds * audio.sample_rate)
+    if segment_frames < 1 or overlap_frames >= segment_frames:
+        raise ValueError("segment must contain frames and overlap must be shorter than segment")
+    hop_frames = segment_frames - overlap_frames
+    chunks = []
+    for start in range(0, audio.frames, hop_frames):
+        end = min(audio.frames, start + segment_frames)
+        samples = audio.samples[start * audio.channels:end * audio.channels]
+        if samples:
+            chunks.append(AudioBuffer(audio.sample_rate, audio.channels, samples))
+        if end == audio.frames:
+            break
+    return tuple(chunks)
+
+
 def detect_silence(audio: AudioBuffer, *, threshold_dbfs: float = -60.0,
                    min_duration_seconds: float = 0.1) -> list[dict[str, float]]:
     if not math.isfinite(threshold_dbfs) or threshold_dbfs > 0:
