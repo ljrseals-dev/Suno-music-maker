@@ -19,7 +19,8 @@ from .music_analysis import (analyze_music, estimate_tempo, track_beats, estimat
                              track_pitch, extract_notes, estimate_chords,
                              analyze_melody, analyze_structure, audio_features,
                              compare_audio_features)
-from .composition import CompositionConfig, Composer, evaluate_song, write_midi, validate_midi, read_midi, midi_notes
+from .composition import (CompositionConfig, Composer, ContinuousComposer, CompositionState,
+                           evaluate_song, write_midi, validate_midi, read_midi, midi_notes)
 from .composition.training import ingest_midi_directory, train_pitch_model, train_interval_model, save_model, load_model
 
 
@@ -139,6 +140,27 @@ def main() -> int:
     train.add_argument("--alpha", type=float, default=.1)
     models = compose_sub.add_parser("models", help="validate and inspect a saved JSON Markov model")
     models.add_argument("--input", required=True)
+    continuous = compose_sub.add_parser("continuous", help="generate deterministic continuous-composition segments")
+    continuous.add_argument("--style", choices=("rnb","neo_soul","soul","jazz","pop","ambient"), default="neo_soul")
+    continuous.add_argument("--tempo", type=float, default=84.0)
+    continuous.add_argument("--key", default="C")
+    continuous.add_argument("--mode", default="natural_minor")
+    continuous.add_argument("--seed", type=int, default=20261220)
+    continuous.add_argument("--time-signature", default="4/4")
+    continuous.add_argument("--segment-bars", type=int, default=8)
+    continuous.add_argument("--segments", type=int, default=1)
+    continuous.add_argument("--max-events-per-segment", type=int, default=100000)
+    continuous.add_argument("--state")
+    continuous.add_argument("--output", required=True)
+    checkpoint = compose_sub.add_parser("checkpoint", help="validate and atomically rewrite a composition checkpoint")
+    checkpoint.add_argument("--state", required=True)
+    resume = compose_sub.add_parser("resume", help="resume a composition from a JSON checkpoint")
+    resume.add_argument("--state", required=True)
+    resume.add_argument("--segments", type=int, default=16)
+    resume.add_argument("--segment-bars", type=int, default=8)
+    resume.add_argument("--output", required=True)
+    inspect_state = compose_sub.add_parser("inspect-state", help="inspect a composition checkpoint without exposing RNG internals")
+    inspect_state.add_argument("--state", required=True)
     for command_name in ("progression", "melody", "bass", "drums", "arrangement"):
         command = compose_sub.add_parser(command_name, help=f"generate and inspect the {command_name} layer")
         command.add_argument("--style", choices=("rnb","neo_soul","soul","jazz","pop","ambient"), default="neo_soul")
@@ -157,6 +179,71 @@ def main() -> int:
 
     args = parser.parse_args()
     if args.command == "compose":
+        if args.compose_command == "continuous":
+            try:
+                numerator, denominator = (int(x) for x in args.time_signature.split("/", 1))
+            except (ValueError, AttributeError):
+                parser.error("--time-signature must be N/D, such as 4/4")
+            if args.segments < 1 or args.segment_bars < 1 or args.segments * args.segment_bars > 512:
+                parser.error("--segments and --segment-bars must produce between 1 and 512 bars")
+            config = CompositionConfig(
+                bars=args.segments * args.segment_bars, tempo=args.tempo, key=args.key,
+                mode=args.mode, style=args.style, seed=args.seed, numerator=numerator,
+                denominator=denominator)
+            engine = ContinuousComposer(
+                config, segment_bars=args.segment_bars,
+                max_events_per_segment=args.max_events_per_segment)
+            song = engine.generate_finite(args.segments * args.segment_bars)
+            output = write_midi(song, args.output)
+            state_path = args.state or (args.output + ".state.json")
+            engine.checkpoint(state_path)
+            validation = validate_midi(output, expected_tracks=len(song.tracks))
+            _json({"output": str(output), "state": state_path, "bars": args.segments * args.segment_bars,
+                   "segments": args.segments, "tracks": len(song.tracks), "chords": len(song.chords),
+                   "validation": validation, "current_tick": engine.state.current_tick,
+                   "current_bar": engine.state.current_bar, "provenance": song.provenance})
+            return 0
+        if args.compose_command == "checkpoint":
+            state = CompositionState.load_state(args.state)
+            state.checkpoint(args.state)
+            _json({"state": args.state, "valid": True, "schema": state.schema,
+                   "current_tick": state.current_tick, "current_bar": state.current_bar,
+                   "random_state_restored": bool(state.rng_state)})
+            return 0
+        if args.compose_command == "inspect-state":
+            state = CompositionState.load_state(args.state)
+            _json({"schema": state.schema, "master_seed": state.master_seed,
+                   "current_tick": state.current_tick, "current_bar": state.current_bar,
+                   "current_section": state.current_section, "current_chord": state.current_chord,
+                   "current_key": state.current_key, "current_mode": state.current_mode,
+                   "current_tempo": state.current_tempo, "markov_model_ids": state.markov_model_ids,
+                   "active_motifs": len(state.active_motifs), "instrument_states": state.instrument_states,
+                   "pending_events": len(state.pending_events),
+                   "configuration_sha256": state.arrangement_state.get("config_sha256")})
+            return 0
+        if args.compose_command == "resume":
+            state = CompositionState.load_state(args.state)
+            config_data = state.arrangement_state.get("config")
+            if not isinstance(config_data, dict):
+                parser.error("checkpoint does not contain a resumable composition configuration")
+            try:
+                config = CompositionConfig(**config_data)
+            except (TypeError, ValueError) as exc:
+                parser.error(f"checkpoint configuration is invalid: {exc}")
+            if args.segments < 1 or args.segment_bars < 1 or args.segments * args.segment_bars > 512:
+                parser.error("--segments and --segment-bars must produce between 1 and 512 bars")
+            engine = ContinuousComposer.resume_from_checkpoint(
+                config, args.state, segment_bars=args.segment_bars)
+            song = engine.generate_finite(args.segments * args.segment_bars)
+            output = write_midi(song, args.output)
+            engine.checkpoint(args.state)
+            validation = validate_midi(output, expected_tracks=len(song.tracks))
+            _json({"output": str(output), "state": args.state,
+                   "bars_generated": args.segments * args.segment_bars,
+                   "start_tick": song.sections[0].start_bar * config.ticks_per_bar if song.sections else state.current_tick,
+                   "end_tick": engine.state.current_tick, "validation": validation,
+                   "current_bar": engine.state.current_bar})
+            return 0
         if args.compose_command == "generate":
             try:
                 numerator, denominator = (int(x) for x in args.time_signature.split("/", 1))
