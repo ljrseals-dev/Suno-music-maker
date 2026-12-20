@@ -16,7 +16,7 @@
 - Unit tests, ecosystem inventory, licensing boundaries and autonomous build prompt.
 
 ## Evidence status
-Code was authored and committed to the feature branch. Local tests and GitHub Actions must be run before acceptance. Until actual test output and workflow run IDs are recorded, test status is NOT RUN. No end-to-end integration, model parity, generated-audio quality or Suno compatibility claim is made.
+Code was authored and committed to the feature branch. Local tests and GitHub Actions must be run before acceptance. The push workflow run 50603881581 completed successfully on Python 3.10 and 3.12 (all seven initial tests, compileall and CLI smoke test passed). Expanded tests were then added for theory, lyrics, arrangement and persistence; their post-expansion PR workflow run must be checked separately. No end-to-end integration, model parity, generated-audio quality or Suno compatibility claim is made.
 
 ## Acceptance still required
 1. Install in a clean Python 3.10+ environment.
