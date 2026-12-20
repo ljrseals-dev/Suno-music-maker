@@ -210,17 +210,24 @@ class TimeSignatureMap:
             bar_ticks = Fraction(change.numerator * 4 * self.ticks_per_quarter, change.denominator)
             next_change = self.changes[index + 1] if index + 1 < len(self.changes) else None
             if next_change is None:
-                total = (remaining_bars + position.beat / Fraction(4, change.denominator)) * bar_ticks
-                value = Fraction(tick) + total
+                bar_beats = Fraction(change.numerator * 4, change.denominator)
+                if position.beat >= bar_beats:
+                    raise ValueError("beat offset exceeds the active bar length")
+                value = Fraction(tick) + remaining_bars * bar_ticks + position.beat * self.ticks_per_quarter
                 if value.denominator != 1:
                     raise ValueError("bar position is not representable at this tick resolution")
                 return Tick(value.numerator)
             segment_bars = Fraction(next_change.tick - change.tick, 1) / bar_ticks
-            if remaining_bars <= segment_bars:
-                value = Fraction(tick) + (remaining_bars + position.beat / Fraction(4, change.denominator)) * bar_ticks
+            if remaining_bars < segment_bars:
+                bar_beats = Fraction(change.numerator * 4, change.denominator)
+                if position.beat >= bar_beats:
+                    raise ValueError("beat offset exceeds the active bar length")
+                value = Fraction(tick) + remaining_bars * bar_ticks + position.beat * self.ticks_per_quarter
                 if value.denominator != 1:
                     raise ValueError("bar position is not representable at this tick resolution")
                 return Tick(value.numerator)
+            if remaining_bars == segment_bars and position.beat == 0:
+                return Tick(next_change.tick)
             remaining_bars -= segment_bars
             tick = next_change.tick
         raise AssertionError("unreachable bar conversion")
