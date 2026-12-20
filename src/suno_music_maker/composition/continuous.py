@@ -159,7 +159,7 @@ class ContinuousComposer:
             degree = 0
         self.state.arrangement_state["degree_history"] = (history + [degree])[-16:]
         scale_degree = self.scale[degree % len(self.scale)]
-        root_pc = (self.root.root + scale_degree) % 12
+        root_pc = scale_degree
         quality = self.root._quality(degree)
         symbol = ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")[root_pc] + quality
         chord = ChordEvent(start, self.ticks_per_bar, root_pc, quality, symbol, section)
