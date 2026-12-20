@@ -41,6 +41,11 @@ Music intelligence commands:
     suno-music-maker music key ./input.wav
     suno-music-maker music pitch ./input.wav
     suno-music-maker music notes ./input.wav
+    suno-music-maker music chords ./input.wav
+    suno-music-maker music melody ./input.wav
+    suno-music-maker music structure ./input.wav
+    suno-music-maker music features ./input.wav
+    suno-music-maker music similarity ./reference.wav ./target.wav
 
 See [the music intelligence guide](docs/MUSIC_INTELLIGENCE.md) for algorithms,
 provenance, interpretation limits and unsupported analyses.
