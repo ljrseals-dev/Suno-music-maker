@@ -44,6 +44,8 @@ class ProjectSpec:
         values = dict(data)
         for key in ("instruments", "exclude"):
             if key in values:
+                if not isinstance(values[key], (list, tuple)):
+                    raise TypeError(f"{key} must be a JSON array")
                 values[key] = tuple(values[key])
         return cls(**values)
 
