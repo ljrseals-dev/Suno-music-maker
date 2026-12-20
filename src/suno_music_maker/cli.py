@@ -22,6 +22,8 @@ from .music_analysis import (analyze_music, estimate_tempo, track_beats, estimat
 from .composition import (CompositionConfig, Composer, ContinuousComposer, CompositionState,
                            evaluate_song, write_midi, validate_midi, read_midi, midi_notes)
 from .composition.training import ingest_midi_directory, train_pitch_model, train_interval_model, save_model, load_model
+from .composition.training_intelligence import train_rhythm_model, train_duration_model
+from .composition.intelligence import RhythmModel, DurationModel, optimize_voice_leading, plan_modulation, transform_motif
 
 
 def _json(data: object) -> None:
@@ -82,6 +84,22 @@ def main() -> int:
     mv.add_argument("model_id")
     mv.add_argument("model_file")
     mv.add_argument("--registry", default="models/registry.json")
+    rhythm_train = msub.add_parser("train-rhythm", help="train a symbolic rhythm Markov model from MIDI")
+    rhythm_train.add_argument("--input", required=True)
+    rhythm_train.add_argument("--order", type=int, default=3)
+    rhythm_train.add_argument("--alpha", type=float, default=.1)
+    rhythm_train.add_argument("--grid-ticks", type=int, default=120)
+    rhythm_train.add_argument("--style", default="general")
+    rhythm_train.add_argument("--output", required=True)
+    duration_train = msub.add_parser("train-duration", help="train empirical note-duration distributions from MIDI")
+    duration_train.add_argument("--input", required=True)
+    duration_train.add_argument("--alpha", type=float, default=1.0)
+    duration_train.add_argument("--grid-ticks", type=int, default=120)
+    duration_train.add_argument("--output", required=True)
+    rhythm_inspect = msub.add_parser("inspect-rhythm", help="validate and inspect a rhythm model")
+    rhythm_inspect.add_argument("--input", required=True)
+    duration_inspect = msub.add_parser("inspect-duration", help="validate and inspect a duration model")
+    duration_inspect.add_argument("--input", required=True)
 
     music = sub.add_parser("music", help="deterministic offline music analysis")
     music_commands = music.add_subparsers(dest="music_command", required=True)
@@ -430,6 +448,43 @@ def main() -> int:
             result = verify_model_file(registry, args.model_id, args.model_file)
             _json(result)
             return 0 if result["verified"] else 2
+        if args.models_command == "train-rhythm":
+            records, corpus = ingest_midi_directory(args.input)
+            model = train_rhythm_model(records, order=args.order, alpha=args.alpha,
+                                       grid_ticks=args.grid_ticks, style=args.style)
+            model.save(args.output)
+            _json({"output": args.output, "schema": "smm.rhythm-model.v1",
+                   "fingerprint": model.fingerprint, "training_bars": model.training_bars,
+                   "vocabulary_size": len(model.markov.vocabulary),
+                   "transition_contexts": len(model.markov.counts),
+                   "corpus": {"files_seen": corpus.files_seen, "files_loaded": corpus.files_loaded,
+                              "files_rejected": corpus.files_rejected, "note_count": corpus.note_count,
+                              "source_hashes": list(corpus.source_hashes)}})
+            return 0
+        if args.models_command == "train-duration":
+            records, corpus = ingest_midi_directory(args.input)
+            model = train_duration_model(records, grid_ticks=args.grid_ticks, alpha=args.alpha)
+            model.save(args.output)
+            _json({"output": args.output, "schema": "smm.duration-model.v1",
+                   "fingerprint": model.fingerprint, "training_notes": model.training_notes,
+                   "instruments": sorted(model.counts),
+                   "corpus": {"files_seen": corpus.files_seen, "files_loaded": corpus.files_loaded,
+                              "files_rejected": corpus.files_rejected, "note_count": corpus.note_count,
+                              "source_hashes": list(corpus.source_hashes)}})
+            return 0
+        if args.models_command == "inspect-rhythm":
+            model = RhythmModel.load(args.input)
+            _json({"schema": "smm.rhythm-model.v1", "fingerprint": model.fingerprint,
+                   "order": model.order, "alpha": model.alpha, "training_bars": model.training_bars,
+                   "vocabulary_size": len(model.markov.vocabulary),
+                   "transition_contexts": len(model.markov.counts), "style": model.style})
+            return 0
+        if args.models_command == "inspect-duration":
+            model = DurationModel.load(args.input)
+            _json({"schema": "smm.duration-model.v1", "fingerprint": model.fingerprint,
+                   "training_notes": model.training_notes, "grid_ticks": model.grid_ticks,
+                   "instruments": sorted(model.counts)})
+            return 0
     return 2
 
 
