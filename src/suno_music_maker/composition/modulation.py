@@ -140,9 +140,18 @@ class ModulationEngine:
         chords = [chord for chord in
                   (event.pivot_chord, event.preparation_chord, event.resolution_chord)
                   if chord is not None]
+        context_method = {
+            "pivot_chord": "pivot",
+            "dominant_preparation": "dominant",
+            "relative": "relative",
+            "parallel": "parallel",
+            "modal_mixture": "modal",
+            "chromatic": "tonicization",
+            "controlled_abrupt": "direct",
+        }[event.strategy]
         context.modulate(
             tick=context.current_tick, key=event.destination_key,
-            mode=event.destination_mode, method=event.strategy,
+            mode=event.destination_mode, method=context_method,
             transition_chords=chords,
         )
         context.modulation_history[-1]["event_id"] = event.event_id
