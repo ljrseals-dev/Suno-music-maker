@@ -156,6 +156,20 @@ class Track:
         if any(n.channel != self.channel for n in self.notes):
             raise ValueError("all notes must use the track channel")
 
+
+@dataclass(frozen=True)
+class KeySignatureEvent:
+    """MIDI-representable tonal metadata; full mode remains in composition provenance."""
+    tick: int
+    key: str
+    mode: str
+
+    def __post_init__(self):
+        _integer(self.tick, "key-signature tick", 0, 2**53)
+        parse_key(self.key)
+        if self.mode not in MODES:
+            raise ValueError("unsupported key-signature mode")
+
 @dataclass(frozen=True)
 class Song:
     title: str
@@ -170,6 +184,7 @@ class Song:
     seed: int
     provenance: dict[str, Any] = field(default_factory=dict)
     schema_version: str = SCHEMA_VERSION
+    key_signatures: tuple[KeySignatureEvent, ...] = ()
     def __post_init__(self):
         _integer(self.ticks_per_quarter, "ticks_per_quarter", 24, 9600)
         _integer(self.seed, "seed", 0, 2**63 - 1)
@@ -179,6 +194,10 @@ class Song:
             raise ValueError("unsupported song mode")
         if not self.tracks:
             raise ValueError("song must contain at least one track")
+        if any(not isinstance(event, KeySignatureEvent) for event in self.key_signatures):
+            raise ValueError("key_signatures must contain KeySignatureEvent records")
+        if tuple(sorted(self.key_signatures, key=lambda event: event.tick)) != self.key_signatures:
+            raise ValueError("key-signature events must be ordered by tick")
         for track in self.tracks:
             for note in track.notes:
                 if note.start + note.duration > 2**53:
