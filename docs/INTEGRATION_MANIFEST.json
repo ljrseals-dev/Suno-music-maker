@@ -1,0 +1,40 @@
+{
+  "schema_version": "suno-music-maker.integration-manifest.v1",
+  "target": {
+    "repository": "ljrseals-dev/Suno-music-maker",
+    "base_branch": "main",
+    "base_sha": "9c462ac83a270ea29cca3c62919ca0df36934b69",
+    "feature_branch": "suno-music-maker/ecosystem-integration-01"
+  },
+  "sources": [
+    {"repository":"ljrseals-dev/generative-systems","commit":"595f6a7f8aa15b2fcee5e8a8d3b514983040c2f0","license_file":"MIT","integration":"research-only","restriction":"README reserves BSAA and seeded-humanisation protocols; do not reproduce without written clearance."},
+    {"repository":"ljrseals-dev/Vocal-Calibration","commit":"9f6bcc2ecf61d0fa2785254299e3d636aa9dda78","license_file":"MIT","integration":"adapter-candidate","restriction":"Review NOTICE, patent draft, third-party models and consent requirements."},
+    {"repository":"ljrseals-dev/business-plan","commit":"b78c72d6aee1734c6720cc60208243cf7c849538","license_file":"Apache-2.0","integration":"architecture-reference","restriction":"Review code notices; do not present business projections as verified product facts."},
+    {"repository":"ljrseals-dev/upgraded-waffle","commit":"a0d9550445e956b7216b1df25789a174c2e0939b","license_file":"MIT","integration":"tts-adapter-candidate","restriction":"Harmonia codec is reserved and not production-ready."},
+    {"repository":"ljrseals-dev/oracle","commit":"6bff0da06d47c7f9d78baddb474aa46f48837e94","license_file":"MIT","integration":"research-only","restriction":"Full render, musical quality and generalization remain open."},
+    {"repository":"ljrseals-dev/StackAlign-Music-Research","commit":"069b29616ad665461bb1c29ab0d726a5adcf2954","license_file":"MIT","integration":"architecture-reference","restriction":"README says static review only; runtime clearance pending."},
+    {"repository":"ljrseals-dev/the-versifier","commit":"984906d6bd5bf9b38774b4b7e03c83d89ddfd7af","license_file":"MIT","integration":"lyrics-adapter-candidate","restriction":"Meter is an estimate and engine output is templated."},
+    {"repository":"ljrseals-dev/blowtorch","commit":"ae9b4e57859c2bb65642343c3c194928878d8ae7","license_file":"MIT","integration":"browser-tool-adapter-candidate","restriction":"Formant accuracy degrades at high pitch; consent/style restrictions apply."},
+    {"repository":"ljrseals-dev/BiggieFlow","commit":"bd3eef7575190ebe7486cd73398190d6adb0e7e4","license_file":"MIT","integration":"cadence-consent-adapter-candidate","restriction":"No TTS model, tokenizer, vocoder or pretrained voice weights included."},
+    {"repository":"ljrseals-dev/singerflow","commit":"3bd602fbab3c940b6434055f63ba39e7706fe011","license_file":"MIT","integration":"browser-practice-adapter-candidate","restriction":"Formant estimation has documented high-pitch limitations; not voice identity synthesis."},
+    {"repository":"ljrseals-dev/MSD_musicnn_optimized","commit":"32cf5d3a73accdfbcfd5ea39e496560d26f19d69","license_file":"MIT","integration":"audio-tagging-adapter-candidate","restriction":"Checkpoint SHA is documented; forward-pass parity, upstream rights and task-level evaluation remain unverified."}
+  ],
+  "implementation_status": {
+    "project_schema": "implemented",\n    "project_atomic_save_load": "implemented",\n    "lyrics_diagnostics": "implemented-low-confidence",\n    "music_theory_helpers": "implemented-limited-major-natural-minor",\n    "arrangement_section_validation": "implemented",
+    "deterministic_prompt_compiler": "implemented",
+    "pcm_wav_metadata_inspection": "implemented",
+    "checkpoint_sha256_verification": "implemented",
+    "weights_only_checkpoint_loader": "implemented-not-runtime-tested",
+    "local_hash_audit": "implemented",
+    "cli": "implemented",
+    "musicnn_forward_pass": "not-run",
+    "cross_repository_runtime_integration": "not-implemented",
+    "suno_api_or_browser_automation": "not-implemented"
+  },
+  "rights_boundary": {
+    "target_pack": "personal-use-non-commercial-non-redistributable",
+    "target_pack_copied": false,
+    "third_party_model_weights_copied": false,
+    "protected_generative_system_protocols_copied": false
+  }
+}
