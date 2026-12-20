@@ -1,0 +1,103 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from suno_music_maker.composition.intelligence import (
+    DurationModel, RhythmModel, RhythmToken, RhythmTokenizer,
+    optimize_voice_leading, plan_modulation, substitute_chord,
+    transform_motif, evaluate_symbolic_events,
+)
+from suno_music_maker.composition.training_intelligence import (
+    train_duration_model, train_rhythm_model,
+)
+from suno_music_maker.composition.core import NoteEvent, Section, ChordEvent
+
+
+class RhythmIntelligenceTests(unittest.TestCase):
+    def test_token_round_trip_and_bar_boundary(self):
+        token = RhythmToken(15, 4, 3, "staccato")
+        self.assertEqual(RhythmToken.decode(token.encode()), token)
+        tokenizer = RhythmTokenizer(grid_ticks=120, bar_ticks=3840)
+        fitted = tokenizer.fit_to_bar((RhythmToken(30, 4), RhythmToken(31, 4)))
+        self.assertEqual(fitted, (RhythmToken(30, 2),))
+
+    def test_rhythm_training_sampling_and_fingerprint_are_deterministic(self):
+        records = [{"sequences": [{
+            "track": "Piano", "onsets": [0, 480, 960, 1440],
+            "durations": [480, 240, 480, 240],
+        }]}]
+        model = train_rhythm_model(records, order=2)
+        first = model.generate(seed=19, max_events=4)
+        second = model.generate(seed=19, max_events=4)
+        self.assertEqual(first, second)
+        self.assertEqual(model.fingerprint, model.fingerprint)
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "rhythm.json"
+            model.save(path)
+            loaded = RhythmModel.load(path)
+            self.assertEqual(loaded.fingerprint, model.fingerprint)
+
+    def test_empty_rhythm_training_rejected(self):
+        with self.assertRaises(ValueError):
+            train_rhythm_model([])
+
+
+class DurationIntelligenceTests(unittest.TestCase):
+    def test_duration_model_trains_predicts_positive_and_round_trips(self):
+        records = [{"sequences": [{
+            "track": "Bass", "durations": [120, 240, 480, 480],
+        }]}]
+        model = train_duration_model(records)
+        value = model.predict(instrument="bass", seed=42, max_units=16)
+        self.assertGreater(value, 0)
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "duration.json"
+            model.save(path)
+            loaded = DurationModel.load(path)
+            self.assertEqual(loaded.predict(instrument="bass", seed=42), value)
+
+    def test_missing_instrument_distribution_rejected(self):
+        model = DurationModel()
+        with self.assertRaises(ValueError):
+            model.predict(instrument="guitar", seed=1)
+
+
+class HarmonyAndMotifTests(unittest.TestCase):
+    def test_substitutions_are_contextual_and_validated(self):
+        self.assertEqual(substitute_chord(0, "maj7", "tritone"), (6, "7"))
+        with self.assertRaises(ValueError):
+            substitute_chord(0, "maj7", "unknown")
+
+    def test_voice_leading_is_deterministic_and_register_bounded(self):
+        chords = [(0, "maj7"), (9, "min7"), (2, "min7"), (7, "7")]
+        first = optimize_voice_leading(chords, low=48, high=84)
+        second = optimize_voice_leading(chords, low=48, high=84)
+        self.assertEqual(first, second)
+        self.assertEqual(len(first), len(chords))
+        for voicing in first:
+            self.assertTrue(all(48 <= pitch <= 84 for pitch in voicing))
+            self.assertTrue(all(a < b for a, b in zip(voicing, voicing[1:])))
+
+    def test_modulation_plans_validate_relationship(self):
+        plan = plan_modulation(0, 9, method="relative", current_mode="major", target_mode="natural_minor")
+        self.assertEqual(plan["to_key_pc"], 9)
+        with self.assertRaises(ValueError):
+            plan_modulation(0, 5, method="relative")
+
+    def test_motif_transformations(self):
+        motif = (2, -1, 3, -2)
+        self.assertEqual(transform_motif(motif, "invert"), (-2, 1, -3, 2))
+        self.assertEqual(transform_motif(motif, "retrograde"), (-2, 3, -1, 2))
+        self.assertEqual(transform_motif(motif, "fragment"), (2, -1))
+
+    def test_objective_metrics_do_not_claim_subjective_quality(self):
+        notes = (NoteEvent(0, 240, 60), NoteEvent(240, 240, 64))
+        chords = (ChordEvent(0, 960, 0, "maj7", "Cmaj7"),)
+        sections = (Section("verse", 0, 1, .5, .5),)
+        report = evaluate_symbolic_events(notes, chords, sections, ticks_per_bar=3840)
+        self.assertEqual(report["note_count"], 2)
+        self.assertIn("not a subjective", report["interpretation"])
+
+
+if __name__ == "__main__":
+    unittest.main()
