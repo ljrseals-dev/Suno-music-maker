@@ -51,3 +51,27 @@ All algorithms are deterministic for the same decoded samples and parameters. Te
 use generated fixtures with known signal properties; synthetic fixture results do not
 establish accuracy on arbitrary commercial recordings. Human-verified annotations must
 remain separate from algorithmic hypotheses.
+
+## MSD MusicNN integration reconnaissance
+
+The configured upstream `ljrseals-dev/MSD_musicnn_optimized` README describes a
+PyTorch `torch.save` state-dict archive containing a pickle metadata stream and
+tensor storages. It documents a 75-key, 50-tag standard MusicNN architecture,
+96-bin log-mel input, 16 kHz mono preprocessing, 512-point STFT, 256-sample hop,
+and approximately three-second patches. These are upstream self-reported
+specifications, not independently reproduced inference results.
+
+The upstream README explicitly says forward-pass/reference parity has not been
+run. Its `musicnn_msd.py` loader calls `torch.load(path, map_location="cpu")`
+without an explicit restricted `weights_only=True` policy. Its `check_keys.py`
+uses a custom pickle unpickler for structural inspection. Neither script is
+executed by this project against an untrusted checkpoint. Do not use ordinary
+pickle deserialization as a model verification shortcut.
+
+The upstream repository contains an MIT LICENSE for its repository code, but
+its README states that original upstream code and weight license terms apply
+and that it does not grant or assert a license for those weights. Therefore
+the checkpoint's redistribution/usage rights remain unresolved. The local
+registry entry remains disabled. No checkpoint was downloaded, loaded, or
+forward-run; tensor parity, labelled evaluation and benchmark status remain
+unverified.
