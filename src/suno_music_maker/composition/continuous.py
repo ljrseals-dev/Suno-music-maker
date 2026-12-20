@@ -110,11 +110,10 @@ class ContinuousComposer:
         ])
         self.rng = random.Random(config.seed)
         config_payload = asdict(config)
-        if (rhythm_model is None and duration_model is None
-                and self.harmonic_substitution_probability == 0.0
-                and not self.enable_voice_leading):
-            # Preserve the exact C11/C12 digest for legacy default restores.
-            digest_payload = config_payload
+        if self.harmonic_substitution_probability == 0.0 and not self.enable_voice_leading:
+            # Preserve exact legacy digests when no C13 harmonic behavior is enabled.
+            digest_payload = (config_payload if rhythm_model is None and duration_model is None
+                              else {"config": config_payload, "models": self.model_fingerprints})
         else:
             digest_payload = {
                 "config": config_payload, "models": self.model_fingerprints,
