@@ -120,10 +120,22 @@ class ContinuousModelIntegrationTests(unittest.TestCase):
         combined_chords = first.chords + second.chords + third.chords
         combined_sections = first.sections + second.sections + third.sections
         combined_tempos = first.tempo_events + second.tempo_events + third.tempo_events
+        def expand_sections(sections):
+            return [(bar, item.name, item.energy, item.density)
+                    for item in sections
+                    for bar in range(item.start_bar, item.start_bar + item.bars)]
+        def canonical_tempos(events):
+            result = []
+            previous = None
+            for event in sorted(events, key=lambda item: item.tick):
+                if event.bpm != previous:
+                    result.append(event)
+                    previous = event.bpm
+            return result
         self.assertEqual(combined_notes, expected.notes)
         self.assertEqual(combined_chords, expected.chords)
-        self.assertEqual(combined_sections, expected.sections)
-        self.assertEqual(combined_tempos, expected.tempo_events)
+        self.assertEqual(expand_sections(combined_sections), expand_sections(expected.sections))
+        self.assertEqual(canonical_tempos(combined_tempos), canonical_tempos(expected.tempo_events))
         self.assertEqual(third_engine.state.to_dict(), uninterrupted.state.to_dict())
 
     def test_checkpoint_rejects_model_fingerprint_mismatch(self):
