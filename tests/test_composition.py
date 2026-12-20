@@ -83,9 +83,7 @@ class MarkovCompositionTests(unittest.TestCase):
             self.assertGreater(sum(len(t.notes) for t in generated.tracks),0)
 
     def test_zero_velocity_note_on_closes_overlapping_notes(self):
-        events=(b"\\x00\\x90\\x3c\\x5a" + b"\\x00\\x90\\x3c\\x50" +
-                b"\\x83\\x60\\x90\\x3c\\x00" + b"\\x83\\x60\\x80\\x3c\\x00" +
-                b"\\x00\\xff\\x2f\\x00")
+        events=bytes.fromhex("00 90 3c 5a 00 90 3c 50 83 60 90 3c 00 83 60 80 3c 00 00 ff 2f 00")
         midi=(b"MThd"+struct.pack(">IHHH",6,0,1,480)+
               b"MTrk"+struct.pack(">I",len(events))+events)
         with tempfile.TemporaryDirectory() as temp:
