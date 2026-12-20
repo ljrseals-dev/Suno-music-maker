@@ -1,0 +1,359 @@
+"""Stateful, segment-oriented symbolic composition.
+
+The coordinator is independent of Endless Engine's private generator. It applies
+its section-stream and Markov-harmony ideas using Suno Music Maker's canonical
+960-PPQ events and JSON checkpoint state.
+"""
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass
+import hashlib
+import json
+import random
+from typing import Iterable, Sequence
+
+from .core import (
+    CHORDS, TICKS_PER_QUARTER, ChordEvent, CompositionConfig, Composer,
+    MarkovModel, NoteEvent, Section, Song, TempoEvent, TimeSignatureEvent,
+    Track,
+)
+from .state import CompositionState
+
+_SECTION_BARS = {
+    "intro": 4, "verse": 8, "pre_chorus": 4, "chorus": 8,
+    "bridge": 4, "final_chorus": 8, "outro": 4, "vamp": 8,
+}
+_SECTION_LEVELS = {
+    "intro": (.28, .28), "verse": (.48, .44), "pre_chorus": (.68, .58),
+    "chorus": (.88, .76), "bridge": (.60, .50), "final_chorus": (1.0, .88),
+    "outro": (.25, .22), "vamp": (.72, .64),
+}
+_TRACKS = (
+    ("Lead", 0, 81), ("Bass", 1, 33), ("Piano", 2, 0),
+    ("Electric Piano", 3, 4), ("Guitar", 4, 27), ("Pads", 5, 89),
+    ("Percussion", 6,  shaker_program := 46), ("Drums", 9, 0),
+)
+_TRACK_CHANNELS = {name: channel for name, channel, _ in _TRACKS}
+
+
+@dataclass(frozen=True)
+class CompositionSegment:
+    start_tick: int
+    end_tick: int
+    notes: tuple[NoteEvent, ...]
+    chords: tuple[ChordEvent, ...]
+    sections: tuple[Section, ...]
+    tempo_events: tuple[TempoEvent, ...]
+    def event_fingerprint(self) -> str:
+        payload = {
+            "notes": [asdict(n) for n in self.notes],
+            "chords": [asdict(c) for c in self.chords],
+            "sections": [asdict(s) for s in self.sections],
+            "tempos": [asdict(t) for t in self.tempo_events],
+        }
+        raw = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        return hashlib.sha256(raw).hexdigest()
+
+
+class ContinuousComposer:
+    """Generate bounded segments with exact JSON checkpoint/resume continuity."""
+
+    def __init__(
+        self,
+        config: CompositionConfig,
+        *,
+        segment_bars: int = 8,
+        max_events_per_segment: int = 100_000,
+        state: CompositionState | None = None,
+    ) -> None:
+        if isinstance(segment_bars, bool) or not isinstance(segment_bars, int) or not 1 <= segment_bars <= 256:
+            raise ValueError("segment_bars must be an integer in [1, 256]")
+        if isinstance(max_events_per_segment, bool) or not isinstance(max_events_per_segment, int) or not 1 <= max_events_per_segment <= 1_000_000:
+            raise ValueError("max_events_per_segment must be in [1, 1000000]")
+        self.config = config
+        self.segment_bars = segment_bars
+        self.max_events_per_segment = max_events_per_segment
+        self.ticks_per_bar = config.ticks_per_bar
+        self.root = Composer(config)
+        self.scale = self.root.scale
+        self._macro = MarkovModel(order=2, alpha=0.15).train([
+            ["intro", "verse", "pre_chorus", "chorus", "verse", "pre_chorus", "chorus", "bridge", "final_chorus", "outro"],
+            ["intro", "verse", "chorus", "verse", "chorus", "bridge", "chorus", "outro"],
+            ["intro", "verse", "pre_chorus", "chorus", "bridge", "final_chorus", "outro"],
+        ])
+        self._harmony = MarkovModel(order=2, alpha=0.2).train([
+            [0, 5, 3, 4, 0, 5, 3, 4, 0],
+            [0, 3, 5, 4, 0, 5, 1, 4, 0],
+            [5, 3, 0, 4, 5, 3, 1, 4, 0],
+            [0, 4, 5, 3, 0, 5, 4, 0],
+        ])
+        self.rng = random.Random(config.seed)
+        self._config_digest = hashlib.sha256(
+            json.dumps(asdict(config), sort_keys=True, separators=(",", ":")).encode("utf-8")
+        ).hexdigest()
+        if state is None:
+            self.state = CompositionState.capture_rng(
+                config.seed,
+                self.rng,
+                current_key=config.key,
+                current_mode=config.mode,
+                current_tempo=round(config.tempo),
+                current_section="intro",
+                arrangement_state={
+                    "config_sha256": self._config_digest,
+                    "section_bars_remaining": _SECTION_BARS["intro"],
+                    "degree_history": [0],
+                    "last_tempo": round(config.tempo),
+                    "bars_generated": 0,
+                },
+                instrument_states={"last_lead": 72, "last_bass": 36, "motif_cursor": 0},
+                active_motifs=[],
+                markov_model_ids=["smm-macro-form-v1", "smm-functional-harmony-v1"],
+            )
+        else:
+            state.validate_state()
+            if state.master_seed != config.seed or state.arrangement_state.get("config_sha256") != self._config_digest:
+                raise ValueError("checkpoint configuration does not match composer configuration")
+            self.state = state
+            self.rng = state.resume()
+
+    def _next_section(self) -> str:
+        history = [
+            item["value"] for item in self.state.transition_history[-16:]
+            if item.get("kind") == "section"
+        ]
+        if not history:
+            history = [self.state.current_section]
+        chosen = self._macro.sample(history, self.rng)
+        if chosen == self.state.current_section:
+            # Avoid a same-section loop while preserving deterministic sampling.
+            alternatives = [name for name in self._macro.vocabulary if name != chosen]
+            chosen = alternatives[self.rng.randrange(len(alternatives))]
+        self.state.transition_history.append({"kind": "section", "value": chosen})
+        self.state.transition_history = self.state.transition_history[-32:]
+        return chosen
+
+    def _section_for_bar(self) -> tuple[str, float, float]:
+        arrangement = self.state.arrangement_state
+        remaining = arrangement.get("section_bars_remaining", 0)
+        if remaining <= 0:
+            section = self._next_section()
+            arrangement["section_bars_remaining"] = _SECTION_BARS.get(section, 8)
+            old_tempo = self.state.current_tempo
+            # Slow, bounded tempo evolution only at section boundaries.
+            delta = self.rng.choice((-2, -1, 0, 0, 1, 2))
+            self.state.current_tempo = max(40, min(220, old_tempo + delta))
+        section = self.state.current_section
+        if arrangement.get("bars_generated", 0) == 0:
+            section = "intro"
+        else:
+            section = self.state.current_section
+        arrangement["section_bars_remaining"] -= 1
+        energy, density = _SECTION_LEVELS.get(section, _SECTION_LEVELS["vamp"])
+        return section, energy, density
+
+    def _next_chord(self, section: str, start: int) -> ChordEvent:
+        history = self.state.arrangement_state.get("degree_history", [0])
+        degree = self._harmony.sample(history, self.rng)
+        if section in ("chorus", "final_chorus", "outro") and self.state.arrangement_state.get("section_bars_remaining") == 0:
+            degree = 0
+        self.state.arrangement_state["degree_history"] = (history + [degree])[-16:]
+        scale_degree = self.scale[degree % len(self.scale)]
+        root_pc = (int(self.state.current_key == "") + 0 + self.root.root) if False else (self.root.root + scale_degree) % 12
+        quality = self.root._quality(degree)
+        symbol = ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")[root_pc] + quality
+        chord = ChordEvent(start, self.ticks_per_bar, root_pc, quality, symbol, section)
+        self.state.current_chord = {"degree": degree, "root_pc": root_pc, "quality": quality, "symbol": symbol}
+        self.state.transition_history.append({"kind": "degree", "value": degree})
+        self.state.transition_history = self.state.transition_history[-32:]
+        return chord
+
+    def _make_bar(self, start: int, section: str, energy: float, density: float) -> tuple[list[NoteEvent], ChordEvent]:
+        c = self.config
+        beat = TICKS_PER_QUARTER * 4 // c.denominator
+        chord = self._next_chord(section, start)
+        notes: list[NoteEvent] = []
+        channel = _TRACK_CHANNELS
+
+        # Piano / electric piano: stable chord voicing and syncopated comping.
+        voicing = self.root._voice(chord, 48, 79)
+        for pitch in voicing:
+            notes.append(NoteEvent(start, min(self.ticks_per_bar, beat * 2), pitch, 62 + round(energy * 24), channel["Piano"], "piano", section=section))
+        if c.style in ("neo_soul", "rnb", "jazz"):
+            for pitch in voicing[1:]:
+                offset = min(self.ticks_per_bar - 1, beat + beat // 2)
+                notes.append(NoteEvent(start + offset, max(1, beat // 3), pitch, 54 + round(energy * 22), channel["Electric Piano"], "electric_piano", section=section))
+
+        # Bass: root/fifth motion with bounded register and anticipation.
+        bass_root = 36 + chord.root_pc
+        if bass_root > 48:
+            bass_root -= 12
+        bass_positions = [0, 2 * beat]
+        if c.style in ("neo_soul", "rnb") and c.syncopation >= .35:
+            bass_positions = [0, beat + beat // 2, 2 * beat, min(self.ticks_per_bar - 1, 3 * beat + beat // 2)]
+        for index, offset in enumerate(bass_positions):
+            pitch = bass_root if index % 2 == 0 else bass_root + 7
+            onset = start + min(offset, self.ticks_per_bar - 1)
+            notes.append(NoteEvent(onset, max(1, min(beat, start + self.ticks_per_bar - onset)), pitch, 82 + self.rng.randint(-6, 8), channel["Bass"], "bass", section=section))
+            self.state.instrument_states["last_bass"] = pitch
+
+        # Lead: bounded motif walk. The motif and cursor live in checkpoint state.
+        if not self.state.active_motifs:
+            intervals = [self.rng.choice((-3, -2, -1, 1, 2, 3)) for _ in range(4)]
+            self.state.active_motifs = [{"id": "motif-1", "intervals": intervals}]
+        motif = self.state.active_motifs[0]["intervals"]
+        cursor = self.state.instrument_states.get("motif_cursor", 0)
+        last = self.state.instrument_states.get("last_lead", 72)
+        subdivisions = max(2, c.numerator * 2)
+        grid = self.ticks_per_bar // subdivisions
+        for step in range(subdivisions):
+            if self.rng.random() > min(.95, density * c.melody_density * 1.8):
+                continue
+            target_interval = motif[cursor % len(motif)]
+            proposed = max(60, min(84, last + target_interval))
+            chord_pcs = {(chord.root_pc + value) % 12 for value in CHORDS[chord.quality]}
+            candidates = [p for p in range(60, 85) if p % 12 in chord_pcs and abs(p - proposed) <= 7]
+            if not candidates:
+                candidates = [p for p in range(60, 85) if p % 12 in self.scale]
+            pitch = min(candidates, key=lambda p: (abs(p - proposed), p))
+            onset = start + step * grid
+            if step % 2 and c.style in ("neo_soul", "rnb", "jazz") and self.rng.random() < c.syncopation * .35:
+                onset += grid // 4
+            if onset >= start + self.ticks_per_bar:
+                continue
+            duration = min(max(60, grid * self.rng.choice((1, 1, 2))), start + self.ticks_per_bar - onset)
+            notes.append(NoteEvent(onset, duration, pitch, max(48, min(112, 72 + round(energy * 24) + self.rng.randint(-6, 6))), channel["Lead"], "lead", section=section))
+            last = pitch
+            cursor += 1
+        self.state.instrument_states["last_lead"] = last
+        self.state.instrument_states["motif_cursor"] = cursor
+
+        # Guitar stabs and sustained pads provide section-dependent arrangement.
+        if section in ("pre_chorus", "chorus", "final_chorus", "bridge") and c.style != "ambient":
+            for pitch in voicing[::2]:
+                offset = min(self.ticks_per_bar - 1, beat * 3 // 2)
+                notes.append(NoteEvent(start + offset, max(1, beat // 3), pitch + 12 if pitch <= 72 else pitch, 48 + round(energy * 22), channel["Guitar"], "guitar", section=section))
+        if section in ("chorus", "final_chorus", "bridge", "vamp"):
+            for pitch in voicing:
+                notes.append(NoteEvent(start, self.ticks_per_bar, pitch + 12 if pitch <= 67 else pitch, 42 + round(energy * 24), channel["Pads"], "pad", section=section))
+
+        # Drum and percussion patterns use the same section energy and global RNG.
+        for beat_index in range(c.numerator):
+            offset = beat_index * beat
+            if beat_index == 0 or (beat_index % 2 == 0 and self.rng.random() < .62):
+                notes.append(NoteEvent(start + offset, max(1, beat // 2), 36, 78 + round(energy * 20), channel["Drums"], "drums", section=section))
+            if (c.numerator == 4 and beat_index in (1, 3)) or (section in ("chorus", "final_chorus") and beat_index % 2 == 1):
+                notes.append(NoteEvent(start + offset, max(1, beat // 2), 38, 68 + round(energy * 18), channel["Drums"], "drums", section=section))
+        for index in range(c.numerator * 2):
+            if self.rng.random() < density:
+                offset = index * (beat // 2)
+                shift = round((beat // 2) * c.swing) if index % 2 else 0
+                onset = start + offset + shift
+                if onset < start + self.ticks_per_bar:
+                    notes.append(NoteEvent(onset, max(1, beat // 4), 42, 50 + round(energy * 24), channel["Percussion"], "percussion", section=section))
+
+        return notes, chord
+
+    def generate_segment(self, bars: int | None = None) -> CompositionSegment:
+        count = self.segment_bars if bars is None else bars
+        if isinstance(count, bool) or not isinstance(count, int) or not 1 <= count <= 256:
+            raise ValueError("segment bars must be in [1, 256]")
+        start_tick = self.state.current_tick
+        all_notes: list[NoteEvent] = []
+        chords: list[ChordEvent] = []
+        sections: list[Section] = []
+        tempos: list[TempoEvent] = []
+        for _ in range(count):
+            arrangement = self.state.arrangement_state
+            if arrangement.get("section_bars_remaining", 0) <= 0:
+                next_section = self._next_section() if arrangement.get("bars_generated", 0) else "intro"
+                if arrangement.get("bars_generated", 0):
+                    old_tempo = self.state.current_tempo
+                    self.state.current_tempo = max(40, min(220, old_tempo + self.rng.choice((-2, -1, 0, 0, 1, 2))))
+                self.state.current_section = next_section
+                arrangement["section_bars_remaining"] = _SECTION_BARS.get(next_section, 8)
+                arrangement["last_tempo"] = arrangement.get("last_tempo", round(self.config.tempo))
+                if self.state.current_tempo != arrangement["last_tempo"]:
+                    tempos.append(TempoEvent(self.state.current_tick, float(self.state.current_tempo)))
+                    arrangement["last_tempo"] = self.state.current_tempo
+            section = self.state.current_section
+            energy, density = _SECTION_LEVELS.get(section, _SECTION_LEVELS["vamp"])
+            bar_notes, chord = self._make_bar(self.state.current_tick, section, energy, density)
+            if len(all_notes) + len(bar_notes) > self.max_events_per_segment:
+                raise ValueError("segment event count exceeds configured limit")
+            all_notes.extend(bar_notes)
+            chords.append(chord)
+            if not sections or sections[-1].name != section:
+                sections.append(Section(section, self.state.current_bar, 1, energy, density))
+            else:
+                previous = sections[-1]
+                sections[-1] = Section(section, previous.start_bar, previous.bars + 1, energy, density)
+            self.state.current_tick += self.ticks_per_bar
+            self.state.current_bar += 1
+            arrangement["section_bars_remaining"] -= 1
+            arrangement["bars_generated"] = arrangement.get("bars_generated", 0) + 1
+        if not tempos and self.state.current_tick == self.ticks_per_bar * count:
+            tempos.append(TempoEvent(start_tick, float(self.state.current_tempo)))
+        self.state.rng_state = list(self.rng.getstate())
+        self.state.validate_state()
+        return CompositionSegment(start_tick, self.state.current_tick,
+                                  tuple(sorted(all_notes, key=lambda n: (n.start, n.channel, n.pitch))),
+                                  tuple(chords), tuple(sections), tuple(tempos))
+
+    def checkpoint(self, path: str) -> None:
+        self.state.checkpoint(path)
+
+    @classmethod
+    def resume_from_checkpoint(
+        cls, config: CompositionConfig, path: str, *, segment_bars: int = 8,
+        max_events_per_segment: int = 100_000,
+    ) -> "ContinuousComposer":
+        state = CompositionState.load_state(path)
+        return cls(config, segment_bars=segment_bars,
+                   max_events_per_segment=max_events_per_segment, state=state)
+
+    def generate_finite(self, bars: int | None = None) -> Song:
+        total = self.config.bars if bars is None else bars
+        if isinstance(total, bool) or not isinstance(total, int) or not 1 <= total <= 512:
+            raise ValueError("finite composition bars must be in [1, 512]")
+        segments: list[CompositionSegment] = []
+        remaining = total
+        while remaining:
+            take = min(self.segment_bars, remaining)
+            segments.append(self.generate_segment(take))
+            remaining -= take
+        notes = [note for segment in segments for note in segment.notes]
+        chords = tuple(chord for segment in segments for chord in segment.chords)
+        sections: list[Section] = []
+        for segment in segments:
+            for section in segment.sections:
+                if sections and sections[-1].name == section.name and sections[-1].start_bar + sections[-1].bars == section.start_bar:
+                    previous = sections[-1]
+                    sections[-1] = Section(previous.name, previous.start_bar, previous.bars + section.bars, section.energy, section.density)
+                else:
+                    sections.append(section)
+        tempo_events = tuple(event for segment in segments for event in segment.tempo_events)
+        if not tempo_events or tempo_events[0].tick != 0:
+            tempo_events = (TempoEvent(0, float(self.config.tempo)),) + tempo_events
+        tracks = []
+        for name, channel, program in _TRACKS:
+            part = tuple(sorted((note for note in notes if note.channel == channel), key=lambda n: (n.start, n.pitch)))
+            if part:
+                tracks.append(Track(name, channel, program, part))
+        return Song(
+            "Continuous composition", TICKS_PER_QUARTER, tempo_events,
+            (TimeSignatureEvent(0, self.config.numerator, self.config.denominator),),
+            self.config.key, self.config.mode, tuple(sections), chords, tuple(tracks),
+            self.config.seed,
+            provenance={
+                "engine": "Suno Music Maker ContinuousComposer",
+                "engine_version": "smm-c11.0",
+                "seed": self.config.seed,
+                "style": self.config.style,
+                "macro_model_id": "smm-macro-form-v1",
+                "harmony_model_id": "smm-functional-harmony-v1",
+                "config_sha256": self._config_digest,
+                "segments": len(segments),
+                "note": "Procedural Markov-conditioned symbolic generation; not a claim of trained artist imitation.",
+            },
+        )
