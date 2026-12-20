@@ -10,7 +10,7 @@ from pathlib import Path
 import struct
 from typing import Any
 
-from .core import NoteEvent, Track, Song
+from .core import NoteEvent, Track, Song, KeySignatureEvent, parse_key
 
 MAX_MIDI_BYTES = 64 * 1024 * 1024
 MAX_TRACKS = 256
@@ -96,6 +96,10 @@ def read_midi(path: str | Path) -> MidiFile:
                     if micros: events.append({"tick":tick,"type":"tempo","bpm":60_000_000/micros})
                 elif meta_type==0x58 and length>=2:
                     events.append({"tick":tick,"type":"time_signature","numerator":value[0],"denominator":2**value[1]})
+                elif meta_type==0x59 and length==2:
+                    signed_sf = value[0] - 256 if value[0] >= 128 else value[0]
+                    events.append({"tick":tick,"type":"key_signature","sharps_flats":signed_sf,
+                                   "mode":"minor" if value[1] else "major"})
                 elif meta_type==0x03:
                     events.append({"tick":tick,"type":"track_name","name":value.decode("utf-8","replace")[:256]})
                 continue
