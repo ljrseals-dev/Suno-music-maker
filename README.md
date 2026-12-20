@@ -33,6 +33,15 @@ Or create an isolated environment with the offline-safe bootstrap:
 
     sh tools/bootstrap.sh
 
+Audio DSP workbench commands:
+
+    suno-music-maker audio inspect ./input.wav
+    suno-music-maker audio analyze ./input.wav
+    suno-music-maker audio process ./input.wav ./processed.wav --normalize-peak-dbfs -1
+
+See [the audio DSP guide](docs/AUDIO_DSP.md) for supported PCM formats, processing options,
+Python APIs, algorithms and limitations.
+
 Useful commands:
 
     suno-music-maker compile examples/project.example.json

@@ -49,6 +49,30 @@ jobs:
           JSON
           suno-music-maker compile /tmp/smm-project.json --output /tmp/smm-output.json
           python -c "import json; d=json.load(open('/tmp/smm-output.json')); assert d['style'] and len(d['project_sha256']) == 64"
+      - name: Audio DSP CLI end-to-end smoke test
+        run: |
+          python - <<'PY'
+          import math, wave
+          with wave.open('/tmp/smm-tone.wav', 'wb') as wav:
+              wav.setnchannels(1)
+              wav.setsampwidth(2)
+              wav.setframerate(8000)
+              samples = (int(12000 * math.sin(2 * math.pi * 440 * i / 8000)) for i in range(8000))
+              import struct
+              wav.writeframes(b''.join(struct.pack('<h', sample) for sample in samples))
+          PY
+          suno-music-maker audio inspect /tmp/smm-tone.wav > /tmp/smm-inspect.json
+          suno-music-maker audio analyze /tmp/smm-tone.wav --frame-size 256 > /tmp/smm-analysis.json
+          suno-music-maker audio process /tmp/smm-tone.wav /tmp/smm-processed.wav --normalize-peak-dbfs -3 --fade-in 0.05 --sample-rate 16000
+          python - <<'PY'
+          import json, wave
+          inspect = json.load(open('/tmp/smm-inspect.json'))
+          analysis = json.load(open('/tmp/smm-analysis.json'))
+          assert inspect['frames'] == 8000 and inspect['sample_rate'] == 8000
+          assert analysis['frequency']['peak_frequency_hz'] > 0
+          with wave.open('/tmp/smm-processed.wav', 'rb') as wav:
+              assert wav.getframerate() == 16000 and wav.getnframes() == 16000
+          PY
       - name: Toolchain doctor smoke test
         run: |
           suno-music-maker doctor --json > /tmp/smm-doctor.json

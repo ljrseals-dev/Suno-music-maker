@@ -5,6 +5,11 @@ import json
 from pathlib import Path
 
 from .audio import inspect_wav
+from .audio_dsp import (
+    convert_channels, detect_silence, dynamic_range_db, equalize_one_pole,
+    fade, frequency_analysis, gain, inspect_audio, normalize_peak, read_wav,
+    resample, spectrogram, trim, write_wav,
+)
 from .checkpoint import verify_msd_musicnn_checkpoint
 from .compiler import compile_prompt
 from .model_registry import load_registry, verify_model_file
@@ -14,6 +19,32 @@ from .toolchains import discover_toolchains
 
 def _json(data: object) -> None:
     print(json.dumps(data, ensure_ascii=False, indent=2))
+
+
+def _audio_parser(sub):
+    audio = sub.add_parser("audio", help="inspect, analyze and process PCM WAV audio")
+    commands = audio.add_subparsers(dest="audio_command", required=True)
+    inspect = commands.add_parser("inspect", help="inspect decoded PCM audio")
+    inspect.add_argument("input")
+    analyze = commands.add_parser("analyze", help="run deterministic signal analysis")
+    analyze.add_argument("input")
+    analyze.add_argument("--frame-size", type=int, default=2048)
+    analyze.add_argument("--silence-threshold-dbfs", type=float, default=-60.0)
+    process = commands.add_parser("process", help="apply deterministic offline DSP and export WAV")
+    process.add_argument("input")
+    process.add_argument("output")
+    process.add_argument("--gain-db", type=float, default=0.0)
+    process.add_argument("--normalize-peak-dbfs", type=float)
+    process.add_argument("--fade-in", type=float, default=0.0)
+    process.add_argument("--fade-out", type=float, default=0.0)
+    process.add_argument("--trim-start", type=float, default=0.0)
+    process.add_argument("--trim-end", type=float)
+    process.add_argument("--sample-rate", type=int)
+    process.add_argument("--channels", type=int, choices=(1, 2))
+    process.add_argument("--eq-mode", choices=("lowpass", "highpass"))
+    process.add_argument("--eq-cutoff-hz", type=float)
+    process.add_argument("--sample-width", type=int, choices=(1, 2, 3, 4), default=2)
+    return audio
 
 
 def main() -> int:
@@ -26,6 +57,8 @@ def main() -> int:
 
     a = sub.add_parser("inspect-wav", help="inspect PCM WAV metadata locally")
     a.add_argument("audio_file")
+
+    _audio_parser(sub)
 
     k = sub.add_parser("verify-checkpoint", help="verify documented MSD MusicNN checkpoint hash")
     k.add_argument("checkpoint")
@@ -56,6 +89,46 @@ def main() -> int:
     if args.command == "inspect-wav":
         _json(inspect_wav(args.audio_file))
         return 0
+    if args.command == "audio":
+        audio = read_wav(args.input)
+        if args.audio_command == "inspect":
+            _json(inspect_audio(audio))
+            return 0
+        if args.audio_command == "analyze":
+            _json({
+                "audio": inspect_audio(audio),
+                "silence_regions": detect_silence(
+                    audio, threshold_dbfs=args.silence_threshold_dbfs),
+                "frequency": frequency_analysis(audio, frame_size=args.frame_size),
+                "spectrogram": spectrogram(
+                    audio, frame_size=args.frame_size,
+                    hop_size=max(1, args.frame_size // 4)),
+                "dynamic_range": dynamic_range_db(audio),
+            })
+            return 0
+        if args.audio_command == "process":
+            if args.trim_start or args.trim_end is not None:
+                audio = trim(audio, args.trim_start, args.trim_end)
+            if args.channels is not None:
+                audio = convert_channels(audio, args.channels)
+            if args.sample_rate is not None:
+                audio = resample(audio, args.sample_rate)
+            if args.gain_db:
+                audio = gain(audio, args.gain_db)
+            if args.normalize_peak_dbfs is not None:
+                audio = normalize_peak(audio, args.normalize_peak_dbfs)
+            if args.fade_in or args.fade_out:
+                audio = fade(audio, fade_in_seconds=args.fade_in,
+                             fade_out_seconds=args.fade_out)
+            if args.eq_mode is not None:
+                if args.eq_cutoff_hz is None:
+                    parser.error("--eq-mode requires --eq-cutoff-hz")
+                audio = equalize_one_pole(
+                    audio, cutoff_hz=args.eq_cutoff_hz, mode=args.eq_mode)
+            path = write_wav(audio, args.output, sample_width=args.sample_width)
+            _json({"output": str(path), "audio": inspect_audio(audio),
+                   "sample_width_bytes": args.sample_width})
+            return 0
     if args.command == "verify-checkpoint":
         result = (verify_msd_musicnn_checkpoint(args.checkpoint, args.sha256)
                   if args.sha256 else verify_msd_musicnn_checkpoint(args.checkpoint))
