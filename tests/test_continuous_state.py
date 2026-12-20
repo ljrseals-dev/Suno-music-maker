@@ -20,8 +20,8 @@ class TickTimingTests(unittest.TestCase):
 
     def test_tempo_map_integrates_piecewise_without_float_accumulation(self):
         tempo = TempoMap((TempoChange(0, 500_000), TempoChange(1920, 1_000_000)))
-        self.assertEqual(tempo.ticks_to_seconds(2880), 3 / 2)
-        self.assertEqual(tempo.seconds_to_ticks("1.5"), Tick(2880))
+        self.assertEqual(tempo.ticks_to_seconds(2880), 2)
+        self.assertEqual(tempo.seconds_to_ticks("1.5"), Tick(2400))
         self.assertEqual(tempo.seconds_to_ticks("1"), Tick(1920))
 
     def test_variable_time_signatures_map_bars_and_beats(self):
