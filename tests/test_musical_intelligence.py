@@ -10,7 +10,8 @@ from suno_music_maker.composition.intelligence import (
 from suno_music_maker.composition.training_intelligence import (
     train_duration_model, train_rhythm_model,
 )
-from suno_music_maker.composition.core import NoteEvent, Section, ChordEvent
+from suno_music_maker.composition.core import NoteEvent, Section, ChordEvent, CompositionConfig
+from suno_music_maker.composition.continuous import ContinuousComposer
 
 
 class RhythmIntelligenceTests(unittest.TestCase):
@@ -60,6 +61,56 @@ class DurationIntelligenceTests(unittest.TestCase):
         model = DurationModel()
         with self.assertRaises(ValueError):
             model.predict(instrument="guitar", seed=1)
+
+
+class ContinuousModelIntegrationTests(unittest.TestCase):
+    def test_learned_models_drive_continuous_generation_and_resume_exactly(self):
+        records = [{"sequences": [{
+            "track": "Lead", "onsets": [0, 480, 960, 1440],
+            "durations": [240, 480, 240, 960],
+        }]}]
+        rhythm = train_rhythm_model(records, order=2)
+        duration = train_duration_model(records)
+        config = CompositionConfig(
+            bars=8, tempo=82, key="C", mode="natural_minor",
+            style="neo_soul", seed=20261220,
+        )
+        uninterrupted = ContinuousComposer(
+            config, segment_bars=4, rhythm_model=rhythm, duration_model=duration,
+        )
+        expected = [uninterrupted.generate_segment() for _ in range(2)]
+        first = ContinuousComposer(
+            config, segment_bars=4, rhythm_model=rhythm, duration_model=duration,
+        )
+        before = first.generate_segment()
+        with tempfile.TemporaryDirectory() as temp:
+            checkpoint = Path(temp) / "state.json"
+            first.checkpoint(checkpoint)
+            resumed = ContinuousComposer.resume_from_checkpoint(
+                config, str(checkpoint), segment_bars=4,
+                rhythm_model=rhythm, duration_model=duration,
+            )
+            after = resumed.generate_segment()
+        self.assertEqual(before.event_fingerprint(), expected[0].event_fingerprint())
+        self.assertEqual(after.event_fingerprint(), expected[1].event_fingerprint())
+        self.assertEqual(resumed.state.rng_state, uninterrupted.state.rng_state)
+
+    def test_checkpoint_rejects_model_fingerprint_mismatch(self):
+        records = [{"sequences": [{"track": "Lead", "onsets": [0, 480],
+                                   "durations": [240, 480]}]}]
+        rhythm = train_rhythm_model(records, order=1)
+        config = CompositionConfig(bars=4, seed=123)
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "state.json"
+            ContinuousComposer(config, rhythm_model=rhythm).checkpoint(path)
+            other = train_rhythm_model(
+                [{"sequences": [{"track": "Lead", "onsets": [0, 960],
+                                 "durations": [480, 240]}]}], order=1,
+            )
+            with self.assertRaises(ValueError):
+                ContinuousComposer.resume_from_checkpoint(
+                    config, str(path), rhythm_model=other,
+                )
 
 
 class HarmonyAndMotifTests(unittest.TestCase):
