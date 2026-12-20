@@ -316,3 +316,175 @@ def analyze_music(audio: AudioBuffer) -> dict[str, Any]:
             "onsets": detect_onsets(audio),
             "provenance": {"engine": "suno_music_maker.music_analysis",
                            "algorithm_version": ALGORITHM_VERSION}}
+
+
+_CHORDS = {
+    "major": (0, 4, 7), "minor": (0, 3, 7), "diminished": (0, 3, 6),
+    "augmented": (0, 4, 8), "sus2": (0, 2, 7), "sus4": (0, 5, 7),
+    "dominant7": (0, 4, 7, 10), "major7": (0, 4, 7, 11),
+    "minor7": (0, 3, 7, 10),
+}
+
+
+def _cosine(a: list[float] | tuple[float, ...], b: list[float] | tuple[float, ...]) -> float:
+    denominator = math.sqrt(sum(x * x for x in a) * sum(x * x for x in b))
+    return sum(x * y for x, y in zip(a, b)) / denominator if denominator else 0.0
+
+
+def estimate_chords(audio: AudioBuffer, *, frame_size: int = 4096,
+                    hop_size: int = 2048) -> dict[str, Any]:
+    """Framewise chroma-template chord hypotheses, merged into contiguous segments."""
+    chroma = chroma_features(audio, frame_size=frame_size, hop_size=hop_size)
+    rows = chroma["frames"]
+    labels = []
+    templates = []
+    for root in range(12):
+        for quality, intervals in _CHORDS.items():
+            vector = [0.0] * 12
+            for interval in intervals:
+                vector[(root + interval) % 12] = 1.0
+            templates.append((root, quality, vector))
+    for row in rows:
+        if max(row, default=0.0) <= 1e-12:
+            labels.append(None)
+            continue
+        ranked = sorted(((_cosine(row, vector), root, quality)
+                         for root, quality, vector in templates), reverse=True)
+        score, root, quality = ranked[0]
+        labels.append((root, quality, score))
+    frame_seconds = hop_size / audio.sample_rate
+    chords = []
+    start = 0
+    while start < len(labels):
+        current = labels[start]
+        end = start + 1
+        while end < len(labels) and (
+            (current is None and labels[end] is None) or
+            (current is not None and labels[end] is not None and
+             current[:2] == labels[end][:2])
+        ):
+            end += 1
+        if current is not None:
+            root, quality, score = current
+            symbol = PITCH_NAMES[root] + {
+                "major": "", "minor": "m", "diminished": "dim",
+                "augmented": "aug", "sus2": "sus2", "sus4": "sus4",
+                "dominant7": "7", "major7": "maj7", "minor7": "m7",
+            }[quality]
+            chords.append({"start_seconds": round(start * frame_seconds, 6),
+                           "end_seconds": round(min(audio.duration_seconds, end * frame_seconds), 6),
+                           "root": PITCH_NAMES[root], "quality": quality, "symbol": symbol,
+                           "template_similarity": round(score, 5),
+                           "algorithm": "chroma_template_v1"})
+        start = end
+    return {"algorithm": "chroma_template_v1", "algorithm_version": ALGORITHM_VERSION,
+            "chords": chords,
+            "limitations": ["Template match is a heuristic, not verified harmony.",
+                            "Inversions are not distinguished; bass note is not estimated.",
+                            "Framewise nearest-template decisions can be unstable on mixtures."]}
+
+
+def analyze_melody(audio: AudioBuffer, *, frame_size: int = 2048,
+                   hop_size: int = 512) -> dict[str, Any]:
+    pitch = track_pitch(audio, frame_size=frame_size, hop_size=hop_size)
+    frames = pitch["frames"]
+    voiced = [frame for frame in frames if frame["voiced"]]
+    intervals = []
+    for left, right in zip(voiced, voiced[1:]):
+        intervals.append({"from_midi": left["midi_note"], "to_midi": right["midi_note"],
+                          "semitones": right["midi_note"] - left["midi_note"],
+                          "direction": "same" if right["midi_note"] == left["midi_note"]
+                          else ("ascending" if right["midi_note"] > left["midi_note"] else "descending")})
+    notes = extract_notes(pitch)["notes"]
+    midi_values = [n["midi_note"] for n in notes]
+    return {"algorithm": "monophonic_pitch_contour_v1", "notes": notes,
+            "intervals": intervals,
+            "pitch_range_midi": [min(midi_values), max(midi_values)] if midi_values else None,
+            "note_density_per_second": len(notes) / audio.duration_seconds if audio.duration_seconds else 0.0,
+            "limitations": pitch["limitations"] + ["Contour follows monophonic F0 estimates only."]}
+
+
+def audio_features(audio: AudioBuffer, *, frame_size: int = 1024,
+                   hop_size: int = 256) -> dict[str, Any]:
+    samples = _mono(audio)
+    frames = _frames(samples, frame_size, hop_size)
+    window = window_values(frame_size, "hann")
+    features = []
+    for index, frame in enumerate(frames):
+        spectrum = fft(tuple(x * w for x, w in zip(frame, window)))
+        mags = [abs(x) for x in spectrum[:frame_size // 2 + 1]]
+        total = sum(mags)
+        frequencies = [i * audio.sample_rate / frame_size for i in range(len(mags))]
+        centroid = sum(f * m for f, m in zip(frequencies, mags)) / total if total else 0.0
+        cumulative = 0.0
+        rolloff = 0.0
+        for f, magnitude in zip(frequencies, mags):
+            cumulative += magnitude
+            if cumulative >= total * 0.85:
+                rolloff = f
+                break
+        zcr = sum((frame[i] >= 0) != (frame[i - 1] >= 0)
+                  for i in range(1, len(frame))) / max(1, len(frame) - 1)
+        features.append({"time_seconds": round(index * hop_size / audio.sample_rate, 6),
+                         "rms": _rms(frame), "spectral_centroid_hz": centroid,
+                         "spectral_rolloff_85_hz": rolloff, "zero_crossing_rate": zcr})
+    chroma = chroma_features(audio, frame_size=max(1024, 2 ** int(math.log2(frame_size))),
+                             hop_size=hop_size)
+    return {"algorithm": "frame_spectral_features_v1", "algorithm_version": ALGORITHM_VERSION,
+            "sample_rate": audio.sample_rate, "frame_size": frame_size, "hop_size": hop_size,
+            "frames": features, "mean_rms": sum(x["rms"] for x in features) / len(features),
+            "mean_spectral_centroid_hz": sum(x["spectral_centroid_hz"] for x in features) / len(features),
+            "chroma": chroma["chroma"],
+            "limitations": ["Features are signal descriptors, not perceptual quality scores."]}
+
+
+def analyze_structure(audio: AudioBuffer, *, frame_size: int = 4096,
+                      hop_size: int = 2048, similarity_threshold: float = 0.92) -> dict[str, Any]:
+    """Neutral repeated-window hypotheses based on cosine similarity of chroma vectors."""
+    if not 0 <= similarity_threshold <= 1:
+        raise ValueError("similarity_threshold must be between 0 and 1")
+    chroma = chroma_features(audio, frame_size=frame_size, hop_size=hop_size)
+    rows = chroma["frames"]
+    frame_seconds = hop_size / audio.sample_rate
+    window = max(1, round(4.0 / frame_seconds))
+    segments = []
+    for start in range(0, len(rows), window):
+        part = rows[start:start + window]
+        if not part:
+            continue
+        vector = [sum(row[i] for row in part) / len(part) for i in range(12)]
+        segments.append({"start_seconds": start * frame_seconds,
+                         "end_seconds": min(audio.duration_seconds, (start + len(part)) * frame_seconds),
+                         "feature": vector})
+    repeated = []
+    for i in range(len(segments)):
+        for j in range(i + 2, len(segments)):
+            score = _cosine(segments[i]["feature"], segments[j]["feature"])
+            if score >= similarity_threshold:
+                repeated.append({"first_start_seconds": round(segments[i]["start_seconds"], 3),
+                                 "second_start_seconds": round(segments[j]["start_seconds"], 3),
+                                 "similarity": round(score, 5)})
+    boundaries = []
+    for left, right in zip(segments, segments[1:]):
+        if _cosine(left["feature"], right["feature"]) < 0.5:
+            boundaries.append(round(right["start_seconds"], 3))
+    return {"algorithm": "fixed_window_chroma_recurrence_v1",
+            "algorithm_version": ALGORITHM_VERSION, "section_windows": [
+                {"start_seconds": round(s["start_seconds"], 3),
+                 "end_seconds": round(s["end_seconds"], 3),
+                 "label": "unclassified_section"} for s in segments],
+            "candidate_boundaries_seconds": boundaries, "repeated_windows": repeated,
+            "limitations": ["Fixed four-second windows; boundaries are coarse.",
+                            "Repeated chroma is not proof of verse/chorus identity.",
+                            "No learned embeddings or self-similarity matrix is computed."]}
+
+
+def compare_audio_features(reference: AudioBuffer, target: AudioBuffer) -> dict[str, Any]:
+    """Compare aggregate chroma with cosine similarity; score is not a perceptual percentage."""
+    left = chroma_features(reference)["chroma"]
+    right = chroma_features(target)["chroma"]
+    score = _cosine(left, right)
+    return {"algorithm": "aggregate_chroma_cosine_v1",
+            "similarity_score": round(score, 6),
+            "score_interpretation": "Cosine similarity of normalized aggregate chroma; not a perceptual percentage.",
+            "limitations": ["Ignores timing, arrangement, timbre and production differences."]}
