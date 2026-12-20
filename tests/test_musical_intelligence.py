@@ -138,6 +138,21 @@ class ContinuousModelIntegrationTests(unittest.TestCase):
         self.assertEqual(canonical_tempos(combined_tempos), canonical_tempos(expected.tempo_events))
         self.assertEqual(third_engine.state.to_dict(), uninterrupted.state.to_dict())
 
+    def test_c11_checkpoint_migrates_with_no_model_fingerprints(self):
+        import json
+        config = CompositionConfig(bars=4, seed=321)
+        original = ContinuousComposer(config)
+        legacy = original.state.to_dict()
+        legacy["arrangement_state"].pop("rhythm_model_sha256", None)
+        legacy["arrangement_state"].pop("duration_model_sha256", None)
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "c11-state.json"
+            path.write_text(json.dumps(legacy), encoding="utf-8")
+            migrated = ContinuousComposer.resume_from_checkpoint(config, str(path))
+        self.assertIsNone(migrated.state.arrangement_state["rhythm_model_sha256"])
+        self.assertIsNone(migrated.state.arrangement_state["duration_model_sha256"])
+        self.assertEqual(migrated.state.current_tick, original.state.current_tick)
+
     def test_checkpoint_rejects_model_fingerprint_mismatch(self):
         records = [{"sequences": [{"track": "Lead", "onsets": [0, 480],
                                    "durations": [240, 480]}]}]
