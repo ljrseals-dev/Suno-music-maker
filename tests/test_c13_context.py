@@ -48,7 +48,7 @@ class C13ContextTests(unittest.TestCase):
             C13CompositionContext(1, 80, "C", "major", 1920, groove=groove)
 
     def test_global_scheduler_stable_order_and_duplicate_rejection(self):
-        scheduler = GlobalEventScheduler(max_events=4)
+        scheduler = GlobalEventScheduler(max_events=3)
         scheduler.add(ScheduledEvent(120, 2, "bass", "b-on", "note_on", {"pitch": 36}))
         scheduler.add(ScheduledEvent(120, 1, "piano", "p-on", "note_on", {"pitch": 60}))
         scheduler.add(ScheduledEvent(120, 2, "bass", "b-off", "note_off", {"pitch": 36}))
