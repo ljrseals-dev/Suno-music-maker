@@ -195,9 +195,11 @@ class TimeSignatureMap:
             bars = Fraction(segment_ticks, 1) / bar_ticks
             if index + 1 < len(self.changes) and bars.denominator != 1:
                 raise ValueError("time-signature change is not aligned to a complete bar")
-            completed_bars += bars.numerator
+            whole_bars = bars.numerator // bars.denominator
+            completed_bars += whole_bars
             if end == value:
-                beat_offset = (bars - bars.numerator) * Fraction(change.numerator * 4, change.denominator)
+                remainder = bars - whole_bars
+                beat_offset = remainder * Fraction(change.numerator * 4, change.denominator)
                 return BarPosition(completed_bars, beat_offset)
         return BarPosition(completed_bars, Fraction(0))
 
