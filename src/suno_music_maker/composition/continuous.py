@@ -31,7 +31,7 @@ _SECTION_LEVELS = {
 _TRACKS = (
     ("Lead", 0, 81), ("Bass", 1, 33), ("Piano", 2, 0),
     ("Electric Piano", 3, 4), ("Guitar", 4, 27), ("Pads", 5, 89),
-    ("Percussion", 6,  shaker_program := 46), ("Drums", 9, 0),
+    ("Percussion", 6, 0), ("Drums", 9, 0),
 )
 _TRACK_CHANNELS = {name: channel for name, channel, _ in _TRACKS}
 
@@ -159,7 +159,7 @@ class ContinuousComposer:
             degree = 0
         self.state.arrangement_state["degree_history"] = (history + [degree])[-16:]
         scale_degree = self.scale[degree % len(self.scale)]
-        root_pc = (int(self.state.current_key == "") + 0 + self.root.root) if False else (self.root.root + scale_degree) % 12
+        root_pc = (self.root.root + scale_degree) % 12
         quality = self.root._quality(degree)
         symbol = ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")[root_pc] + quality
         chord = ChordEvent(start, self.ticks_per_bar, root_pc, quality, symbol, section)
