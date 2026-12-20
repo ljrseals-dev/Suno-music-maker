@@ -24,7 +24,7 @@ Suno-music-maker is the only repository changed in this milestone. All source re
 
 ## Implemented in this milestone
 
-The src/suno_music_maker package adds a dependency-free core: validated ProjectSpec data; deterministic Style/Lyrics/Exclude compilation; PCM WAV metadata inspection without upload; SHA-256 checkpoint verification and weights-only PyTorch loading; append-only local hash audit records that do not persist lyrics, prompts or audio; and CLI commands for compilation, WAV inspection and checkpoint verification.
+The src/suno_music_maker package adds a dependency-free core: validated ProjectSpec data; deterministic Style/Lyrics/Exclude compilation; spelling-based lyric diagnostics marked low-confidence; note, scale, triad and transposition helpers; section/bar/energy arrangement validation; atomic JSON project save/load; PCM WAV metadata inspection without upload; SHA-256 checkpoint verification and weights-only PyTorch loading; append-only local hash audit records that do not persist lyrics, prompts or audio; and CLI commands for compilation, WAV inspection and checkpoint verification.
 
 The checkpoint helper checks the README's expected digest before calling torch.load(weights_only=True). It deliberately refuses unrestricted pickle fallback. A matching checksum proves file identity only, not architecture correctness, output parity or tag accuracy.
 
