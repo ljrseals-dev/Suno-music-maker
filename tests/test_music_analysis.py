@@ -4,7 +4,8 @@ import unittest
 from suno_music_maker.audio_dsp import AudioBuffer
 from suno_music_maker.music_analysis import (
     chroma_features, detect_onsets, estimate_key, estimate_tempo,
-    extract_notes, onset_strength, track_beats, track_pitch,
+    extract_notes, onset_strength, track_beats, track_pitch, estimate_chords,
+    analyze_melody, analyze_structure, audio_features, compare_audio_features,
 )
 
 
