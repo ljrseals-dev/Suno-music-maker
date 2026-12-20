@@ -19,7 +19,7 @@ from .core import (
 )
 from .state import CompositionState
 from .intelligence import (DurationModel, RhythmModel, optimize_voice_leading, substitute_chord)
-from .c13 import C13CompositionContext
+from .c13 import C13CompositionContext, GlobalEventScheduler, ScheduledEvent
 from .modulation import ModulationEngine
 
 _SECTION_BARS = {
@@ -214,6 +214,8 @@ class ContinuousComposer:
         self.scale = scale_pitches(parse_key(self.state.current_key), self.state.current_mode)
         self.state.arrangement_state["modulation_schedule"] = list(self.modulation_schedule)
         self.state.arrangement_state["c13_context"] = self.c13_context.to_dict()
+        saved_scheduler = self.state.arrangement_state.get("scheduler_state")
+        self.scheduler = GlobalEventScheduler.from_dict(saved_scheduler) if saved_scheduler else GlobalEventScheduler(max_events=self.max_events_per_segment * 2 + 2048)
 
     def _apply_due_modulation(self) -> None:
         for item in self.modulation_schedule:
@@ -471,11 +473,60 @@ class ContinuousComposer:
             arrangement["bars_generated"] = arrangement.get("bars_generated", 0) + 1
         if not tempos and self.state.current_tick == start_tick + self.ticks_per_bar * count:
             tempos.append(TempoEvent(start_tick, float(self.state.current_tempo)))
+        # One shared scheduler is the ordering authority for every instrument,
+        # chord, section and tempo event in this generated segment.
+        self.scheduler = GlobalEventScheduler(max_events=self.max_events_per_segment * 2 + 2048)
+        for index, note in enumerate(sorted(all_notes, key=lambda n: (
+                n.start, n.channel, n.pitch, n.duration, n.instrument, n.velocity))):
+            identity = f"{start_tick}:{index}:{note.start}:{note.channel}:{note.pitch}:{note.duration}:{note.instrument}"
+            event_id = hashlib.sha256(identity.encode("utf-8")).hexdigest()[:24]
+            payload = {
+                "pitch": note.pitch, "velocity": note.velocity, "channel": note.channel,
+                "instrument": note.instrument, "duration": note.duration,
+                "section": note.section,
+            }
+            self.scheduler.add(ScheduledEvent(
+                tick=note.start, priority=2, track_id=f"channel-{note.channel}",
+                event_id=event_id + "-on", kind="NOTE_ON", payload=payload,
+            ))
+            self.scheduler.add(ScheduledEvent(
+                tick=note.start + note.duration, priority=0, track_id=f"channel-{note.channel}",
+                event_id=event_id + "-off", kind="NOTE_OFF",
+                payload={"pitch": note.pitch, "channel": note.channel, "instrument": note.instrument},
+            ))
+        for index, chord in enumerate(chords):
+            self.scheduler.add(ScheduledEvent(
+                tick=chord.start, priority=1, track_id="harmony",
+                event_id=hashlib.sha256(f"{start_tick}:chord:{index}:{chord.start}".encode()).hexdigest()[:24],
+                kind="CHORD_CHANGE", payload=asdict(chord),
+            ))
+        for index, section in enumerate(sections):
+            tick = section.start_bar * self.ticks_per_bar
+            self.scheduler.add(ScheduledEvent(
+                tick=tick, priority=1, track_id="arrangement",
+                event_id=hashlib.sha256(f"{start_tick}:section:{index}:{section.start_bar}".encode()).hexdigest()[:24],
+                kind="SECTION_CHANGE", payload=asdict(section),
+            ))
+        for index, tempo in enumerate(tempos):
+            self.scheduler.add(ScheduledEvent(
+                tick=tempo.tick, priority=1, track_id="conductor",
+                event_id=hashlib.sha256(f"{start_tick}:tempo:{index}:{tempo.tick}".encode()).hexdigest()[:24],
+                kind="TEMPO_CHANGE", payload=asdict(tempo),
+            ))
+        ordered_events = self.scheduler.ordered()
+        scheduled_notes = tuple(sorted((
+            NoteEvent(
+                event.tick, event.payload["duration"], event.payload["pitch"],
+                event.payload["velocity"], event.payload["channel"],
+                event.payload["instrument"], section=event.payload["section"],
+            )
+            for event in ordered_events if event.kind == "NOTE_ON"
+        ), key=lambda n: (n.start, n.channel, n.pitch)))
+        self.state.arrangement_state["scheduler_state"] = self.scheduler.to_dict()
         self.state.rng_state = list(self.rng.getstate())
         self.state.validate_state()
         return CompositionSegment(start_tick, self.state.current_tick,
-                                  tuple(sorted(all_notes, key=lambda n: (n.start, n.channel, n.pitch))),
-                                  tuple(chords), tuple(sections), tuple(tempos))
+                                  scheduled_notes, tuple(chords), tuple(sections), tuple(tempos))
 
     def checkpoint(self, path: str) -> None:
         self.state.checkpoint(path)
