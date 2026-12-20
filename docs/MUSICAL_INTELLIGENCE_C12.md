@@ -86,11 +86,24 @@ as corpus-trained.
 
 ## Verification status
 
-The C12 tests added in `tests/test_musical_intelligence.py` are written but
-have not been run in this execution. Python 3.10/3.12 CI for the C12 head is
-therefore NOT RUN until GitHub Actions reports a run for the C12 head. No real
-MIDI corpus was present in the repository tree inspected for this tranche, so
-corpus training and model quality evaluation are NOT RUN.
+Latest C12 head: `dece90fb8fd24eb30b4cc4e808725634232213d1`.
+
+GitHub Actions run `50673278572` completed successfully on Python 3.10 and
+3.12. Both jobs passed compileall, all 74 unit tests, CLI compile smoke test,
+audio DSP and music-analysis CLI smoke tests, toolchain/model-registry checks,
+symbolic composition/MIDI corpus end-to-end tests including rhythm/duration
+training and model-conditioned continuous generation, and wheel build.
+
+The 128-bar uninterrupted-versus-32+32+64 checkpoint test and C11 additive
+checkpoint migration test passed on both Python versions. Exact unit-test
+summaries: Python 3.10 `Ran 74 tests in 6.071s`; Python 3.12
+`Ran 74 tests in 3.283s`.
+
+Local clone/test execution was NOT RUN because this execution environment could
+not resolve github.com. No real external MIDI corpus was present or trained
+during this tranche; CI used a generated MIDI fixture for CLI integration
+smoke coverage only. External-corpus training, model quality evaluation,
+subjective listening tests and hardware performance benchmarks remain NOT RUN.
 
 ## Research repository compatibility matrix
 
