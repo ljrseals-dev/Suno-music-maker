@@ -1,0 +1,23 @@
+{
+  "schema": "suno-music-maker.model-registry.v1",
+  "models": [
+    {
+      "model_id": "msd-musicnn-fp16",
+      "display_name": "MSD MusicNN optimized FP16 checkpoint",
+      "source_repository": "https://github.com/ljrseals-dev/MSD_musicnn_optimized",
+      "expected_sha256": "17f79e34e075c2b9b94d394b5f1d82819db28e8887a7e2a6d0618e33540d81db",
+      "expected_input": {"sample_rate_hz": 16000, "channels": 1, "mel_bins": 96, "patch_seconds_approx": 3},
+      "output_count": 50,
+      "license_status": "blocked_pending_upstream_weight_and_data_rights_review",
+      "enabled": false,
+      "readiness": "discovered",
+      "required_gates": [
+        "checkpoint_bytes_and_sha256", "safe_tensor_only_loading", "exact_state_dict_shapes",
+        "upstream_code_and_weight_license_review", "preprocessing_reference_parity",
+        "fixed_input_forward_pass", "labelled_holdout_macro_roc_auc_and_pr_auc",
+        "fp32_fp16_drift_and_per_tag_calibration"
+      ],
+      "checkpoint_in_repository": false
+    }
+  ]
+}
