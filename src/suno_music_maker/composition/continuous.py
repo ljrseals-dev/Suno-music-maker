@@ -100,7 +100,8 @@ class ContinuousComposer:
                 current_tempo=round(config.tempo),
                 current_section="intro",
                 arrangement_state={
-                    "config_sha256": self._config_digest,\n                    "config": asdict(config),
+                    "config_sha256": self._config_digest,
+                    "config": asdict(config),
                     "section_bars_remaining": _SECTION_BARS["intro"],
                     "degree_history": [0],
                     "last_tempo": round(config.tempo),
