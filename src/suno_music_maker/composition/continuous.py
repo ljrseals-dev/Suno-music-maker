@@ -100,7 +100,7 @@ class ContinuousComposer:
                 current_tempo=round(config.tempo),
                 current_section="intro",
                 arrangement_state={
-                    "config_sha256": self._config_digest,
+                    "config_sha256": self._config_digest,\n                    "config": asdict(config),
                     "section_bars_remaining": _SECTION_BARS["intro"],
                     "degree_history": [0],
                     "last_tempo": round(config.tempo),
@@ -292,7 +292,7 @@ class ContinuousComposer:
             self.state.current_bar += 1
             arrangement["section_bars_remaining"] -= 1
             arrangement["bars_generated"] = arrangement.get("bars_generated", 0) + 1
-        if not tempos and self.state.current_tick == self.ticks_per_bar * count:
+        if not tempos and self.state.current_tick == start_tick + self.ticks_per_bar * count:
             tempos.append(TempoEvent(start_tick, float(self.state.current_tempo)))
         self.state.rng_state = list(self.rng.getstate())
         self.state.validate_state()
