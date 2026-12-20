@@ -19,7 +19,7 @@ class RhythmIntelligenceTests(unittest.TestCase):
         self.assertEqual(RhythmToken.decode(token.encode()), token)
         tokenizer = RhythmTokenizer(grid_ticks=120, bar_ticks=3840)
         fitted = tokenizer.fit_to_bar((RhythmToken(30, 4), RhythmToken(31, 4)))
-        self.assertEqual(fitted, (RhythmToken(30, 2),))
+        self.assertEqual(fitted, (RhythmToken(30, 2), RhythmToken(31, 1)))
 
     def test_rhythm_training_sampling_and_fingerprint_are_deterministic(self):
         records = [{"sequences": [{
