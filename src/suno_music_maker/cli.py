@@ -19,7 +19,8 @@ from .music_analysis import (analyze_music, estimate_tempo, track_beats, estimat
                              track_pitch, extract_notes, estimate_chords,
                              analyze_melody, analyze_structure, audio_features,
                              compare_audio_features)
-from .composition import (CompositionConfig, Composer, ContinuousComposer, CompositionState,\n                           evaluate_song, write_midi, validate_midi, read_midi, midi_notes)
+from .composition import (CompositionConfig, Composer, ContinuousComposer, CompositionState,
+                           evaluate_song, write_midi, validate_midi, read_midi, midi_notes)
 from .composition.training import ingest_midi_directory, train_pitch_model, train_interval_model, save_model, load_model
 
 
