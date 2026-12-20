@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Suno Music Maker local model registry",
+  "type": "object",
+  "required": ["schema", "models"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "suno-music-maker.model-registry.v1"},
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["model_id", "display_name", "license_status", "enabled", "readiness"],
+        "properties": {
+          "model_id": {"type": "string", "minLength": 1},
+          "display_name": {"type": "string", "minLength": 1},
+          "source_repository": {"type": "string", "format": "uri"},
+          "expected_sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+          "license_status": {"type": "string"},
+          "enabled": {"type": "boolean"},
+          "readiness": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}
