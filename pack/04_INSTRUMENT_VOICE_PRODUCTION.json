@@ -1,0 +1,2137 @@
+{
+  "version": "5.0",
+  "status": "音楽語彙・制作候補。元のSuno出力や音声の検証なし。",
+  "categories": {
+    "A": "奏法/音楽技法（一般用語。楽器と様式を確認）",
+    "B": "音色・演奏・制作上の描写",
+    "C": "局所の変化・手順。厳密性は未検証"
+  },
+  "usage": "楽器/歌声/音響を今回の目的で選ぶ。A/B/Cは効果の順位ではない。原語とプロンプト断片を区別。Sunoが本当に演奏したかは別に聴く。",
+  "source_ids": [
+    "P01",
+    "P02",
+    "O04"
+  ],
+  "entries": [
+    {
+      "term": "fingerstyle bass",
+      "family": "bass",
+      "category": "A",
+      "meaning": "指弾きベース",
+      "prompt_fragment": "fingerstyle bass groove",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I001"
+    },
+    {
+      "term": "fretless glissando",
+      "family": "bass",
+      "category": "A",
+      "meaning": "フレットレス楽器の連続音高移行",
+      "prompt_fragment": "fretless bass slides",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I002"
+    },
+    {
+      "term": "pick bass",
+      "family": "bass",
+      "category": "A",
+      "meaning": "ピックで弾くベース",
+      "prompt_fragment": "pick-driven bass eighth notes",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I003"
+    },
+    {
+      "term": "pop bass technique",
+      "family": "bass",
+      "category": "A",
+      "meaning": "弦を引っ張ってはじく奏法",
+      "prompt_fragment": "popped bass accents",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I004"
+    },
+    {
+      "term": "slap bass",
+      "family": "bass",
+      "category": "A",
+      "meaning": "打弦を使うベース奏法",
+      "prompt_fragment": "slapped electric bass",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I005"
+    },
+    {
+      "term": "bass counterline",
+      "family": "bass",
+      "category": "B",
+      "meaning": "主旋律に応答する低音線",
+      "prompt_fragment": "melodic bass counterline",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I006"
+    },
+    {
+      "term": "muted bass notes",
+      "family": "bass",
+      "category": "B",
+      "meaning": "短く減衰させた低音",
+      "prompt_fragment": "muted bass notes between kick hits",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I007"
+    },
+    {
+      "term": "walking bass",
+      "family": "bass",
+      "category": "B",
+      "meaning": "拍をつなぐ低音旋律",
+      "prompt_fragment": "walking upright bass",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I008"
+    },
+    {
+      "term": "bowed cymbal",
+      "family": "drums",
+      "category": "A",
+      "meaning": "奏法名",
+      "prompt_fragment": "bowed cymbal",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I009"
+    },
+    {
+      "term": "brush sweeps",
+      "family": "drums",
+      "category": "A",
+      "meaning": "ブラシで円を描くなどの擦奏",
+      "prompt_fragment": "brushed snare sweeps",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I010"
+    },
+    {
+      "term": "cross-stick",
+      "family": "drums",
+      "category": "A",
+      "meaning": "スティックを使ったリム中心の打音",
+      "prompt_fragment": "cross-stick snare groove",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I011"
+    },
+    {
+      "term": "cymbal choke",
+      "family": "drums",
+      "category": "A",
+      "meaning": "シンバルを手などで制止",
+      "prompt_fragment": "short cymbal chokes",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I012"
+    },
+    {
+      "term": "djembe bass tone slap",
+      "family": "drums",
+      "category": "A",
+      "meaning": "ジャンベの代表的な打音を使い分ける",
+      "prompt_fragment": "djembe bass, tone and slap responses",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I013"
+    },
+    {
+      "term": "flam",
+      "family": "drums",
+      "category": "A",
+      "meaning": "主打音直前の装飾打音",
+      "prompt_fragment": "snare flams",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I014"
+    },
+    {
+      "term": "ghost notes",
+      "family": "drums",
+      "category": "A",
+      "meaning": "小音量で補助的な打音",
+      "prompt_fragment": "snare ghost notes",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I015"
+    },
+    {
+      "term": "mallet roll",
+      "family": "drums",
+      "category": "A",
+      "meaning": "マレットを連続打して持続感を作る",
+      "prompt_fragment": "soft marimba rolls",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I016"
+    },
+    {
+      "term": "paradiddle",
+      "family": "drums",
+      "category": "A",
+      "meaning": "左右を交互・連続させる基礎打法",
+      "prompt_fragment": "paradiddle-based snare pattern",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I017"
+    },
+    {
+      "term": "rimshot",
+      "family": "drums",
+      "category": "A",
+      "meaning": "ヘッドとリムを同時に打つ",
+      "prompt_fragment": "snare rimshot accents",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I018"
+    },
+    {
+      "term": "tabla bayan pitch bend",
+      "family": "drums",
+      "category": "A",
+      "meaning": "左手側の太鼓で音高を変化",
+      "prompt_fragment": "tabla bayan pitch bends",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I019"
+    },
+    {
+      "term": "abrupt hand damping",
+      "family": "drums",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "abrupt hand damping",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I020"
+    },
+    {
+      "term": "blast beat",
+      "family": "drums",
+      "category": "B",
+      "meaning": "高速反復による極端な打楽器パターン",
+      "prompt_fragment": "blast-beat drumming",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I021"
+    },
+    {
+      "term": "brushed rim",
+      "family": "drums",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "brushed rim",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I022"
+    },
+    {
+      "term": "double-kick pattern",
+      "family": "drums",
+      "category": "B",
+      "meaning": "両足などで連続するキック",
+      "prompt_fragment": "double-kick drum pattern",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I023"
+    },
+    {
+      "term": "dry repeated ticks",
+      "family": "drums",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "dry repeated ticks",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I024"
+    },
+    {
+      "term": "hi-hat foot chick",
+      "family": "drums",
+      "category": "B",
+      "meaning": "足で閉じるハイハット音",
+      "prompt_fragment": "foot-closed hi-hat accents",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I025"
+    },
+    {
+      "term": "muted strokes",
+      "family": "drums",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "muted strokes",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I026"
+    },
+    {
+      "term": "open hi-hat accents",
+      "family": "drums",
+      "category": "B",
+      "meaning": "開いたハイハットでアクセント",
+      "prompt_fragment": "open hi-hat offbeats",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I027"
+    },
+    {
+      "term": "ride cymbal pattern",
+      "family": "drums",
+      "category": "B",
+      "meaning": "ライドで拍感を作る",
+      "prompt_fragment": "swing ride-cymbal pulse",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I028"
+    },
+    {
+      "term": "tom-led builds",
+      "family": "drums",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "tom-led builds",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I029"
+    },
+    {
+      "term": "accelerating tremolo",
+      "family": "drums",
+      "category": "C",
+      "meaning": "局所変化・保持の意図",
+      "prompt_fragment": "accelerating tremolo",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I030"
+    },
+    {
+      "term": "change mallets and repeat the same motif",
+      "family": "drums",
+      "category": "C",
+      "meaning": "局所変化・保持の意図",
+      "prompt_fragment": "change mallets and repeat the same motif",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I031"
+    },
+    {
+      "term": "gradually shorten the gaps between strokes",
+      "family": "drums",
+      "category": "C",
+      "meaning": "局所変化・保持の意図",
+      "prompt_fragment": "gradually shorten the gaps between strokes",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I032"
+    },
+    {
+      "term": "gradually shortening stroke intervals",
+      "family": "drums",
+      "category": "C",
+      "meaning": "局所変化・保持の意図",
+      "prompt_fragment": "gradually shortening stroke intervals",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I033"
+    },
+    {
+      "term": "glissando",
+      "family": "general",
+      "category": "A",
+      "meaning": "奏法名",
+      "prompt_fragment": "glissando",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I034"
+    },
+    {
+      "term": "harmonics",
+      "family": "general",
+      "category": "A",
+      "meaning": "奏法名",
+      "prompt_fragment": "harmonics",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I035"
+    },
+    {
+      "term": "sautillé",
+      "family": "general",
+      "category": "A",
+      "meaning": "奏法名",
+      "prompt_fragment": "sautillé",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I036"
+    },
+    {
+      "term": "clipped chords",
+      "family": "general",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "clipped chords",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I037"
+    },
+    {
+      "term": "melodic bass lines",
+      "family": "general",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "melodic bass lines",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I038"
+    },
+    {
+      "term": "restrained sustained swells",
+      "family": "general",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "restrained sustained swells",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I039"
+    },
+    {
+      "term": "rounded muted attacks",
+      "family": "general",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "rounded muted attacks",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I040"
+    },
+    {
+      "term": "short dry plucked interjections",
+      "family": "general",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "short dry plucked interjections",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I041"
+    },
+    {
+      "term": "soft sustained countermelody",
+      "family": "general",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "soft sustained countermelody",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I042"
+    },
+    {
+      "term": "sparse answering phrases",
+      "family": "general",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "sparse answering phrases",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I043"
+    },
+    {
+      "term": "thin grainy harmonics",
+      "family": "general",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "thin grainy harmonics",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I044"
+    },
+    {
+      "term": "repeat the same melody unchanged",
+      "family": "general",
+      "category": "C",
+      "meaning": "局所変化・保持の意図",
+      "prompt_fragment": "repeat the same melody unchanged",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I045"
+    },
+    {
+      "term": "return to the exact same pitch",
+      "family": "general",
+      "category": "C",
+      "meaning": "局所変化・保持の意図",
+      "prompt_fragment": "return to the exact same pitch",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I046"
+    },
+    {
+      "term": "alternate picking",
+      "family": "guitar",
+      "category": "A",
+      "meaning": "上下のピッキングを交互に行う",
+      "prompt_fragment": "alternate-picked guitar runs",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I047"
+    },
+    {
+      "term": "chicken picking",
+      "family": "guitar",
+      "category": "A",
+      "meaning": "短いアタックを強調するカントリー系ピッキング",
+      "prompt_fragment": "chicken-picked guitar fills",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I048"
+    },
+    {
+      "term": "downpicking",
+      "family": "guitar",
+      "category": "A",
+      "meaning": "下方向のピッキング",
+      "prompt_fragment": "downpicked guitar riffs",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I049"
+    },
+    {
+      "term": "fingerpicking",
+      "family": "guitar",
+      "category": "A",
+      "meaning": "奏法名",
+      "prompt_fragment": "fingerpicking",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I050"
+    },
+    {
+      "term": "flamenco picado",
+      "family": "guitar",
+      "category": "A",
+      "meaning": "交互指弾きの速い単音フレーズ",
+      "prompt_fragment": "flamenco picado runs",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I051"
+    },
+    {
+      "term": "hammer-on and pull-off",
+      "family": "guitar",
+      "category": "A",
+      "meaning": "左手などの打弦・離弦で滑らかに音をつなぐ",
+      "prompt_fragment": "legato guitar runs",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I052"
+    },
+    {
+      "term": "natural harmonics",
+      "family": "guitar",
+      "category": "A",
+      "meaning": "弦の節を利用した倍音",
+      "prompt_fragment": "ringing guitar harmonics",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I053"
+    },
+    {
+      "term": "palm-muted playing",
+      "family": "guitar",
+      "category": "A",
+      "meaning": "奏法名",
+      "prompt_fragment": "palm-muted playing",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I054"
+    },
+    {
+      "term": "pinch harmonics",
+      "family": "guitar",
+      "category": "A",
+      "meaning": "ピックと指などで倍音を強調",
+      "prompt_fragment": "pinch-harmonic accents",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I055"
+    },
+    {
+      "term": "rasgueado",
+      "family": "guitar",
+      "category": "A",
+      "meaning": "奏法名",
+      "prompt_fragment": "rasgueado",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I056"
+    },
+    {
+      "term": "slide guitar",
+      "family": "guitar",
+      "category": "A",
+      "meaning": "スライドによる連続音高変化",
+      "prompt_fragment": "slide guitar answers",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I057"
+    },
+    {
+      "term": "string bending",
+      "family": "guitar",
+      "category": "A",
+      "meaning": "弦を押し上げて音高を変える",
+      "prompt_fragment": "blues guitar bends",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I058"
+    },
+    {
+      "term": "strumming",
+      "family": "guitar",
+      "category": "A",
+      "meaning": "複数弦を掃くように弾く",
+      "prompt_fragment": "rhythmic acoustic strumming",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I059"
+    },
+    {
+      "term": "sweep picking",
+      "family": "guitar",
+      "category": "A",
+      "meaning": "複数弦を一方向へ連続して弾く",
+      "prompt_fragment": "swept guitar arpeggios",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I060"
+    },
+    {
+      "term": "Travis picking",
+      "family": "guitar",
+      "category": "A",
+      "meaning": "交互低音を伴う指弾きの一系統",
+      "prompt_fragment": "Travis-picked acoustic guitar",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I061"
+    },
+    {
+      "term": "tremolo picking",
+      "family": "guitar",
+      "category": "A",
+      "meaning": "高速で同音などを反復ピッキング",
+      "prompt_fragment": "tremolo-picked guitar line",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I062"
+    },
+    {
+      "term": "two-hand tapping",
+      "family": "guitar",
+      "category": "A",
+      "meaning": "両手を指板で使うタッピング",
+      "prompt_fragment": "two-hand tapped guitar motif",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I063"
+    },
+    {
+      "term": "ebow sustain",
+      "family": "guitar",
+      "category": "B",
+      "meaning": "電磁的な弦励振によるような持続音",
+      "prompt_fragment": "sustained electric guitar swells",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I064"
+    },
+    {
+      "term": "offbeat skank",
+      "family": "guitar",
+      "category": "B",
+      "meaning": "裏拍の短いコード演奏",
+      "prompt_fragment": "offbeat guitar chops",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I065"
+    },
+    {
+      "term": "open-string drone",
+      "family": "guitar",
+      "category": "B",
+      "meaning": "開放弦を持続・反復する音響",
+      "prompt_fragment": "open-string drone beneath melody",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I066"
+    },
+    {
+      "term": "arpeggiated piano",
+      "family": "keys",
+      "category": "A",
+      "meaning": "和音を分散して弾く",
+      "prompt_fragment": "flowing piano arpeggios",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I067"
+    },
+    {
+      "term": "block chords",
+      "family": "keys",
+      "category": "A",
+      "meaning": "複数音をまとまった和音で弾く",
+      "prompt_fragment": "rhythmic block chords",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I068"
+    },
+    {
+      "term": "broken chords",
+      "family": "keys",
+      "category": "A",
+      "meaning": "和音を時間方向へ分けて弾く",
+      "prompt_fragment": "broken-chord piano accompaniment",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I069"
+    },
+    {
+      "term": "half-pedal",
+      "family": "keys",
+      "category": "A",
+      "meaning": "奏法名",
+      "prompt_fragment": "half-pedal",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I070"
+    },
+    {
+      "term": "prepared piano",
+      "family": "keys",
+      "category": "A",
+      "meaning": "弦などへ物を配置して音色を変えるピアノ",
+      "prompt_fragment": "prepared piano percussive tones",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I071"
+    },
+    {
+      "term": "stride left hand",
+      "family": "keys",
+      "category": "A",
+      "meaning": "低音と和音を交互に弾くピアノ左手",
+      "prompt_fragment": "stride piano left hand",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I072"
+    },
+    {
+      "term": "una corda",
+      "family": "keys",
+      "category": "A",
+      "meaning": "グランドピアノの弱音ペダル等による音色変化",
+      "prompt_fragment": "una corda piano passage",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I073"
+    },
+    {
+      "term": "clavinet stabs",
+      "family": "keys",
+      "category": "B",
+      "meaning": "短く切ったクラビネット音",
+      "prompt_fragment": "syncopated clavinet stabs",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I074"
+    },
+    {
+      "term": "dry staccato notes",
+      "family": "keys",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "dry staccato notes",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I075"
+    },
+    {
+      "term": "isolated low notes",
+      "family": "keys",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "isolated low notes",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I076"
+    },
+    {
+      "term": "jazz comping",
+      "family": "keys",
+      "category": "B",
+      "meaning": "即興的に和声・リズムを支える伴奏",
+      "prompt_fragment": "syncopated jazz piano comping",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I077"
+    },
+    {
+      "term": "organ drawbar tone",
+      "family": "keys",
+      "category": "B",
+      "meaning": "ドローバーで作る倍音構成の音色",
+      "prompt_fragment": "drawbar organ chord replies",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I078"
+    },
+    {
+      "term": "organ Leslie rotation",
+      "family": "keys",
+      "category": "B",
+      "meaning": "回転スピーカーに由来するオルガン音像",
+      "prompt_fragment": "swirling rotary-speaker organ",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I079"
+    },
+    {
+      "term": "overlapping resonant chords",
+      "family": "keys",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "overlapping resonant chords",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I080"
+    },
+    {
+      "term": "restrained resonance",
+      "family": "keys",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "restrained resonance",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I081"
+    },
+    {
+      "term": "sparse high-register responses",
+      "family": "keys",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "sparse high-register responses",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I082"
+    },
+    {
+      "term": "sustain pedal release",
+      "family": "keys",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "sustain pedal release",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I083"
+    },
+    {
+      "term": "bitcrushed texture",
+      "family": "production",
+      "category": "B",
+      "meaning": "ビット深度低下風の粗い音像",
+      "prompt_fragment": "bitcrushed percussion accents",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I084"
+    },
+    {
+      "term": "chorus effect",
+      "family": "production",
+      "category": "B",
+      "meaning": "揺らぎを重ねた厚みのある音像",
+      "prompt_fragment": "chorused guitar texture",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I085"
+    },
+    {
+      "term": "close-miked",
+      "family": "production",
+      "category": "B",
+      "meaning": "近接収音の聴感",
+      "prompt_fragment": "close-miked acoustic guitar",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I086"
+    },
+    {
+      "term": "dry sound",
+      "family": "production",
+      "category": "B",
+      "meaning": "残響の少ない音像",
+      "prompt_fragment": "dry rhythmic guitar",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I087"
+    },
+    {
+      "term": "flanger",
+      "family": "production",
+      "category": "B",
+      "meaning": "短い可変遅延の干渉による音像",
+      "prompt_fragment": "flanged synth sweep",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I088"
+    },
+    {
+      "term": "hall reverb",
+      "family": "production",
+      "category": "B",
+      "meaning": "ホールに似た長い空間",
+      "prompt_fragment": "hall-like orchestral ambience",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I089"
+    },
+    {
+      "term": "live ensemble feel",
+      "family": "production",
+      "category": "B",
+      "meaning": "生演奏的な相互作用の聴感",
+      "prompt_fragment": "live ensemble interaction",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I090"
+    },
+    {
+      "term": "lo-fi texture",
+      "family": "production",
+      "category": "B",
+      "meaning": "意図的な粗さを伴う音像",
+      "prompt_fragment": "lo-fi tape-like texture",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I091"
+    },
+    {
+      "term": "mono soundstage",
+      "family": "production",
+      "category": "B",
+      "meaning": "モノラル中心の音像",
+      "prompt_fragment": "narrow mono soundstage",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I092"
+    },
+    {
+      "term": "natural dynamics",
+      "family": "production",
+      "category": "B",
+      "meaning": "強弱が残る音響意図",
+      "prompt_fragment": "natural acoustic dynamics",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I093"
+    },
+    {
+      "term": "parallel compression feel",
+      "family": "production",
+      "category": "B",
+      "meaning": "原音と圧縮音を混ぜたような密度",
+      "prompt_fragment": "dense yet punchy drum texture",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I094"
+    },
+    {
+      "term": "phaser",
+      "family": "production",
+      "category": "B",
+      "meaning": "位相由来の動くフィルター感",
+      "prompt_fragment": "phased electric piano",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I095"
+    },
+    {
+      "term": "pitch-corrected vocal",
+      "family": "production",
+      "category": "B",
+      "meaning": "音高補正が強く感じられる歌声",
+      "prompt_fragment": "audibly pitch-corrected hook",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I096"
+    },
+    {
+      "term": "plate reverb",
+      "family": "production",
+      "category": "B",
+      "meaning": "プレート残響の聴感",
+      "prompt_fragment": "plate reverb on vocal",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I097"
+    },
+    {
+      "term": "room ambience",
+      "family": "production",
+      "category": "B",
+      "meaning": "室内の反射を感じる音像",
+      "prompt_fragment": "natural room ambience",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I098"
+    },
+    {
+      "term": "slapback delay",
+      "family": "production",
+      "category": "B",
+      "meaning": "短い反復エコー",
+      "prompt_fragment": "slapback vocal echo",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I099"
+    },
+    {
+      "term": "spring reverb",
+      "family": "production",
+      "category": "B",
+      "meaning": "スプリング残響の聴感",
+      "prompt_fragment": "spring-reverb guitar",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I100"
+    },
+    {
+      "term": "tape saturation",
+      "family": "production",
+      "category": "B",
+      "meaning": "テープ的な飽和・倍音",
+      "prompt_fragment": "gentle tape saturation",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I101"
+    },
+    {
+      "term": "vocoder",
+      "family": "production",
+      "category": "B",
+      "meaning": "音声などのスペクトルで別信号を変調する音色",
+      "prompt_fragment": "vocoder vocal layer",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I102"
+    },
+    {
+      "term": "wide stereo soundstage",
+      "family": "production",
+      "category": "B",
+      "meaning": "左右に広がる音像",
+      "prompt_fragment": "wide instrumental stereo field",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I103"
+    },
+    {
+      "term": "arco",
+      "family": "strings",
+      "category": "A",
+      "meaning": "奏法名",
+      "prompt_fragment": "arco",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I104"
+    },
+    {
+      "term": "Bartók pizzicato",
+      "family": "strings",
+      "category": "A",
+      "meaning": "弦を指板へ打ちつけるようなピッツィカート",
+      "prompt_fragment": "snap pizzicato accents",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I105"
+    },
+    {
+      "term": "bowed harmonics",
+      "family": "strings",
+      "category": "A",
+      "meaning": "奏法名",
+      "prompt_fragment": "bowed harmonics",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I106"
+    },
+    {
+      "term": "col legno",
+      "family": "strings",
+      "category": "A",
+      "meaning": "奏法名",
+      "prompt_fragment": "col legno",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I107"
+    },
+    {
+      "term": "con sordino",
+      "family": "strings",
+      "category": "A",
+      "meaning": "ミュートを装着した演奏",
+      "prompt_fragment": "muted string ensemble",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I108"
+    },
+    {
+      "term": "double stops",
+      "family": "strings",
+      "category": "A",
+      "meaning": "二弦の同時発音",
+      "prompt_fragment": "fiddle double stops",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I109"
+    },
+    {
+      "term": "détaché",
+      "family": "strings",
+      "category": "A",
+      "meaning": "音を個別の弓で明瞭に弾く",
+      "prompt_fragment": "détaché string figures",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I110"
+    },
+    {
+      "term": "legato bowing",
+      "family": "strings",
+      "category": "A",
+      "meaning": "滑らかに弓でつなぐ",
+      "prompt_fragment": "legato violin melody",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I111"
+    },
+    {
+      "term": "martelé",
+      "family": "strings",
+      "category": "A",
+      "meaning": "強いアタックを伴う明瞭な弓奏",
+      "prompt_fragment": "martelé violin accents",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I112"
+    },
+    {
+      "term": "measured tremolo",
+      "family": "strings",
+      "category": "A",
+      "meaning": "拍に沿った反復弓奏",
+      "prompt_fragment": "measured string tremolo",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I113"
+    },
+    {
+      "term": "non vibrato",
+      "family": "strings",
+      "category": "A",
+      "meaning": "ヴィブラートを抑えた弓奏",
+      "prompt_fragment": "non-vibrato string tones",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I114"
+    },
+    {
+      "term": "pizzicato",
+      "family": "strings",
+      "category": "A",
+      "meaning": "奏法名",
+      "prompt_fragment": "pizzicato",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I115"
+    },
+    {
+      "term": "portamento",
+      "family": "strings",
+      "category": "A",
+      "meaning": "音高間を滑らかに移行",
+      "prompt_fragment": "expressive violin portamento",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I116"
+    },
+    {
+      "term": "senza sordino",
+      "family": "strings",
+      "category": "A",
+      "meaning": "ミュートを外した演奏",
+      "prompt_fragment": "strings return without mutes",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I117"
+    },
+    {
+      "term": "spiccato",
+      "family": "strings",
+      "category": "A",
+      "meaning": "奏法名",
+      "prompt_fragment": "spiccato",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I118"
+    },
+    {
+      "term": "sul ponticello",
+      "family": "strings",
+      "category": "A",
+      "meaning": "奏法名",
+      "prompt_fragment": "sul ponticello",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I119"
+    },
+    {
+      "term": "sul tasto",
+      "family": "strings",
+      "category": "A",
+      "meaning": "奏法名",
+      "prompt_fragment": "sul tasto",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I120"
+    },
+    {
+      "term": "tremolo",
+      "family": "strings",
+      "category": "A",
+      "meaning": "奏法名",
+      "prompt_fragment": "tremolo",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I121"
+    },
+    {
+      "term": "unmeasured tremolo",
+      "family": "strings",
+      "category": "A",
+      "meaning": "拍内で細かく反復する弓奏",
+      "prompt_fragment": "unmeasured violin tremolo",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I122"
+    },
+    {
+      "term": "bow contact / bow pressure changes",
+      "family": "strings",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "bow contact / bow pressure changes",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I123"
+    },
+    {
+      "term": "sparse dry plucks",
+      "family": "strings",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "sparse dry plucks",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I124"
+    },
+    {
+      "term": "thin grainy sustained harmonics",
+      "family": "strings",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "thin grainy sustained harmonics",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I125"
+    },
+    {
+      "term": "warm round legato",
+      "family": "strings",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "warm round legato",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I126"
+    },
+    {
+      "term": "bow contact gradually moves toward the bridge",
+      "family": "strings",
+      "category": "C",
+      "meaning": "局所変化・保持の意図",
+      "prompt_fragment": "bow contact gradually moves toward the bridge",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I127"
+    },
+    {
+      "term": "gradually move the bow toward the bridge",
+      "family": "strings",
+      "category": "C",
+      "meaning": "局所変化・保持の意図",
+      "prompt_fragment": "gradually move the bow toward the bridge",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I128"
+    },
+    {
+      "term": "repeat the same short melody while gradually moving the bow toward the bridge",
+      "family": "strings",
+      "category": "C",
+      "meaning": "局所変化・保持の意図",
+      "prompt_fragment": "repeat the same short melody while gradually moving the bow toward the bridge",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I129"
+    },
+    {
+      "term": "return from near-bridge bowing to the earlier warm contact point",
+      "family": "strings",
+      "category": "C",
+      "meaning": "局所変化・保持の意図",
+      "prompt_fragment": "return from near-bridge bowing to the earlier warm contact point",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I130"
+    },
+    {
+      "term": "return to warm sul tasto bowing",
+      "family": "strings",
+      "category": "C",
+      "meaning": "局所変化・保持の意図",
+      "prompt_fragment": "return to warm sul tasto bowing",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I131"
+    },
+    {
+      "term": "warm sul tasto legato returns",
+      "family": "strings",
+      "category": "C",
+      "meaning": "局所変化・保持の意図",
+      "prompt_fragment": "warm sul tasto legato returns",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I132"
+    },
+    {
+      "term": "808 bass slides",
+      "family": "synth",
+      "category": "B",
+      "meaning": "808系低音の滑らかな音高移行",
+      "prompt_fragment": "sliding 808 bass accents",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I133"
+    },
+    {
+      "term": "arpeggiator",
+      "family": "synth",
+      "category": "B",
+      "meaning": "和音音を順次鳴らす自動パターン",
+      "prompt_fragment": "pulsing synth arpeggiator",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I134"
+    },
+    {
+      "term": "filter sweep",
+      "family": "synth",
+      "category": "B",
+      "meaning": "フィルターの連続変化",
+      "prompt_fragment": "slow low-pass filter sweep",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I135"
+    },
+    {
+      "term": "FM synthesis",
+      "family": "synth",
+      "category": "B",
+      "meaning": "周波数変調による音色",
+      "prompt_fragment": "metallic FM synth tones",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I136"
+    },
+    {
+      "term": "gated synth chords",
+      "family": "synth",
+      "category": "B",
+      "meaning": "音を周期的に切断するようなコード",
+      "prompt_fragment": "rhythmically gated synth chords",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I137"
+    },
+    {
+      "term": "granular texture",
+      "family": "synth",
+      "category": "B",
+      "meaning": "微小な音断片を組み合わせたような音像",
+      "prompt_fragment": "granular sound clouds",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I138"
+    },
+    {
+      "term": "portamento lead",
+      "family": "synth",
+      "category": "B",
+      "meaning": "音高を滑らかにつなぐシンセリード",
+      "prompt_fragment": "gliding monophonic synth lead",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I139"
+    },
+    {
+      "term": "pulse width modulation",
+      "family": "synth",
+      "category": "B",
+      "meaning": "矩形波のデューティ比の変化",
+      "prompt_fragment": "pulse-width-modulated lead",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I140"
+    },
+    {
+      "term": "resonant acid bass",
+      "family": "synth",
+      "category": "B",
+      "meaning": "レゾナンス強調の酸味あるベース音色",
+      "prompt_fragment": "resonant acid bass sequence",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I141"
+    },
+    {
+      "term": "sample chopping",
+      "family": "synth",
+      "category": "B",
+      "meaning": "サンプル的な断片をリズムに並べ替える",
+      "prompt_fragment": "chopped sample-like phrases",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I142"
+    },
+    {
+      "term": "sidechain pumping",
+      "family": "synth",
+      "category": "B",
+      "meaning": "他音の周期に合わせた音量変化の聴感",
+      "prompt_fragment": "bass ducks with the kick",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I143"
+    },
+    {
+      "term": "subtractive synthesis",
+      "family": "synth",
+      "category": "B",
+      "meaning": "フィルターで倍音を削る合成方式",
+      "prompt_fragment": "subtractive synth lead",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I144"
+    },
+    {
+      "term": "tape-loop texture",
+      "family": "synth",
+      "category": "B",
+      "meaning": "反復テープ音源に似た質感",
+      "prompt_fragment": "evolving tape-loop texture",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I145"
+    },
+    {
+      "term": "wavetable synthesis",
+      "family": "synth",
+      "category": "B",
+      "meaning": "波形テーブルの変化による音色",
+      "prompt_fragment": "evolving wavetable pad",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I146"
+    },
+    {
+      "term": "koto string bending",
+      "family": "traditional",
+      "category": "A",
+      "meaning": "琴の弦を押して音高を変化",
+      "prompt_fragment": "koto pitch bends",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I147"
+    },
+    {
+      "term": "oud risha picking",
+      "family": "traditional",
+      "category": "A",
+      "meaning": "リシャによるウードの撥奏",
+      "prompt_fragment": "oud risha-picked phrases",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I148"
+    },
+    {
+      "term": "pipa tremolo",
+      "family": "traditional",
+      "category": "A",
+      "meaning": "琵琶の輪指等で持続感を作る",
+      "prompt_fragment": "pipa tremolo notes",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I149"
+    },
+    {
+      "term": "qanun mandal changes",
+      "family": "traditional",
+      "category": "A",
+      "meaning": "レバーで音高を変えるカーヌーン奏法",
+      "prompt_fragment": "qanun pitch inflections",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I150"
+    },
+    {
+      "term": "shakuhachi meri kari",
+      "family": "traditional",
+      "category": "A",
+      "meaning": "頭部や吹奏角度で音高・音色を変える奏法",
+      "prompt_fragment": "shakuhachi meri and kari phrasing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I151"
+    },
+    {
+      "term": "sitar meend",
+      "family": "traditional",
+      "category": "A",
+      "meaning": "シタールの弦を引く等による音高変化",
+      "prompt_fragment": "sitar meend phrases",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I152"
+    },
+    {
+      "term": "balafon ostinato",
+      "family": "traditional",
+      "category": "B",
+      "meaning": "バラフォンの反復音型",
+      "prompt_fragment": "balafon rhythmic ostinato",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I153"
+    },
+    {
+      "term": "didgeridoo drone",
+      "family": "traditional",
+      "category": "B",
+      "meaning": "ディジュリドゥの持続低音",
+      "prompt_fragment": "didgeridoo drone pulse",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I154"
+    },
+    {
+      "term": "erhu slides",
+      "family": "traditional",
+      "category": "B",
+      "meaning": "二胡の滑らかな音高移行",
+      "prompt_fragment": "erhu portamento phrases",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I155"
+    },
+    {
+      "term": "kora interlocking patterns",
+      "family": "traditional",
+      "category": "B",
+      "meaning": "コラの両手による絡み合う音型",
+      "prompt_fragment": "interlocking kora figures",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I156"
+    },
+    {
+      "term": "shamisen bachi attack",
+      "family": "traditional",
+      "category": "B",
+      "meaning": "撥による明瞭なアタック",
+      "prompt_fragment": "shamisen bachi accents",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I157"
+    },
+    {
+      "term": "sitar chikari drone",
+      "family": "traditional",
+      "category": "B",
+      "meaning": "シタールのチカリ弦の反復",
+      "prompt_fragment": "chikari drone punctuation",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I158"
+    },
+    {
+      "term": "change articulation while keeping the motif",
+      "family": "transition",
+      "category": "C",
+      "meaning": "モチーフを維持し発音方法を変える",
+      "prompt_fragment": "[Bridge: the motif returns in short accents]",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I159"
+    },
+    {
+      "term": "change from brushes to sticks",
+      "family": "transition",
+      "category": "C",
+      "meaning": "ドラムの打具・音色の変化",
+      "prompt_fragment": "[Chorus: drums switch from brushes to sticks]",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I160"
+    },
+    {
+      "term": "lead passes from voice to instrument",
+      "family": "transition",
+      "category": "C",
+      "meaning": "歌唱主題を器楽へ移す意図",
+      "prompt_fragment": "[Instrumental: flute takes over the vocal melody]",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I161"
+    },
+    {
+      "term": "open up muted guitar chords",
+      "family": "transition",
+      "category": "C",
+      "meaning": "ミュートから響くコードへ移行",
+      "prompt_fragment": "[Chorus: muted guitar opens into ringing chords]",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I162"
+    },
+    {
+      "term": "remove and restore the rhythm section",
+      "family": "transition",
+      "category": "C",
+      "meaning": "リズム隊の退場・回帰",
+      "prompt_fragment": "[Break: rhythm section drops out]",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I163"
+    },
+    {
+      "term": "switch from legato to staccato",
+      "family": "transition",
+      "category": "C",
+      "meaning": "同じ楽器で発音の長さを変化",
+      "prompt_fragment": "[Bridge: strings switch to staccato]",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I164"
+    },
+    {
+      "term": "beatboxing",
+      "family": "voice",
+      "category": "A",
+      "meaning": "口や声による打楽器的演奏",
+      "prompt_fragment": "beatboxed rhythm",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I165"
+    },
+    {
+      "term": "belting",
+      "family": "voice",
+      "category": "A",
+      "meaning": "強く響く高音域の歌唱",
+      "prompt_fragment": "belted chorus",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I166"
+    },
+    {
+      "term": "chest voice",
+      "family": "voice",
+      "category": "A",
+      "meaning": "胸声を中心とした発声の意図",
+      "prompt_fragment": "chest-voice lead",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I167"
+    },
+    {
+      "term": "falsetto",
+      "family": "voice",
+      "category": "A",
+      "meaning": "裏声の発声",
+      "prompt_fragment": "airy falsetto lead",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I168"
+    },
+    {
+      "term": "head voice",
+      "family": "voice",
+      "category": "A",
+      "meaning": "頭声を中心とした発声の意図",
+      "prompt_fragment": "head-voice phrases",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I169"
+    },
+    {
+      "term": "humming",
+      "family": "voice",
+      "category": "A",
+      "meaning": "口を閉じた鼻音などで歌う",
+      "prompt_fragment": "hummed melody",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I170"
+    },
+    {
+      "term": "melisma",
+      "family": "voice",
+      "category": "A",
+      "meaning": "一音節に複数の音符を当てる",
+      "prompt_fragment": "melismatic vocal runs",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I171"
+    },
+    {
+      "term": "mixed voice",
+      "family": "voice",
+      "category": "A",
+      "meaning": "複数の声区を滑らかに扱う発声の意図",
+      "prompt_fragment": "mixed-register singing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I172"
+    },
+    {
+      "term": "overtone singing",
+      "family": "voice",
+      "category": "A",
+      "meaning": "倍音を際立たせる歌唱（様式によって技法が異なる）",
+      "prompt_fragment": "overtone-rich singing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I173"
+    },
+    {
+      "term": "scat",
+      "family": "voice",
+      "category": "A",
+      "meaning": "意味を持たない音節を用いる即興歌唱",
+      "prompt_fragment": "scat improvisation",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I174"
+    },
+    {
+      "term": "sprechgesang",
+      "family": "voice",
+      "category": "A",
+      "meaning": "話し声と歌唱の中間的な様式",
+      "prompt_fragment": "speech-like pitched delivery",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I175"
+    },
+    {
+      "term": "vocal vibrato",
+      "family": "voice",
+      "category": "A",
+      "meaning": "歌声の周期的な音高変化",
+      "prompt_fragment": "gentle vocal vibrato",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I176"
+    },
+    {
+      "term": "antiphonal choir",
+      "family": "voice",
+      "category": "B",
+      "meaning": "二群などが交互に応答する合唱",
+      "prompt_fragment": "antiphonal choir responses",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I177"
+    },
+    {
+      "term": "breathy singing",
+      "family": "voice",
+      "category": "B",
+      "meaning": "息の成分が多い歌唱",
+      "prompt_fragment": "breathy melodic lead",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I178"
+    },
+    {
+      "term": "close harmony",
+      "family": "voice",
+      "category": "B",
+      "meaning": "近接した音程の声部による和声",
+      "prompt_fragment": "close vocal harmonies",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I179"
+    },
+    {
+      "term": "crooning",
+      "family": "voice",
+      "category": "B",
+      "meaning": "親密で柔らかな歌唱スタイル",
+      "prompt_fragment": "close crooning vocal",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I180"
+    },
+    {
+      "term": "double-time rap",
+      "family": "voice",
+      "category": "B",
+      "meaning": "速い音節密度のラップ",
+      "prompt_fragment": "double-time rap phrases",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I181"
+    },
+    {
+      "term": "growled vocals",
+      "family": "voice",
+      "category": "B",
+      "meaning": "低くうなるような声質・発声",
+      "prompt_fragment": "growled vocal phrases",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I182"
+    },
+    {
+      "term": "rap flow",
+      "family": "voice",
+      "category": "B",
+      "meaning": "リズムに沿う言葉の配置・流れ",
+      "prompt_fragment": "syncopated rap flow",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I183"
+    },
+    {
+      "term": "raspy singing",
+      "family": "voice",
+      "category": "B",
+      "meaning": "かすれ・ざらつきのある声",
+      "prompt_fragment": "raspy vocal timbre",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I184"
+    },
+    {
+      "term": "screamed vocals",
+      "family": "voice",
+      "category": "B",
+      "meaning": "叫ぶような発声",
+      "prompt_fragment": "screamed refrain",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I185"
+    },
+    {
+      "term": "spoken narration",
+      "family": "voice",
+      "category": "B",
+      "meaning": "歌わない朗読・語り",
+      "prompt_fragment": "clear spoken narration",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I186"
+    },
+    {
+      "term": "straight tone",
+      "family": "voice",
+      "category": "B",
+      "meaning": "ヴィブラートを少なくした声",
+      "prompt_fragment": "straight-tone choral phrases",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I187"
+    },
+    {
+      "term": "unison singing",
+      "family": "voice",
+      "category": "B",
+      "meaning": "複数声が同じ旋律を歌う",
+      "prompt_fragment": "unison group refrain",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I188"
+    },
+    {
+      "term": "vocal counterpoint",
+      "family": "voice",
+      "category": "B",
+      "meaning": "独立した歌声の旋律線",
+      "prompt_fragment": "interwoven vocal countermelodies",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I189"
+    },
+    {
+      "term": "whisper",
+      "family": "voice",
+      "category": "B",
+      "meaning": "囁き声",
+      "prompt_fragment": "whispered verse",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I190"
+    },
+    {
+      "term": "wordless vocals",
+      "family": "voice",
+      "category": "B",
+      "meaning": "歌詞を持たない母音唱など",
+      "prompt_fragment": "wordless vocal melody",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I191"
+    },
+    {
+      "term": "brass fall",
+      "family": "winds",
+      "category": "A",
+      "meaning": "音から下へ崩すようなジャズ等の奏法",
+      "prompt_fragment": "short brass falls",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I192"
+    },
+    {
+      "term": "double tonguing",
+      "family": "winds",
+      "category": "A",
+      "meaning": "複数の舌の動きで速い発音を支える",
+      "prompt_fragment": "double-tongued trumpet figures",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I193"
+    },
+    {
+      "term": "flutter-tonguing",
+      "family": "winds",
+      "category": "A",
+      "meaning": "奏法名",
+      "prompt_fragment": "flutter-tonguing",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I194"
+    },
+    {
+      "term": "hand-stopped horn",
+      "family": "winds",
+      "category": "A",
+      "meaning": "奏法名",
+      "prompt_fragment": "hand-stopped horn",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I195"
+    },
+    {
+      "term": "multiphonics",
+      "family": "winds",
+      "category": "A",
+      "meaning": "管楽器などで複数音を生じさせる特殊奏法",
+      "prompt_fragment": "woodwind multiphonics",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I196"
+    },
+    {
+      "term": "saxophone subtone",
+      "family": "winds",
+      "category": "A",
+      "meaning": "息の多い柔らかいサックス低音など",
+      "prompt_fragment": "breathy saxophone subtone",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I197"
+    },
+    {
+      "term": "single tonguing",
+      "family": "winds",
+      "category": "A",
+      "meaning": "タンギングで音を区切る",
+      "prompt_fragment": "single-tongued flute notes",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I198"
+    },
+    {
+      "term": "slurred phrasing",
+      "family": "winds",
+      "category": "A",
+      "meaning": "タンギングを挟まずにつなぐなどの滑らかな句",
+      "prompt_fragment": "slurred clarinet phrases",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I199"
+    },
+    {
+      "term": "trombone slide glissando",
+      "family": "winds",
+      "category": "A",
+      "meaning": "スライドで音高を移行",
+      "prompt_fragment": "trombone slide glissando",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I200"
+    },
+    {
+      "term": "trumpet cup mute",
+      "family": "winds",
+      "category": "A",
+      "meaning": "カップミュートを使用",
+      "prompt_fragment": "cup-muted trumpet phrases",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I201"
+    },
+    {
+      "term": "trumpet plunger mute",
+      "family": "winds",
+      "category": "A",
+      "meaning": "プランジャーによる開閉・音色変化",
+      "prompt_fragment": "plunger-muted trumpet responses",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I202"
+    },
+    {
+      "term": "trumpet straight mute",
+      "family": "winds",
+      "category": "A",
+      "meaning": "ストレートミュートを使用",
+      "prompt_fragment": "straight-muted trumpet",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I203"
+    },
+    {
+      "term": "adjacent-note trills",
+      "family": "winds",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "adjacent-note trills",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I204"
+    },
+    {
+      "term": "breath noise",
+      "family": "winds",
+      "category": "B",
+      "meaning": "発音に息の成分が聴こえる音色",
+      "prompt_fragment": "audible flute breath texture",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I205"
+    },
+    {
+      "term": "breath tones",
+      "family": "winds",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "breath tones",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I206"
+    },
+    {
+      "term": "breath-supported glissando",
+      "family": "winds",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "breath-supported glissando",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I207"
+    },
+    {
+      "term": "continuous legato on one breath",
+      "family": "winds",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "continuous legato on one breath",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I208"
+    },
+    {
+      "term": "detached tonguing",
+      "family": "winds",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "detached tonguing",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I209"
+    },
+    {
+      "term": "growl tone",
+      "family": "winds",
+      "category": "B",
+      "meaning": "うなりを伴う管楽器の音色",
+      "prompt_fragment": "growling saxophone notes",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "I210"
+    },
+    {
+      "term": "long breath-supported tones",
+      "family": "winds",
+      "category": "B",
+      "meaning": "音色・演奏の描写",
+      "prompt_fragment": "long breath-supported tones",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I211"
+    },
+    {
+      "term": "stop flutter-tonguing completely",
+      "family": "winds",
+      "category": "C",
+      "meaning": "局所変化・保持の意図",
+      "prompt_fragment": "stop flutter-tonguing completely",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "I212"
+    }
+  ]
+}

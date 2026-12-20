@@ -1,0 +1,334 @@
+{
+  "version": "5.0",
+  "date": "2026-12-07",
+  "status": "PASS_STATIC",
+  "checks": {
+    "all_json_parse": true,
+    "all_ids_unique_within_dictionary": true,
+    "all_genre_names_unique_normalized": true,
+    "old_technique_terms_preserved": true,
+    "old_theory_terms_preserved": true,
+    "old_structure_ids_preserved": true,
+    "source_ids_resolve": true,
+    "all_dictionary_audio_unverified": true,
+    "all_examples_within_1000_char_ceiling": true,
+    "all_custom_styles_within_220": true,
+    "example_counts_actual": true,
+    "no_raw_taxonomy_metadata": true,
+    "no_legacy_private_filenames_or_identifiers": true,
+    "no_legacy_fixed_preference_keys": true,
+    "free_download_conflict_disclosed": true,
+    "all_examples_audio_untested": true,
+    "personal_use_terms_present": true
+  },
+  "counts": {
+    "genre_palettes": 405,
+    "instrument_voice_production": 212,
+    "theory_composition": 129,
+    "structures": 60,
+    "examples": 30
+  },
+  "genre_migration": {
+    "old_count": 166,
+    "legacy_derived_palette_count": 137,
+    "new_or_rewritten_palette_count": 268,
+    "retired_or_replaced_ambiguous_or_generic_labels": [
+      "8th Note Prog",
+      "Acid",
+      "Asian Pop",
+      "Bling",
+      "Chemical Breaks",
+      "Ethereal",
+      "Experimental",
+      "FM",
+      "Freeland Breaks",
+      "Funk",
+      "Hardcore",
+      "Indie",
+      "McProg",
+      "Minimal Prog",
+      "Minimalism",
+      "Modern Classical",
+      "Moog",
+      "Pendulum",
+      "Plus",
+      "Progressive",
+      "R&B",
+      "Rap",
+      "Rave",
+      "Soul",
+      "Soundtrack",
+      "Technobass",
+      "Themed Rap",
+      "Twinkle Prog",
+      "Worldbeat"
+    ],
+    "note": "一般名を再選定し独立した新規辞書として統合。原分類は配布しない。"
+  },
+  "style_example_lengths": [
+    {
+      "id": "E01",
+      "name": "J-pop",
+      "mode": "Custom",
+      "characters": 123,
+      "utf16_units": 123
+    },
+    {
+      "id": "E02",
+      "name": "Classic soul",
+      "mode": "Custom",
+      "characters": 122,
+      "utf16_units": 122
+    },
+    {
+      "id": "E03",
+      "name": "Hardcore punk",
+      "mode": "Custom",
+      "characters": 128,
+      "utf16_units": 128
+    },
+    {
+      "id": "E04",
+      "name": "Jazz trio",
+      "mode": "Custom",
+      "characters": 129,
+      "utf16_units": 129
+    },
+    {
+      "id": "E05",
+      "name": "Country",
+      "mode": "Simple",
+      "characters": 186,
+      "utf16_units": 186
+    },
+    {
+      "id": "E06",
+      "name": "Bossa nova",
+      "mode": "Custom",
+      "characters": 127,
+      "utf16_units": 127
+    },
+    {
+      "id": "E07",
+      "name": "EDM",
+      "mode": "Custom",
+      "characters": 137,
+      "utf16_units": 137
+    },
+    {
+      "id": "E08",
+      "name": "Hip-hop",
+      "mode": "Custom",
+      "characters": 127,
+      "utf16_units": 127
+    },
+    {
+      "id": "E09",
+      "name": "Metal",
+      "mode": "Custom",
+      "characters": 133,
+      "utf16_units": 133
+    },
+    {
+      "id": "E10",
+      "name": "String quartet",
+      "mode": "Custom",
+      "characters": 142,
+      "utf16_units": 142
+    },
+    {
+      "id": "E11",
+      "name": "Chamber choir",
+      "mode": "Custom",
+      "characters": 128,
+      "utf16_units": 128
+    },
+    {
+      "id": "E12",
+      "name": "Salsa",
+      "mode": "Simple",
+      "characters": 188,
+      "utf16_units": 188
+    },
+    {
+      "id": "E13",
+      "name": "Japanese traditional",
+      "mode": "Simple",
+      "characters": 54,
+      "utf16_units": 54
+    },
+    {
+      "id": "E14",
+      "name": "Bluegrass",
+      "mode": "Custom",
+      "characters": 133,
+      "utf16_units": 133
+    },
+    {
+      "id": "E15",
+      "name": "Gospel",
+      "mode": "Custom",
+      "characters": 135,
+      "utf16_units": 135
+    },
+    {
+      "id": "E16",
+      "name": "Game exploration",
+      "mode": "Custom",
+      "characters": 134,
+      "utf16_units": 134
+    },
+    {
+      "id": "E17",
+      "name": "Advertising",
+      "mode": "Simple",
+      "characters": 165,
+      "utf16_units": 165
+    },
+    {
+      "id": "E18",
+      "name": "Film score",
+      "mode": "Custom",
+      "characters": 136,
+      "utf16_units": 136
+    },
+    {
+      "id": "E19",
+      "name": "Ambient",
+      "mode": "Custom",
+      "characters": 139,
+      "utf16_units": 139
+    },
+    {
+      "id": "E20",
+      "name": "Opera",
+      "mode": "Custom",
+      "characters": 151,
+      "utf16_units": 151
+    },
+    {
+      "id": "E21",
+      "name": "Experimental",
+      "mode": "Simple",
+      "characters": 185,
+      "utf16_units": 185
+    },
+    {
+      "id": "E22",
+      "name": "Local edit",
+      "mode": "Edit",
+      "characters": 133,
+      "utf16_units": 133
+    },
+    {
+      "id": "E23",
+      "name": "Wild exploration",
+      "mode": "Simple",
+      "characters": 166,
+      "utf16_units": 166
+    },
+    {
+      "id": "E24",
+      "name": "Minimal pop",
+      "mode": "Custom",
+      "characters": 57,
+      "utf16_units": 57
+    },
+    {
+      "id": "E25",
+      "name": "Rhythmic folk",
+      "mode": "Custom",
+      "characters": 135,
+      "utf16_units": 135
+    },
+    {
+      "id": "E26",
+      "name": "Sounds loop",
+      "mode": "Simple",
+      "characters": 126,
+      "utf16_units": 126
+    },
+    {
+      "id": "E27",
+      "name": "Japanese ballad",
+      "mode": "Custom",
+      "characters": 44,
+      "utf16_units": 44
+    },
+    {
+      "id": "E28",
+      "name": "Latin jazz",
+      "mode": "Custom",
+      "characters": 114,
+      "utf16_units": 114
+    },
+    {
+      "id": "E29",
+      "name": "Cinematic transition",
+      "mode": "Custom",
+      "characters": 112,
+      "utf16_units": 112
+    },
+    {
+      "id": "E30",
+      "name": "Fusion",
+      "mode": "Custom",
+      "characters": 131,
+      "utf16_units": 131
+    }
+  ],
+  "files": {
+    "00_README.md": {
+      "bytes": 5333,
+      "sha256": "4f25d856bb1ea0c08307f429e13ca81eced0d51a7581356d83c6b61a9c401732"
+    },
+    "01_BOOTSTRAP.md": {
+      "bytes": 4197,
+      "sha256": "d599045a6f988e693cb2cb126a07379ee54c31e0b23cea90bad4d7873594dfeb"
+    },
+    "02_PRODUCTION_GUIDE.md": {
+      "bytes": 10891,
+      "sha256": "342ab397bee2594b51ecf18a065d8c00625720339134c23396459ba43abb36fd"
+    },
+    "03_GENRES.json": {
+      "bytes": 101839,
+      "sha256": "4151a5d7708ad5cfb2126834ec08af6844bd10e0e45db2b3961231a6613fbbd7"
+    },
+    "04_INSTRUMENT_VOICE_PRODUCTION.json": {
+      "bytes": 58983,
+      "sha256": "bc4b45c9f093792b2df49451c7ac5e9ee70bf749d846ece7b5384022105942df"
+    },
+    "05_THEORY_COMPOSITION.json": {
+      "bytes": 34778,
+      "sha256": "e883466a468d9d9fde7f1e899921b3837abae9f359883eee291c8e7e495519cf"
+    },
+    "06_STRUCTURE.json": {
+      "bytes": 22056,
+      "sha256": "2264c99b7f2681453092a99c7780d158fa915020ac03cd458df2a584729f35ba"
+    },
+    "07_SUNO_CURRENT_SOURCES.md": {
+      "bytes": 12582,
+      "sha256": "0085cc2b639b72776530328cb469e82a96111c0236d548544e5012257f4c7d63"
+    },
+    "08_TESTING.md": {
+      "bytes": 4075,
+      "sha256": "cae058b323c7cecba9c0cc57701c23119996c8100158b68a2f6357afab4005a0"
+    },
+    "09_EXAMPLES.md": {
+      "bytes": 8877,
+      "sha256": "7d5aaf280227a8bdb76253de3dc20051380d7432e9abaa2ba858aa8ed83d21c9"
+    }
+  },
+  "not_executed": [
+    "Suno login, audio generation/listening, MCP actions, paid usage, UI character-limit check",
+    "independent A/B evaluation, exhaustive X/community search",
+    "full external musicological review of all dictionary entries",
+    "third-party redistribution license determination"
+  ],
+  "notes": [
+    "PASS_STATIC does not certify prompt adherence, music quality, exact performance, or rights clearance.",
+    "新規語彙は一般音楽知識に基づく編集案。例示と製品仕様は分離。",
+    "利用条件の追記、README/BOOTSTRAPの整合確認およびファイルハッシュを更新。辞書・音声例は変更なし。"
+  ],
+  "distribution_terms": "personal_noncommercial_use_only; third_party_redistribution_prohibited"
+}

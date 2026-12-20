@@ -1,0 +1,48 @@
+# Classic Soul Ballad – ready for Suno Custom mode
+
+## Style (133 characters)
+Classic soul ballad, slow 6/8 sway; warm clean guitar and Rhodes under a smoky male lead, with soft organ and a sparse backing choir.
+
+## Lyrics
+[Verse 1]
+Midnight window, rain on the glass
+Your coat still hanging by the door
+I pour another, let the quiet last
+These walls remember what we were before
+
+[Chorus]
+Stay a little longer in this room
+Where the soft light never asks for more
+Stay a little longer, just us two
+While the night keeps knocking on the floor
+
+[Verse 2]
+Streetlight shadows dance across the bed
+Old photographs face down on the chair
+I hum the song we never quite said
+And pretend the morning isn’t there
+
+[Chorus]
+Stay a little longer in this room
+Where the soft light never asks for more
+Stay a little longer, just us two
+While the night keeps knocking on the floor
+
+[Bridge]
+No big promises, no heavy words
+Just the gentle sway of what remains
+If forever’s something we can’t hold
+Let this slow hour carry both our names
+
+[Chorus]
+Stay a little longer in this room
+Where the soft light never asks for more
+Stay a little longer, just us two
+While the night keeps knocking on the floor
+
+## Exclude
+(empty)
+
+## Notes
+- Designed with Suno Universal Production Pack v5.0 rules
+- Tags/roles used: classic soul, mellow, male vocal, guitar, Rhodes, soft organ, sparse choir, slow 6/8

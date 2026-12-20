@@ -1,0 +1,869 @@
+{
+  "version": "5.0",
+  "usage": "構成例は候補。標準ラベル以外は一般音楽用語/記述でありSuno登録コマンドではない。歌詞の順序・反復を強制しない。インストに歌ものタグを機械適用しない。歌詞欄が無い場合はStyle/Simpleに短く構成を入れる。",
+  "source_ids": [
+    "P01",
+    "P02",
+    "O04",
+    "O05"
+  ],
+  "entries": [
+    {
+      "id": "AABA",
+      "label": "AABA：主題・主題・対照・主題",
+      "concept": "AABA core form",
+      "section_examples": [
+        "[A1]",
+        "[A2]",
+        "[B]",
+        "[A3]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "alap_inspired_pulse_entry",
+      "label": "自由な導入→拍の導入",
+      "concept": "free-rhythm opening followed by a clear pulse",
+      "section_examples": [
+        "[Intro]",
+        "[Instrumental]",
+        "[Verse 1]",
+        "[Instrumental Break]",
+        "[Verse 2]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "ambient_scene",
+      "label": "アンビエント：場面と余白",
+      "concept": "sparse scene development with a small returning motif",
+      "section_examples": [
+        "[Intro]",
+        "[Section A]",
+        "[Transition]",
+        "[Section B]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "bass_drop_halftime",
+      "label": "ベース：ハーフタイムのドロップ",
+      "concept": "half-time bass drop and sparse breakdown",
+      "section_examples": [
+        "[Intro]",
+        "[Build]",
+        "[Drop]",
+        "[Breakdown]",
+        "[Final Drop]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "bass_led_riff",
+      "label": "ベース主導：低音の主題",
+      "concept": "bass-led motif returning between vocal passages",
+      "section_examples": [
+        "[Intro]",
+        "[Verse 1]",
+        "[Refrain]",
+        "[Instrumental Break]",
+        "[Verse 2]",
+        "[Refrain]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "binary",
+      "label": "二部形式",
+      "concept": "two related or contrasting sections",
+      "section_examples": [
+        "[Section A]",
+        "[Section B]"
+      ],
+      "source": "P02",
+      "audio_tested": false
+    },
+    {
+      "id": "blues_12bar",
+      "label": "12小節ブルース",
+      "concept": "repeated blues choruses with vocal or instrumental variation",
+      "section_examples": [
+        "[Theme]",
+        "[Verse]",
+        "[Solo]",
+        "[Theme Return]"
+      ],
+      "source": "P02",
+      "audio_tested": false
+    },
+    {
+      "id": "breakbeat_drop",
+      "label": "ブレイクビート：ビートと回帰",
+      "concept": "breakbeat groove with recurring bass motif",
+      "section_examples": [
+        "[Intro]",
+        "[Verse 1]",
+        "[Drop]",
+        "[Breakdown]",
+        "[Verse 2]",
+        "[Final Drop]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "call_response",
+      "label": "呼応型",
+      "concept": "alternation between lead and responding ensemble",
+      "section_examples": [
+        "[Call]",
+        "[Response]",
+        "[Call]",
+        "[Response]",
+        "[Ending]"
+      ],
+      "source": "P02",
+      "audio_tested": false
+    },
+    {
+      "id": "chant_cycle",
+      "label": "唱和・循環",
+      "concept": "repeated text or melodic cell with flexible development",
+      "section_examples": [
+        "[Opening]",
+        "[Cycle]",
+        "[Variation]",
+        "[Closing]"
+      ],
+      "source": "P02",
+      "audio_tested": false
+    },
+    {
+      "id": "chiptune_loop",
+      "label": "チップ：A/Bループ",
+      "concept": "chip melody A, contrasting loop B, melody A return",
+      "section_examples": [
+        "[Intro]",
+        "[Instrumental]",
+        "[Instrumental]",
+        "[Breakdown]",
+        "[Instrumental]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "cinematic_scene",
+      "label": "シネマティック：主題と緊張の弧",
+      "concept": "motif, tension, instrumental peak and resolution",
+      "section_examples": [
+        "[Intro]",
+        "[Instrumental]",
+        "[Instrumental Break]",
+        "[Instrumental]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "club_loop_drop",
+      "label": "クラブ：Loop–Build–Drop",
+      "concept": "loop, build, drop, breakdown, returning drop",
+      "section_examples": [
+        "[Intro]",
+        "[Build]",
+        "[Drop]",
+        "[Instrumental Break]",
+        "[Breakdown]",
+        "[Final Drop]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "cyclic_percussion",
+      "label": "周期的合奏",
+      "concept": "cyclic rhythm with differentiated layers and punctuation",
+      "section_examples": [
+        "[Cycle]",
+        "[Variation]",
+        "[Cycle Return]"
+      ],
+      "source": "P02",
+      "audio_tested": false
+    },
+    {
+      "id": "dance_strains",
+      "label": "伝統舞曲・ストレイン",
+      "concept": "repeated tune sections with optional variation",
+      "section_examples": [
+        "[Strain A]",
+        "[Strain B]",
+        "[Strain A Return]"
+      ],
+      "source": "P02",
+      "audio_tested": false
+    },
+    {
+      "id": "dancepunk_groove",
+      "label": "ダンスパンク：リフとグルーヴ回帰",
+      "concept": "riff-led groove with short instrumental breaks",
+      "section_examples": [
+        "[Intro]",
+        "[Verse 1]",
+        "[Hook]",
+        "[Instrumental Break]",
+        "[Verse 2]",
+        "[Final Hook]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "dialogue_duet",
+      "label": "対話デュエット",
+      "concept": "alternating solo roles and shared passages",
+      "section_examples": [
+        "[Voice A]",
+        "[Voice B]",
+        "[Duet]",
+        "[Voice A]",
+        "[Duet]"
+      ],
+      "source": "P02",
+      "audio_tested": false
+    },
+    {
+      "id": "dnb_drop",
+      "label": "DnB/Jungle：高速ビートとドロップ",
+      "concept": "fast breakbeats, breakdown and returning drop",
+      "section_examples": [
+        "[Intro]",
+        "[Build]",
+        "[Drop]",
+        "[Breakdown]",
+        "[Second Drop]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "downtempo_refrain",
+      "label": "ダウンテンポ：節とリフレイン",
+      "concept": "stanza-based writing with a repeated closing line",
+      "section_examples": [
+        "[Verse 1]",
+        "[Refrain]",
+        "[Verse 2]",
+        "[Refrain]",
+        "[Instrumental Break]",
+        "[Verse 3]",
+        "[Refrain]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "drum_breaks",
+      "label": "打楽器中心",
+      "concept": "rhythmic pattern, contrasting solo or break, pattern return",
+      "section_examples": [
+        "[Groove]",
+        "[Break]",
+        "[Groove Return]"
+      ],
+      "source": "P02",
+      "audio_tested": false
+    },
+    {
+      "id": "dub_version",
+      "label": "ダブ：抜き差しと回帰",
+      "concept": "song fragments and dub-style instrumental breaks",
+      "section_examples": [
+        "[Intro]",
+        "[Verse 1]",
+        "[Refrain]",
+        "[Instrumental Break]",
+        "[Verse 2]",
+        "[Refrain]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "electro_break",
+      "label": "エレクトロ：同期パターンとフック",
+      "concept": "syncopated electro rhythm with a returning motif",
+      "section_examples": [
+        "[Intro]",
+        "[Verse 1]",
+        "[Hook]",
+        "[Instrumental Break]",
+        "[Verse 2]",
+        "[Final Hook]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "experimental_texture",
+      "label": "実験系：音像の変化",
+      "concept": "distinct texture scenes connected by a small motif",
+      "section_examples": [
+        "[Intro]",
+        "[Section A]",
+        "[Transition]",
+        "[Section B]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "free_form",
+      "label": "自由形式",
+      "concept": "open sectional or textural progression without required return",
+      "section_examples": [
+        "[Opening]",
+        "[Development]",
+        "[Closing]"
+      ],
+      "source": "P02",
+      "audio_tested": false
+    },
+    {
+      "id": "fugue_like",
+      "label": "フーガ風展開",
+      "concept": "imitative subject entries with episodes and return",
+      "section_examples": [
+        "[Subject Entries]",
+        "[Episode]",
+        "[Subject Return]",
+        "[Coda]"
+      ],
+      "source": "P02",
+      "audio_tested": false
+    },
+    {
+      "id": "funk_groove_vamp",
+      "label": "ファンク：ヴァンプと対話",
+      "concept": "groove vamp with instrumental call-and-response",
+      "section_examples": [
+        "[Intro]",
+        "[Verse 1]",
+        "[Hook]",
+        "[Instrumental Break]",
+        "[Verse 2]",
+        "[Final Hook]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "gamelan_inspired_cycle",
+      "label": "ガムラン着想：組み合う反復",
+      "concept": "interlocking instrumental patterns with periodic gong punctuation",
+      "section_examples": [
+        "[Intro]",
+        "[Instrumental]",
+        "[Verse 1]",
+        "[Instrumental]",
+        "[Verse 2]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "garage_swing",
+      "label": "ガラージ：スウィングとフック",
+      "concept": "shuffled drums with a returning bass-and-vocal hook",
+      "section_examples": [
+        "[Intro]",
+        "[Hook]",
+        "[Verse 1]",
+        "[Instrumental Break]",
+        "[Breakdown]",
+        "[Final Hook]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "hard_dance_impact",
+      "label": "ハードダンス：インストの打撃感",
+      "concept": "hard-dance builds and instrumental impact sections",
+      "section_examples": [
+        "[Intro]",
+        "[Build]",
+        "[Drop]",
+        "[Breakdown]",
+        "[Final Drop]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "hardcore_rave",
+      "label": "ハードコア：インストのピーク",
+      "concept": "fast rave impacts with a contrasting breakdown",
+      "section_examples": [
+        "[Intro]",
+        "[Build]",
+        "[Drop]",
+        "[Breakdown]",
+        "[Final Drop]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "hiphop_hook_verse",
+      "label": "ラップ：Hook–Verse–Beat Switch",
+      "concept": "hook-verse form with one beat switch",
+      "section_examples": [
+        "[Intro]",
+        "[Hook]",
+        "[Verse 1]",
+        "[Hook]",
+        "[Verse 2]",
+        "[Bridge]",
+        "[Final Hook]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "hook_open",
+      "label": "フック先行",
+      "concept": "immediate refrain or theme before narrative sections",
+      "section_examples": [
+        "[Hook]",
+        "[Verse 1]",
+        "[Hook]",
+        "[Verse 2]",
+        "[Final Hook]"
+      ],
+      "source": "P02",
+      "audio_tested": false
+    },
+    {
+      "id": "house_drop",
+      "label": "ハウス：グルーヴとドロップ",
+      "concept": "house groove with a breakdown and returning hook",
+      "section_examples": [
+        "[Intro]",
+        "[Hook]",
+        "[Build]",
+        "[Drop]",
+        "[Breakdown]",
+        "[Final Drop]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "industrial_mechanical",
+      "label": "インダストリアル：機械的モチーフ",
+      "concept": "mechanical groove with recurring sequenced motif",
+      "section_examples": [
+        "[Intro]",
+        "[Section A]",
+        "[Hook]",
+        "[Instrumental Break]",
+        "[Section B]",
+        "[Final Hook]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "jazz_fusion_head",
+      "label": "ジャズ/フュージョン：主題–展開–主題",
+      "concept": "head, instrumental episodes, head return",
+      "section_examples": [
+        "[Intro]",
+        "[Verse 1]",
+        "[Instrumental Break]",
+        "[Instrumental Break]",
+        "[Final Hook]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "jazz_head_solos_head",
+      "label": "ジャズ：テーマ–ソロ–テーマ",
+      "concept": "statement of head, improvisatory choruses, return of head",
+      "section_examples": [
+        "[Head]",
+        "[Solo 1]",
+        "[Solo 2]",
+        "[Head Return]"
+      ],
+      "source": "P02",
+      "audio_tested": false
+    },
+    {
+      "id": "jingle",
+      "label": "短尺ジングル",
+      "concept": "immediate motif, one concise idea, clear ending",
+      "section_examples": [
+        "[Hook]",
+        "[Tag]",
+        "[Ending]"
+      ],
+      "source": "P02",
+      "audio_tested": false
+    },
+    {
+      "id": "kraut_motorik",
+      "label": "モトーリク：一定の拍と変化",
+      "concept": "steady motorik pulse with evolving instrumental layers",
+      "section_examples": [
+        "[Intro]",
+        "[Verse 1]",
+        "[Instrumental Break]",
+        "[Verse 2]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "loop_cue",
+      "label": "ゲーム・ループ",
+      "concept": "repeatable cue with stable boundaries and internal variation",
+      "section_examples": [
+        "[Loop A]",
+        "[Variation]",
+        "[Loop Return]"
+      ],
+      "source": "P02",
+      "audio_tested": false
+    },
+    {
+      "id": "mantra_cycle",
+      "label": "マントラ：短い句の反復",
+      "concept": "short repeated phrase over an evolving instrumental cycle",
+      "section_examples": [
+        "[Intro]",
+        "[Refrain]",
+        "[Instrumental]",
+        "[Refrain]",
+        "[Breakdown]",
+        "[Refrain]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "medley",
+      "label": "メドレー",
+      "concept": "several distinct themes linked by transitions",
+      "section_examples": [
+        "[Theme A]",
+        "[Transition]",
+        "[Theme B]",
+        "[Transition]",
+        "[Theme C]"
+      ],
+      "source": "P02",
+      "audio_tested": false
+    },
+    {
+      "id": "minimal_phase",
+      "label": "ミニマル：反復セルの変形",
+      "concept": "repeating cells with gradual variation",
+      "section_examples": [
+        "[Intro]",
+        "[Instrumental]",
+        "[Instrumental]",
+        "[Breakdown]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "pop_chorus",
+      "label": "ポップ：Verse–Chorus",
+      "concept": "verse-chorus form with a contrasting bridge",
+      "section_examples": [
+        "[Intro]",
+        "[Verse 1]",
+        "[Chorus]",
+        "[Verse 2]",
+        "[Bridge]",
+        "[Final Chorus]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "postrock_crescendo",
+      "label": "ポストロック：主題と漸増",
+      "concept": "instrumental motif with gradual build and quiet resolution",
+      "section_examples": [
+        "[Intro]",
+        "[Verse 1]",
+        "[Instrumental]",
+        "[Instrumental]",
+        "[Verse 2]",
+        "[Instrumental]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "psy_longform",
+      "label": "サイ：連続するパターン変化",
+      "concept": "rolling bass cycle with evolving synth sequences",
+      "section_examples": [
+        "[Intro]",
+        "[Instrumental]",
+        "[Instrumental]",
+        "[Breakdown]",
+        "[Instrumental]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "ritornello",
+      "label": "リトルネッロ",
+      "concept": "returning ensemble theme with solo episodes",
+      "section_examples": [
+        "[Tutti]",
+        "[Solo Episode]",
+        "[Tutti]",
+        "[Solo Episode]",
+        "[Tutti]"
+      ],
+      "source": "P02",
+      "audio_tested": false
+    },
+    {
+      "id": "rock_riff",
+      "label": "ロック：リフ回帰",
+      "concept": "riff-driven form with one instrumental contrast",
+      "section_examples": [
+        "[Intro]",
+        "[Verse 1]",
+        "[Hook]",
+        "[Instrumental Break]",
+        "[Bridge]",
+        "[Final Hook]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "rondo",
+      "label": "ロンド",
+      "concept": "returning main theme alternating with episodes",
+      "section_examples": [
+        "[Theme A]",
+        "[Episode B]",
+        "[Theme A]",
+        "[Episode C]",
+        "[Theme A]"
+      ],
+      "source": "P02",
+      "audio_tested": false
+    },
+    {
+      "id": "scene_motif_return",
+      "label": "場面進行＋モチーフ回帰",
+      "concept": "successive scenes linked by a recurring small motif",
+      "section_examples": [
+        "[Intro]",
+        "[Verse 1]",
+        "[Instrumental Break]",
+        "[Verse 2]",
+        "[Bridge]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "sonata",
+      "label": "ソナタ形式",
+      "concept": "exposition, development, recapitulation; tonal plan as needed",
+      "section_examples": [
+        "[Exposition]",
+        "[Development]",
+        "[Recapitulation]",
+        "[Coda]"
+      ],
+      "source": "P02",
+      "audio_tested": false
+    },
+    {
+      "id": "speech_score",
+      "label": "朗読＋伴奏",
+      "concept": "spoken phrases with underscoring and musical responses",
+      "section_examples": [
+        "[Opening]",
+        "[Speech]",
+        "[Musical Response]",
+        "[Speech]",
+        "[Ending]"
+      ],
+      "source": "P02",
+      "audio_tested": false
+    },
+    {
+      "id": "strophic",
+      "label": "有節形式",
+      "concept": "same musical verse framework with changing text",
+      "section_examples": [
+        "[Verse 1]",
+        "[Verse 2]",
+        "[Verse 3]"
+      ],
+      "source": "P02",
+      "audio_tested": false
+    },
+    {
+      "id": "strophic_refrain",
+      "label": "有節＋リフレイン",
+      "concept": "strophic melody alternating with a recurring refrain",
+      "section_examples": [
+        "[Verse 1]",
+        "[Refrain]",
+        "[Verse 2]",
+        "[Refrain]"
+      ],
+      "source": "P02",
+      "audio_tested": false
+    },
+    {
+      "id": "suite",
+      "label": "組曲",
+      "concept": "distinct linked movements with contrasts",
+      "section_examples": [
+        "[Movement I]",
+        "[Movement II]",
+        "[Movement III]"
+      ],
+      "source": "P02",
+      "audio_tested": false
+    },
+    {
+      "id": "techno_loop",
+      "label": "テクノ：ループの段階変化",
+      "concept": "hypnotic loop with gradual layer changes",
+      "section_examples": [
+        "[Intro]",
+        "[Instrumental]",
+        "[Instrumental]",
+        "[Breakdown]",
+        "[Instrumental]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "ternary",
+      "label": "三部形式",
+      "concept": "opening section, contrasting middle, return",
+      "section_examples": [
+        "[Section A]",
+        "[Section B]",
+        "[Section A Return]"
+      ],
+      "source": "P02",
+      "audio_tested": false
+    },
+    {
+      "id": "theme_variations",
+      "label": "主題と変奏",
+      "concept": "theme followed by contrasted variations",
+      "section_examples": [
+        "[Theme]",
+        "[Variation 1]",
+        "[Variation 2]",
+        "[Variation 3]",
+        "[Coda]"
+      ],
+      "source": "P02",
+      "audio_tested": false
+    },
+    {
+      "id": "through_composed",
+      "label": "通作：同じセクションへ戻らない",
+      "concept": "through-composed form with distinct successive sections",
+      "section_examples": [
+        "[Part A]",
+        "[Part B]",
+        "[Part C]",
+        "[Part D]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "trance_uplift",
+      "label": "トランス：展開とメロディ回帰",
+      "concept": "arpeggio-led build, breakdown and melodic return",
+      "section_examples": [
+        "[Intro]",
+        "[Build]",
+        "[Drop]",
+        "[Breakdown]",
+        "[Build]",
+        "[Final Drop]",
+        "[Outro]"
+      ],
+      "source": "P01",
+      "audio_tested": false
+    },
+    {
+      "id": "verse_only",
+      "label": "ヴァース主体",
+      "concept": "continuous narrative without compulsory chorus",
+      "section_examples": [
+        "[Verse 1]",
+        "[Verse 2]",
+        "[Verse 3]",
+        "[Outro]"
+      ],
+      "source": "P02",
+      "audio_tested": false
+    }
+  ]
+}

@@ -1,0 +1,1174 @@
+{
+  "version": "5.0",
+  "status": "一般理論と制作候補。公式の実行命令ではない。",
+  "usage": "state=音楽状態、operation=時間方向の変化、form=形式上の位置、progression=進行例。固定条件のみに使う。伝統音楽は西洋楽典に単純還元しない。",
+  "source_ids": [
+    "P01",
+    "P02",
+    "O04",
+    "T01"
+  ],
+  "entries": [
+    {
+      "term": "coda",
+      "layer": "form",
+      "meaning": "終結部。形式上の位置を指し、それ自体は特定の作曲操作ではない。",
+      "prompt_fragment": "coda",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T001"
+    },
+    {
+      "term": "accelerando",
+      "layer": "operation",
+      "meaning": "テンポを徐々に速める",
+      "prompt_fragment": "gradual accelerando",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T002"
+    },
+    {
+      "term": "ascending sequence",
+      "layer": "operation",
+      "meaning": "モチーフや和声形を順に高い位置へ移して反復する。",
+      "prompt_fragment": "ascending sequence",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T003"
+    },
+    {
+      "term": "augmentation",
+      "layer": "operation",
+      "meaning": "旋律の音価を伸ばして拡大する。",
+      "prompt_fragment": "augmentation",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T004"
+    },
+    {
+      "term": "break and return",
+      "layer": "operation",
+      "meaning": "音の休止と再開による対比",
+      "prompt_fragment": "short ensemble break before the refrain",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T005"
+    },
+    {
+      "term": "cadence extension",
+      "layer": "operation",
+      "meaning": "終止を遅らせる・拡張する",
+      "prompt_fragment": "delay the final cadence",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T006"
+    },
+    {
+      "term": "call and response",
+      "layer": "operation",
+      "meaning": "一方のフレーズに別のフレーズが応答する構造。",
+      "prompt_fragment": "call and response",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T007"
+    },
+    {
+      "term": "call-response expansion",
+      "layer": "operation",
+      "meaning": "応答する声部や楽器を変化させる",
+      "prompt_fragment": "transfer the answer from guitar to choir",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T008"
+    },
+    {
+      "term": "canon",
+      "layer": "operation",
+      "meaning": "声部が一定の時間差で模倣して進行する",
+      "prompt_fragment": "canonic entries",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T009"
+    },
+    {
+      "term": "common-tone retention",
+      "layer": "operation",
+      "meaning": "和音が変化しても共通音を保持",
+      "prompt_fragment": "retain common tones across changes",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T010"
+    },
+    {
+      "term": "contrary motion",
+      "layer": "operation",
+      "meaning": "複数声部を逆方向へ動かす。",
+      "prompt_fragment": "contrary motion",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T011"
+    },
+    {
+      "term": "counterpoint",
+      "layer": "operation",
+      "meaning": "複数の独立した旋律線を同時に扱う。",
+      "prompt_fragment": "counterpoint",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T012"
+    },
+    {
+      "term": "crescendo",
+      "layer": "operation",
+      "meaning": "音量を徐々に増す",
+      "prompt_fragment": "orchestral crescendo",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T013"
+    },
+    {
+      "term": "decrescendo",
+      "layer": "operation",
+      "meaning": "音量を徐々に減らす",
+      "prompt_fragment": "gradual decrescendo",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T014"
+    },
+    {
+      "term": "density reduction",
+      "layer": "operation",
+      "meaning": "同時に鳴る要素を減らす",
+      "prompt_fragment": "strip the arrangement to two voices",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T015"
+    },
+    {
+      "term": "diminution",
+      "layer": "operation",
+      "meaning": "旋律の音価を短くして圧縮する。",
+      "prompt_fragment": "diminution",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T016"
+    },
+    {
+      "term": "direct modulation",
+      "layer": "operation",
+      "meaning": "共通和音を経ず調を切り替える",
+      "prompt_fragment": "direct key change in the final refrain",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T017"
+    },
+    {
+      "term": "fugal development",
+      "layer": "operation",
+      "meaning": "主題の模倣的提示と展開を用いる意図",
+      "prompt_fragment": "fugue-like thematic development",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T018"
+    },
+    {
+      "term": "half cadence",
+      "layer": "operation",
+      "meaning": "属和音で区切るなど未完結感を作る終止",
+      "prompt_fragment": "end the phrase on V",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T019"
+    },
+    {
+      "term": "harmonic rhythm accelerates",
+      "layer": "operation",
+      "meaning": "セクションへ向けて和音交替の頻度を上げる。",
+      "prompt_fragment": "harmonic rhythm accelerates",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T020"
+    },
+    {
+      "term": "harmonic simplification",
+      "layer": "operation",
+      "meaning": "和音や交替を減らす",
+      "prompt_fragment": "simplify harmony over the bridge",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T021"
+    },
+    {
+      "term": "imitation",
+      "layer": "operation",
+      "meaning": "ある声部の音型を別声部で模倣する",
+      "prompt_fragment": "imitative entries in the strings",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T022"
+    },
+    {
+      "term": "main motif returns",
+      "layer": "operation",
+      "meaning": "既出モチーフを後半で再提示する。",
+      "prompt_fragment": "main motif returns",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T023"
+    },
+    {
+      "term": "melodic inversion",
+      "layer": "operation",
+      "meaning": "音程の上行・下行方向を反転する",
+      "prompt_fragment": "invert the opening motif",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T024"
+    },
+    {
+      "term": "melodic transposition",
+      "layer": "operation",
+      "meaning": "旋律の音程関係を保って全体を移す",
+      "prompt_fragment": "transpose the motif upward",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T025"
+    },
+    {
+      "term": "metric modulation",
+      "layer": "operation",
+      "meaning": "音価の関係を基準に新しい拍感・テンポ感へ移す。",
+      "prompt_fragment": "metric modulation",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T026"
+    },
+    {
+      "term": "metric regrouping",
+      "layer": "operation",
+      "meaning": "拍群の取り方やアクセントを変更する",
+      "prompt_fragment": "regroup accents from 3+2 to 2+3",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T027"
+    },
+    {
+      "term": "modal interchange",
+      "layer": "operation",
+      "meaning": "同主調・同主音の旋法から和音を借用して色彩を変える。平行調（relative key）への移行とは区別。",
+      "prompt_fragment": "modal interchange",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T028"
+    },
+    {
+      "term": "modulation (key change)",
+      "layer": "operation",
+      "meaning": "曲中で調を移す。",
+      "prompt_fragment": "modulation (key change)",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T029"
+    },
+    {
+      "term": "motif fragmentation",
+      "layer": "operation",
+      "meaning": "モチーフを短い断片へ分けて展開する。",
+      "prompt_fragment": "motif fragmentation",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T030"
+    },
+    {
+      "term": "oblique motion",
+      "layer": "operation",
+      "meaning": "一声部を保ち他声部を動かす",
+      "prompt_fragment": "stationary bass against moving melody",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T031"
+    },
+    {
+      "term": "orchestration",
+      "layer": "operation",
+      "meaning": "音楽要素を各楽器へ割り当てる。",
+      "prompt_fragment": "orchestration",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T032"
+    },
+    {
+      "term": "ostinato variation",
+      "layer": "operation",
+      "meaning": "反復音型の一部を変える",
+      "prompt_fragment": "vary the bass ostinato",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T033"
+    },
+    {
+      "term": "parallel motion",
+      "layer": "operation",
+      "meaning": "声部が同じ方向に同じ音程関係で動く",
+      "prompt_fragment": "parallel thirds in the melody",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T034"
+    },
+    {
+      "term": "phrase extension",
+      "layer": "operation",
+      "meaning": "フレーズを伸ばす・補足する",
+      "prompt_fragment": "extend the final phrase",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T035"
+    },
+    {
+      "term": "phrase truncation",
+      "layer": "operation",
+      "meaning": "フレーズを短縮して期待を変える",
+      "prompt_fragment": "shorten repeated phrases",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T036"
+    },
+    {
+      "term": "pivot-chord modulation",
+      "layer": "operation",
+      "meaning": "複数の調に共通する和音などを用いて転調する",
+      "prompt_fragment": "pivot-chord modulation",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T037"
+    },
+    {
+      "term": "register shift",
+      "layer": "operation",
+      "meaning": "旋律や伴奏を別の音域に移す",
+      "prompt_fragment": "move the motif into a higher register",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T038"
+    },
+    {
+      "term": "reharmonization",
+      "layer": "operation",
+      "meaning": "既出旋律の伴奏和声を変更する",
+      "prompt_fragment": "reharmonize the returning theme",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T039"
+    },
+    {
+      "term": "reorchestration of the same motif",
+      "layer": "operation",
+      "meaning": "同じモチーフを別の編成・音域・音色へ割り当て直す。",
+      "prompt_fragment": "reorchestration of the same motif",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T040"
+    },
+    {
+      "term": "resolution",
+      "layer": "operation",
+      "meaning": "緊張から協和・安定へ向かう動き。",
+      "prompt_fragment": "resolution",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T041"
+    },
+    {
+      "term": "retrograde",
+      "layer": "operation",
+      "meaning": "音の順序を逆にする",
+      "prompt_fragment": "retrograde motif fragment",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T042"
+    },
+    {
+      "term": "rhythmic displacement",
+      "layer": "operation",
+      "meaning": "リズムの開始位置をずらして変化",
+      "prompt_fragment": "shift the riff off the downbeat",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T043"
+    },
+    {
+      "term": "ritardando",
+      "layer": "operation",
+      "meaning": "テンポを徐々に遅くする",
+      "prompt_fragment": "ritardando into the ending",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T044"
+    },
+    {
+      "term": "secondary dominant",
+      "layer": "operation",
+      "meaning": "一時的な主和音化を狙う副次ドミナント。例: V/V。",
+      "prompt_fragment": "secondary dominant",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T045"
+    },
+    {
+      "term": "stretto",
+      "layer": "operation",
+      "meaning": "模倣の主題が先行声部の終了前に重なる",
+      "prompt_fragment": "overlapping subject entries",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T046"
+    },
+    {
+      "term": "strophic variation",
+      "layer": "operation",
+      "meaning": "各節の旋律枠を維持し伴奏や歌唱を変える",
+      "prompt_fragment": "vary the accompaniment between strophes",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T047"
+    },
+    {
+      "term": "subdivision change",
+      "layer": "operation",
+      "meaning": "拍内の細分を変更し密度や動きを変える",
+      "prompt_fragment": "switch from eighths to triplets",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T048"
+    },
+    {
+      "term": "tension and release",
+      "layer": "operation",
+      "meaning": "音楽的緊張と解放を和声・リズム・密度等で作る",
+      "prompt_fragment": "build tension then resolve the harmony",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T049"
+    },
+    {
+      "term": "thematic variation",
+      "layer": "operation",
+      "meaning": "既出の主題を特徴を保ちながら変化させる",
+      "prompt_fragment": "vary the opening theme",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T050"
+    },
+    {
+      "term": "theme contrast",
+      "layer": "operation",
+      "meaning": "新しい主題を提示して対比させる",
+      "prompt_fragment": "introduce a contrasting second theme",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T051"
+    },
+    {
+      "term": "through-composed development",
+      "layer": "operation",
+      "meaning": "固定反復の型に縛られず連続的に新しい音楽へ進む",
+      "prompt_fragment": "through-composed development",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T052"
+    },
+    {
+      "term": "tonicization",
+      "layer": "operation",
+      "meaning": "別の和音を一時的な主和音のように扱う",
+      "prompt_fragment": "brief tonicization of the dominant",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T053"
+    },
+    {
+      "term": "tutti-solo contrast",
+      "layer": "operation",
+      "meaning": "全体合奏と独奏を対比する",
+      "prompt_fragment": "alternate solo and tutti passages",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T054"
+    },
+    {
+      "term": "voice leading",
+      "layer": "operation",
+      "meaning": "各声部の音のつながりを整える",
+      "prompt_fragment": "smooth inner-voice movement",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T055"
+    },
+    {
+      "term": "12-bar blues in A",
+      "layer": "progression",
+      "meaning": "A7/D7/E7を中心とする12小節の形式。バリエーション多数",
+      "prompt_fragment": "12-bar blues in A",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T056"
+    },
+    {
+      "term": "iiø7–V7–i in D minor",
+      "layer": "progression",
+      "meaning": "Em7b5–A7–Dm。短調の終止例",
+      "prompt_fragment": "Em7b5-A7-Dm",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T057"
+    },
+    {
+      "term": "ii–V–I in C major",
+      "layer": "progression",
+      "meaning": "Dm7–G7–Cmaj7。",
+      "prompt_fragment": "ii–V–I in C major",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T058"
+    },
+    {
+      "term": "Imaj7–vi7–ii7–V7 in C major",
+      "layer": "progression",
+      "meaning": "Cmaj7–Am7–Dm7–G7。ジャズ等のターンアラウンド例",
+      "prompt_fragment": "Cmaj7-Am7-Dm7-G7",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T059"
+    },
+    {
+      "term": "IV–I–V–vi in C major / 4156",
+      "layer": "progression",
+      "meaning": "F–C–G–Am。",
+      "prompt_fragment": "IV-I-V-vi in C major (F-C-G-Am)",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T060"
+    },
+    {
+      "term": "i–IV in D Dorian",
+      "layer": "progression",
+      "meaning": "Dm–G。GにはBが含まれる",
+      "prompt_fragment": "Dm-G",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T061"
+    },
+    {
+      "term": "I–IV–I–V in G major",
+      "layer": "progression",
+      "meaning": "G–C–G–D。簡潔な循環例",
+      "prompt_fragment": "G-C-G-D",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T062"
+    },
+    {
+      "term": "i–iv–V–i in A minor",
+      "layer": "progression",
+      "meaning": "Am–Dm–E–Am。Eは導音G#を含む",
+      "prompt_fragment": "Am-Dm-E-Am",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T063"
+    },
+    {
+      "term": "I–IV–V–I in C major",
+      "layer": "progression",
+      "meaning": "C–F–G–C。機能和声の一例",
+      "prompt_fragment": "C-F-G-C",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T064"
+    },
+    {
+      "term": "i–VII–VI–V in A minor",
+      "layer": "progression",
+      "meaning": "Am–G–F–E。一般にAndalusian cadenceと呼ばれる型の一例。",
+      "prompt_fragment": "i–VII–VI–V in A minor",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T065"
+    },
+    {
+      "term": "I–vi–IV–V in F major",
+      "layer": "progression",
+      "meaning": "F–Dm–Bb–C。",
+      "prompt_fragment": "I–vi–IV–V in F major",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T066"
+    },
+    {
+      "term": "I–V–vi–IV in C major",
+      "layer": "progression",
+      "meaning": "C–G–Am–F。",
+      "prompt_fragment": "I-V-vi-IV in C major (C-G-Am-F)",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T067"
+    },
+    {
+      "term": "I–♭VII–IV in D Mixolydian",
+      "layer": "progression",
+      "meaning": "D–C–G。同主音のミクソリディア的進行例",
+      "prompt_fragment": "D-C-G",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T068"
+    },
+    {
+      "term": "vi–IV–I–V in C major / 6415",
+      "layer": "progression",
+      "meaning": "Am–F–C–G。",
+      "prompt_fragment": "vi-IV-I-V in C major (Am-F-C-G)",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T069"
+    },
+    {
+      "term": "vi–IV–V–I in C major / 6451",
+      "layer": "progression",
+      "meaning": "Am–F–G–C。数字6451は6→4→5→1を意味する。",
+      "prompt_fragment": "vi-IV-V-I in C major (Am-F-G-C)",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T070"
+    },
+    {
+      "term": "additive meter",
+      "layer": "state",
+      "meaning": "異なる長さの拍群を足し合わせる拍節",
+      "prompt_fragment": "7/8 grouped 2+2+3",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T071"
+    },
+    {
+      "term": "Aeolian / natural minor",
+      "layer": "state",
+      "meaning": "自然短音階。",
+      "prompt_fragment": "Aeolian / natural minor",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T072"
+    },
+    {
+      "term": "anacrusis",
+      "layer": "state",
+      "meaning": "完全小節の前に置かれる弱起。",
+      "prompt_fragment": "anacrusis",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T073"
+    },
+    {
+      "term": "backbeat",
+      "layer": "state",
+      "meaning": "通常4拍子の第2・第4拍等を強調するリズム",
+      "prompt_fragment": "strong backbeat",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T074"
+    },
+    {
+      "term": "blues scale",
+      "layer": "state",
+      "meaning": "一般的な短調型は短音階五音に減5度を加えた音列。実際のブルース語法はこれだけではない",
+      "prompt_fragment": "blues-inflected melody",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T075"
+    },
+    {
+      "term": "cadence",
+      "layer": "state",
+      "meaning": "解決や区切り感を作る和声・旋律上の定型。",
+      "prompt_fragment": "cadence",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T076"
+    },
+    {
+      "term": "chord progression",
+      "layer": "state",
+      "meaning": "和声基盤となるコード列。",
+      "prompt_fragment": "chord progression",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T077"
+    },
+    {
+      "term": "chromaticism",
+      "layer": "state",
+      "meaning": "半音階的な音の使用",
+      "prompt_fragment": "chromatic inner voices",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T078"
+    },
+    {
+      "term": "clave",
+      "layer": "state",
+      "meaning": "特定のアフロ・キューバ音楽等で使うリズム骨格。種類を区別",
+      "prompt_fragment": "son clave-oriented groove",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T079"
+    },
+    {
+      "term": "close voicing",
+      "layer": "state",
+      "meaning": "声部を比較的近い音域に配置した和音",
+      "prompt_fragment": "close chord voicings",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T080"
+    },
+    {
+      "term": "compound meter",
+      "layer": "state",
+      "meaning": "各拍が三等分される拍子の枠組み",
+      "prompt_fragment": "6/8 with two dotted-quarter beats",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T081"
+    },
+    {
+      "term": "cross-rhythm",
+      "layer": "state",
+      "meaning": "異なる拍群が同時に交差するリズム",
+      "prompt_fragment": "3-against-2 rhythmic layers",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T082"
+    },
+    {
+      "term": "deceptive cadence",
+      "layer": "state",
+      "meaning": "期待される終止を別の和音へ逸らす終止。",
+      "prompt_fragment": "deceptive cadence",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T083"
+    },
+    {
+      "term": "dissonance",
+      "layer": "state",
+      "meaning": "緊張感を生む不協和。",
+      "prompt_fragment": "dissonance",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T084"
+    },
+    {
+      "term": "dominant pedal",
+      "layer": "state",
+      "meaning": "属音を保ち緊張を生むペダル",
+      "prompt_fragment": "dominant pedal before the return",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T085"
+    },
+    {
+      "term": "Dorian mode",
+      "layer": "state",
+      "meaning": "自然短音階に対して第6音が高いモード。",
+      "prompt_fragment": "Dorian mode",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T086"
+    },
+    {
+      "term": "double-time feel",
+      "layer": "state",
+      "meaning": "基準テンポを維持しても主要な動きが倍速に感じられる拍感",
+      "prompt_fragment": "double-time rhythmic feel",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T087"
+    },
+    {
+      "term": "drone",
+      "layer": "state",
+      "meaning": "持続・反復される基準音や持続音響",
+      "prompt_fragment": "sustained drone beneath melody",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T088"
+    },
+    {
+      "term": "extended chords",
+      "layer": "state",
+      "meaning": "9th・11th・13th等の拡張音を含む和音",
+      "prompt_fragment": "extended jazz chords",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T089"
+    },
+    {
+      "term": "half-time feel",
+      "layer": "state",
+      "meaning": "基準テンポを維持しても主要アクセントが半速に感じられる拍感",
+      "prompt_fragment": "half-time backbeat",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T090"
+    },
+    {
+      "term": "harmonic minor",
+      "layer": "state",
+      "meaning": "自然短音階の第7音を上げた短音階。",
+      "prompt_fragment": "harmonic minor",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T091"
+    },
+    {
+      "term": "harmonic rhythm",
+      "layer": "state",
+      "meaning": "コードが切り替わる頻度。",
+      "prompt_fragment": "harmonic rhythm",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T092"
+    },
+    {
+      "term": "heterophonic texture",
+      "layer": "state",
+      "meaning": "同一の旋律を複数が異なる形で同時演奏",
+      "prompt_fragment": "heterophonic ensemble texture",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T093"
+    },
+    {
+      "term": "homophonic texture",
+      "layer": "state",
+      "meaning": "主旋律と和声的伴奏が中心の音楽",
+      "prompt_fragment": "melody with chordal accompaniment",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T094"
+    },
+    {
+      "term": "inverted chords",
+      "layer": "state",
+      "meaning": "根音以外を最低音にする和音",
+      "prompt_fragment": "first-inversion chord movement",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T095"
+    },
+    {
+      "term": "key",
+      "layer": "state",
+      "meaning": "音楽の調的中心と音階/和声の枠組み。",
+      "prompt_fragment": "key",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T096"
+    },
+    {
+      "term": "Locrian mode",
+      "layer": "state",
+      "meaning": "自然短音階に対し第2・第5音が低い旋法",
+      "prompt_fragment": "B Locrian",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T097"
+    },
+    {
+      "term": "Lydian mode",
+      "layer": "state",
+      "meaning": "長音階に対して第4音が高いモード。",
+      "prompt_fragment": "Lydian mode",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T098"
+    },
+    {
+      "term": "major pentatonic",
+      "layer": "state",
+      "meaning": "長音階の第4・第7音を省いた五音音階",
+      "prompt_fragment": "G major pentatonic melody",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T099"
+    },
+    {
+      "term": "major scale / Ionian mode",
+      "layer": "state",
+      "meaning": "長音階。長調とモードの文脈を区別する",
+      "prompt_fragment": "C major",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T100"
+    },
+    {
+      "term": "maqam",
+      "layer": "state",
+      "meaning": "アラブ音楽等の旋律体系。音程・旋律進行・地域差を考慮",
+      "prompt_fragment": "specified maqam-based phrasing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T101"
+    },
+    {
+      "term": "melodic minor",
+      "layer": "state",
+      "meaning": "メロディックマイナー。古典・ジャズ等で運用が異なるため、必要なら音列またはジャンル文脈を補う。",
+      "prompt_fragment": "melodic minor",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T102"
+    },
+    {
+      "term": "minor pentatonic",
+      "layer": "state",
+      "meaning": "自然短音階の第2・第6音を省いた五音音階",
+      "prompt_fragment": "A minor pentatonic riff",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T103"
+    },
+    {
+      "term": "Mixolydian mode",
+      "layer": "state",
+      "meaning": "長音階に対して第7音が低いモード。",
+      "prompt_fragment": "Mixolydian mode",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T104"
+    },
+    {
+      "term": "monophonic texture",
+      "layer": "state",
+      "meaning": "単一旋律線の音楽",
+      "prompt_fragment": "solo unaccompanied melody",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T105"
+    },
+    {
+      "term": "octatonic scale",
+      "layer": "state",
+      "meaning": "全音・半音を交互に並べた八音音階",
+      "prompt_fragment": "octatonic harmonic field",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T106"
+    },
+    {
+      "term": "open voicing",
+      "layer": "state",
+      "meaning": "声部を広く配置した和音",
+      "prompt_fragment": "open chord voicings",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T107"
+    },
+    {
+      "term": "ostinato",
+      "layer": "state",
+      "meaning": "短い音型・フレーズが反復される状態。変形・展開は作曲操作。",
+      "prompt_fragment": "ostinato",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T108"
+    },
+    {
+      "term": "ostinato texture",
+      "layer": "state",
+      "meaning": "反復する短いリズム/音型を基盤にする",
+      "prompt_fragment": "repeating bass ostinato",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T109"
+    },
+    {
+      "term": "parallel harmony",
+      "layer": "state",
+      "meaning": "複数音を同方向に動かす和声",
+      "prompt_fragment": "parallel chord movement",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T110"
+    },
+    {
+      "term": "pedal point",
+      "layer": "state",
+      "meaning": "上声の和声が動く間、同一音を保持または反復する。",
+      "prompt_fragment": "pedal point",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T111"
+    },
+    {
+      "term": "perfect cadence / authentic cadence",
+      "layer": "state",
+      "meaning": "V→I系の正格終止。完全正格終止には声部配置など追加条件がある。",
+      "prompt_fragment": "perfect cadence / authentic cadence",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T112"
+    },
+    {
+      "term": "Phrygian mode",
+      "layer": "state",
+      "meaning": "自然短音階に対して第2音が低いモード。",
+      "prompt_fragment": "Phrygian mode",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T113"
+    },
+    {
+      "term": "plagal cadence",
+      "layer": "state",
+      "meaning": "IV→I系の終止。",
+      "prompt_fragment": "plagal cadence",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T114"
+    },
+    {
+      "term": "polymeter",
+      "layer": "state",
+      "meaning": "異なる拍節構造が同時に進む音楽",
+      "prompt_fragment": "overlapping metric cycles",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T115"
+    },
+    {
+      "term": "polyphonic texture",
+      "layer": "state",
+      "meaning": "複数の独立した旋律線を持つテクスチャ。",
+      "prompt_fragment": "polyphonic texture",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T116"
+    },
+    {
+      "term": "polyrhythm",
+      "layer": "state",
+      "meaning": "異なるリズム層を同時に重ねる考え方。",
+      "prompt_fragment": "polyrhythm",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T117"
+    },
+    {
+      "term": "quartal harmony",
+      "layer": "state",
+      "meaning": "四度堆積を中心とした和声",
+      "prompt_fragment": "quartal piano voicings",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T118"
+    },
+    {
+      "term": "raga",
+      "layer": "state",
+      "meaning": "インド音楽の旋律体系。音階だけでなく固有の動きや規則を含む",
+      "prompt_fragment": "melody developed within the specified raga",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T119"
+    },
+    {
+      "term": "rubato",
+      "layer": "state",
+      "meaning": "表現上の柔軟なテンポ",
+      "prompt_fragment": "expressive rubato phrasing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T120"
+    },
+    {
+      "term": "static harmony",
+      "layer": "state",
+      "meaning": "和声変化を抑えた持続的な状態",
+      "prompt_fragment": "single harmonic field",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T121"
+    },
+    {
+      "term": "straight subdivisions",
+      "layer": "state",
+      "meaning": "均等な細分の拍感",
+      "prompt_fragment": "straight eighth-note groove",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T122"
+    },
+    {
+      "term": "suspension",
+      "layer": "state",
+      "meaning": "前の和音の音を次の和音へ保持して緊張を作る。",
+      "prompt_fragment": "suspension",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T123"
+    },
+    {
+      "term": "swing feel",
+      "layer": "state",
+      "meaning": "均等な細分からずれた長短や発音の揺れ",
+      "prompt_fragment": "swung eighth-note feel",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T124"
+    },
+    {
+      "term": "syncopation",
+      "layer": "state",
+      "meaning": "弱拍・拍間など通常弱い位置へアクセントを置くリズム。",
+      "prompt_fragment": "syncopation",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T125"
+    },
+    {
+      "term": "tala",
+      "layer": "state",
+      "meaning": "インド音楽の拍節周期の概念。指定された伝統と種類を確認",
+      "prompt_fragment": "specified tala cycle",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T126"
+    },
+    {
+      "term": "time signature",
+      "layer": "state",
+      "meaning": "4/4、3/4、6/8等の拍子枠。",
+      "prompt_fragment": "time signature",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "T127"
+    },
+    {
+      "term": "tonic pedal",
+      "layer": "state",
+      "meaning": "主音を持続または反復するペダル",
+      "prompt_fragment": "tonic pedal under moving chords",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T128"
+    },
+    {
+      "term": "whole-tone scale",
+      "layer": "state",
+      "meaning": "全音間隔の六音音階",
+      "prompt_fragment": "whole-tone color",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "T129"
+    }
+  ]
+}

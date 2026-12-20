@@ -1,0 +1,3252 @@
+{
+  "version": "5.0",
+  "status": "editorial music palettes, not official Suno support list",
+  "usage": "依頼に合う材料だけ選ぶ。音響案は定義でも固定編成でもない。地域様式は具体的な伝統を確認。順序・件数に優先度なし。",
+  "source_ids": [
+    "P01",
+    "P02",
+    "T02"
+  ],
+  "entries": [
+    {
+      "genre": "Afrobeat",
+      "family": "Africa",
+      "sound_seed": "Interlocking guitars, bass ostinato, layered percussion, horn riffs",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G001"
+    },
+    {
+      "genre": "Afrobeats",
+      "family": "Africa",
+      "sound_seed": "Contemporary West African pop groove, syncopated percussion, melodic hooks",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G002"
+    },
+    {
+      "genre": "Amapiano",
+      "family": "Africa",
+      "sound_seed": "Rolling piano chords, log-drum bass figures, spacious dance groove",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G003"
+    },
+    {
+      "genre": "Desert blues",
+      "family": "Africa",
+      "sound_seed": "Cycling guitar figures, layered pulse, lyrical phrasing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G004"
+    },
+    {
+      "genre": "Ethiopian jazz",
+      "family": "Africa",
+      "sound_seed": "Ethiopian modal melodic language, jazz ensemble interplay, syncopated groove",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G005"
+    },
+    {
+      "genre": "Gnawa",
+      "family": "Africa",
+      "sound_seed": "Guembri pulse, qraqeb patterns, call-and-response where appropriate",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G006"
+    },
+    {
+      "genre": "Gqom",
+      "family": "Africa",
+      "sound_seed": "Percussive low-end patterns, asymmetrical dance accents, sparse textures",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G007"
+    },
+    {
+      "genre": "Highlife",
+      "family": "Africa",
+      "sound_seed": "Interlocking guitar lines, lilting rhythmic patterns, horn or vocal replies",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G008"
+    },
+    {
+      "genre": "Hiplife",
+      "family": "Africa",
+      "sound_seed": "Ghanaian highlife-derived melody, hip-hop rhythmic delivery",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G009"
+    },
+    {
+      "genre": "Kora music",
+      "family": "Africa",
+      "sound_seed": "Interlocking harp-lute patterns, flowing melodic phrases",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G010"
+    },
+    {
+      "genre": "Kuduro",
+      "family": "Africa",
+      "sound_seed": "Rapid syncopated electronic dance rhythm, emphatic bass and percussion",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G011"
+    },
+    {
+      "genre": "Mbalax",
+      "family": "Africa",
+      "sound_seed": "Sabar-derived rhythmic layers, energetic band interplay",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G012"
+    },
+    {
+      "genre": "Morna",
+      "family": "Africa",
+      "sound_seed": "Lyrical Cape Verdean melody, acoustic accompaniment, expressive timing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G013"
+    },
+    {
+      "genre": "Soukous",
+      "family": "Africa",
+      "sound_seed": "Interlocking Congolese guitar figures, melodic bass, brisk dance groove",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G014"
+    },
+    {
+      "genre": "Arabic maqam music",
+      "family": "Asia/Middle East",
+      "sound_seed": "Specify maqam and regional rhythm when known, oud or qanun phrasing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G015"
+    },
+    {
+      "genre": "Arabic pop",
+      "family": "Asia/Middle East",
+      "sound_seed": "Specified regional dance rhythm, ornamented melody, contemporary production",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G016"
+    },
+    {
+      "genre": "Balkan brass",
+      "family": "Asia/Middle East",
+      "sound_seed": "Brass ensemble melodies, percussion, region-specific dance accents",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G017"
+    },
+    {
+      "genre": "Bhangra",
+      "family": "Asia/Middle East",
+      "sound_seed": "Dhol-driven rhythmic accents, tumbi-like figures, dance energy",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G018"
+    },
+    {
+      "genre": "Carnatic music",
+      "family": "Asia/Middle East",
+      "sound_seed": "Raga-based melody, tala cycles, ornamented phrases, responsive percussion",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G019"
+    },
+    {
+      "genre": "Chinese traditional ensemble",
+      "family": "Asia/Middle East",
+      "sound_seed": "Specify regional tradition, erhu/dizi/pipa or fitting instruments, melodic ornamentation",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G020"
+    },
+    {
+      "genre": "Dangdut",
+      "family": "Asia/Middle East",
+      "sound_seed": "Indonesian dance groove, kendang-derived patterns, ornamented vocal melody",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G021"
+    },
+    {
+      "genre": "Enka",
+      "family": "Asia/Middle East",
+      "sound_seed": "Expressive Japanese vocal ornamentation, lyrical melody, orchestral or band backing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G022"
+    },
+    {
+      "genre": "Flamenco",
+      "family": "Asia/Middle East",
+      "sound_seed": "Specified palo and compás, rasgueado guitar, palmas and vocal phrasing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G023"
+    },
+    {
+      "genre": "Gamelan",
+      "family": "Asia/Middle East",
+      "sound_seed": "Specific Javanese or Balinese ensemble practice, cyclic layers and gong punctuation",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G024"
+    },
+    {
+      "genre": "Ghazal",
+      "family": "Asia/Middle East",
+      "sound_seed": "Poetic vocal phrasing, measured accompaniment, ornamented melody",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G025"
+    },
+    {
+      "genre": "Hindustani raga performance",
+      "family": "Asia/Middle East",
+      "sound_seed": "Specify raga and tala when known, drone, melodic elaboration, improvised phrasing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G026"
+    },
+    {
+      "genre": "Indian film music",
+      "family": "Asia/Middle East",
+      "sound_seed": "Melodic themes, specified regional language and rhythmic/orchestral style",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G027"
+    },
+    {
+      "genre": "Japanese gagaku",
+      "family": "Asia/Middle East",
+      "sound_seed": "Slow court-ensemble texture, sho chord clusters, hichiriki melody where suitable",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G028"
+    },
+    {
+      "genre": "Japanese minyo",
+      "family": "Asia/Middle East",
+      "sound_seed": "Specify region and song type, ornamented vocal phrasing, suitable traditional instruments",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G029"
+    },
+    {
+      "genre": "Keroncong",
+      "family": "Asia/Middle East",
+      "sound_seed": "Interlocking small plucked instruments, flowing Indonesian song melody",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G030"
+    },
+    {
+      "genre": "Klezmer",
+      "family": "Asia/Middle East",
+      "sound_seed": "Expressive clarinet or fiddle ornaments, dance rhythm, ensemble replies",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G031"
+    },
+    {
+      "genre": "Korean traditional music",
+      "family": "Asia/Middle East",
+      "sound_seed": "Specify genre and jangdan if known, appropriate instruments and phrasing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G032"
+    },
+    {
+      "genre": "Mongolian long song",
+      "family": "Asia/Middle East",
+      "sound_seed": "Sustained ornamented vocal phrases, open melodic contour, optional horsehead fiddle",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G033"
+    },
+    {
+      "genre": "Persian classical",
+      "family": "Asia/Middle East",
+      "sound_seed": "Dastgah-based melodic development, tar or setar, flexible phrasing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G034"
+    },
+    {
+      "genre": "Qawwali",
+      "family": "Asia/Middle East",
+      "sound_seed": "Harmonium and tabla support, clapping cycles, lead and group responses",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G035"
+    },
+    {
+      "genre": "Sephardic song",
+      "family": "Asia/Middle East",
+      "sound_seed": "Ladino or relevant language, lyrical phrasing, region-appropriate accompaniment",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G036"
+    },
+    {
+      "genre": "Shakuhachi solo",
+      "family": "Asia/Middle East",
+      "sound_seed": "Breath-shaped phrases, silence, pitch ornaments, flexible time",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G037"
+    },
+    {
+      "genre": "Thai luk thung",
+      "family": "Asia/Middle East",
+      "sound_seed": "Narrative melodic vocal, regional ornaments, appropriate band groove",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G038"
+    },
+    {
+      "genre": "Turkish folk",
+      "family": "Asia/Middle East",
+      "sound_seed": "Regional makam or modal melody, bağlama or appropriate instruments, dance meter",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G039"
+    },
+    {
+      "genre": "Vietnamese bolero",
+      "family": "Asia/Middle East",
+      "sound_seed": "Lyrical vocal phrasing, slow rhythmic accompaniment",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G040"
+    },
+    {
+      "genre": "Boogie woogie",
+      "family": "Blues",
+      "sound_seed": "Rolling left-hand piano bass and syncopated right-hand riffs",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G041"
+    },
+    {
+      "genre": "Chicago blues",
+      "family": "Blues",
+      "sound_seed": "Amplified guitar, harmonica, bass and shuffle drums",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G042"
+    },
+    {
+      "genre": "Country blues",
+      "family": "Blues",
+      "sound_seed": "Fingerpicked acoustic guitar, alternating bass, narrative melody",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G043"
+    },
+    {
+      "genre": "Delta blues",
+      "family": "Blues",
+      "sound_seed": "Acoustic guitar, expressive slide or bends, flexible vocal phrasing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G044"
+    },
+    {
+      "genre": "Jump blues",
+      "family": "Blues",
+      "sound_seed": "Brisk swing groove, horn riffs, blues vocal phrases",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G045"
+    },
+    {
+      "genre": "Texas blues",
+      "family": "Blues",
+      "sound_seed": "Expressive electric guitar phrasing, swinging or shuffle groove",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G046"
+    },
+    {
+      "genre": "Art song",
+      "family": "Classical",
+      "sound_seed": "Text-sensitive vocal melody, piano or chamber accompaniment",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G047"
+    },
+    {
+      "genre": "Baroque chamber music",
+      "family": "Classical",
+      "sound_seed": "Contrapuntal melodic lines, continuo, articulated strings",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G048"
+    },
+    {
+      "genre": "Baroque concerto",
+      "family": "Classical",
+      "sound_seed": "Solo-tutti contrasts, recurring ritornello, tonal movement",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G049"
+    },
+    {
+      "genre": "Choral music",
+      "family": "Classical",
+      "sound_seed": "Independent or homophonic voices, phrase shaping, clear cadence",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G050"
+    },
+    {
+      "genre": "Classical-era sonata",
+      "family": "Classical",
+      "sound_seed": "Contrasting themes, balanced phrases, tonal development and return",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G051"
+    },
+    {
+      "genre": "Contemporary classical",
+      "family": "Classical",
+      "sound_seed": "Developed motifs, selected modern harmonic or rhythmic language",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G052"
+    },
+    {
+      "genre": "Gregorian chant",
+      "family": "Classical",
+      "sound_seed": "Unaccompanied monophonic chant, flexible text-led phrasing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G053"
+    },
+    {
+      "genre": "Impressionist piano",
+      "family": "Classical",
+      "sound_seed": "Coloristic voicings, flexible phrasing, resonant textures",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G054"
+    },
+    {
+      "genre": "March",
+      "family": "Classical",
+      "sound_seed": "Regular accented duple pulse, brass or band figures, sectional contrast",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G055"
+    },
+    {
+      "genre": "Minimalism",
+      "family": "Classical",
+      "sound_seed": "Repeated cells, gradual variation, pattern and process",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G056"
+    },
+    {
+      "genre": "Minimalist chamber music",
+      "family": "Classical",
+      "sound_seed": "Repeated cells, gradual rhythmic or textural transformation",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G057"
+    },
+    {
+      "genre": "Modern classical",
+      "family": "Classical",
+      "sound_seed": "Contemporary art-music language, specified ensemble, thematic or textural development",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G058"
+    },
+    {
+      "genre": "Musical theatre",
+      "family": "Classical",
+      "sound_seed": "Text-led theatrical phrasing, dramatic sectional changes, ensemble responses",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G059"
+    },
+    {
+      "genre": "Opera aria",
+      "family": "Classical",
+      "sound_seed": "Expressive solo vocal, dramatic text, orchestral responses",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G060"
+    },
+    {
+      "genre": "Operatic ensemble",
+      "family": "Classical",
+      "sound_seed": "Distinct vocal parts, dramatic interplay, orchestral support",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G061"
+    },
+    {
+      "genre": "Polka",
+      "family": "Classical",
+      "sound_seed": "Lively duple dance pulse, short repeating melodic phrases",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G062"
+    },
+    {
+      "genre": "Renaissance polyphony",
+      "family": "Classical",
+      "sound_seed": "Independent interwoven vocal lines, imitative entries, modal phrasing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G063"
+    },
+    {
+      "genre": "Romantic orchestral",
+      "family": "Classical",
+      "sound_seed": "Developed orchestral themes, dynamic arcs, harmonic contrasts",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G064"
+    },
+    {
+      "genre": "Romantic piano",
+      "family": "Classical",
+      "sound_seed": "Expressive rubato, lyrical themes, rich harmonic movement",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G065"
+    },
+    {
+      "genre": "Solo instrumental recital",
+      "family": "Classical",
+      "sound_seed": "Instrument-specific technique, melodic development, acoustic dynamics",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G066"
+    },
+    {
+      "genre": "String quartet",
+      "family": "Classical",
+      "sound_seed": "Four independent string roles, thematic dialogue, acoustic dynamics",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G067"
+    },
+    {
+      "genre": "Waltz",
+      "family": "Classical",
+      "sound_seed": "Triple-meter pulse, flowing melody, bass-chord accompaniment",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G068"
+    },
+    {
+      "genre": "Alt-country",
+      "family": "Country/Folk",
+      "sound_seed": "Acoustic and electric textures, expressive melodic phrasing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G069"
+    },
+    {
+      "genre": "Americana",
+      "family": "Country/Folk",
+      "sound_seed": "Roots-based instrumentation, storytelling, ensemble interplay",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G070"
+    },
+    {
+      "genre": "Bluegrass",
+      "family": "Country/Folk",
+      "sound_seed": "Fast acoustic picking, mandolin chops, fiddle, banjo and bass interplay",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G071"
+    },
+    {
+      "genre": "Celtic folk",
+      "family": "Country/Folk",
+      "sound_seed": "Specific regional tune style, fiddle or flute, dance-meter phrasing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G072"
+    },
+    {
+      "genre": "Country pop",
+      "family": "Country/Folk",
+      "sound_seed": "Direct vocal hooks, acoustic guitar and contemporary band groove",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G073"
+    },
+    {
+      "genre": "English folk",
+      "family": "Country/Folk",
+      "sound_seed": "Narrative song or tune, acoustic accompaniment, strophic or dance form",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G074"
+    },
+    {
+      "genre": "Fado",
+      "family": "Country/Folk",
+      "sound_seed": "Portuguese guitar responses, expressive narrative singing, harmonic tension",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G075"
+    },
+    {
+      "genre": "French chanson",
+      "family": "Country/Folk",
+      "sound_seed": "Text-led phrasing, melodic accompaniment, expressive dynamic contour",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G076"
+    },
+    {
+      "genre": "Honky-tonk",
+      "family": "Country/Folk",
+      "sound_seed": "Piano, pedal steel, guitar and danceable country rhythm",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G077"
+    },
+    {
+      "genre": "Indie folk",
+      "family": "Country/Folk",
+      "sound_seed": "Acoustic textures, layered melodic phrasing, flexible dynamics",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G078"
+    },
+    {
+      "genre": "Irish jig",
+      "family": "Country/Folk",
+      "sound_seed": "Lively compound-meter dance pulse, ornamented tune, repeated strains",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G079"
+    },
+    {
+      "genre": "Irish traditional reel",
+      "family": "Country/Folk",
+      "sound_seed": "Flowing fiddle or flute melody, duple dance pulse, repeated strains",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G080"
+    },
+    {
+      "genre": "Nordic folk",
+      "family": "Country/Folk",
+      "sound_seed": "Regional fiddle or bowed-lyre colors, traditional tune patterns",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G081"
+    },
+    {
+      "genre": "Old-time music",
+      "family": "Country/Folk",
+      "sound_seed": "Fiddle and banjo patterns, dance pulse, repeated instrumental strains",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G082"
+    },
+    {
+      "genre": "Outlaw country",
+      "family": "Country/Folk",
+      "sound_seed": "Direct vocal storytelling, guitar riffs, relaxed band pocket",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G083"
+    },
+    {
+      "genre": "Scottish folk",
+      "family": "Country/Folk",
+      "sound_seed": "Regional fiddle or pipe tune, dance rhythm, drone or accompaniment if appropriate",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G084"
+    },
+    {
+      "genre": "Singer-songwriter",
+      "family": "Country/Folk",
+      "sound_seed": "Lyric-forward melody, acoustic guitar or piano, intentional spaces",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G085"
+    },
+    {
+      "genre": "Traditional country",
+      "family": "Country/Folk",
+      "sound_seed": "Acoustic rhythm guitar, fiddle or pedal steel replies, narrative melody",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G086"
+    },
+    {
+      "genre": "Western swing",
+      "family": "Country/Folk",
+      "sound_seed": "Swinging bass and drums with fiddle and steel guitar",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G087"
+    },
+    {
+      "genre": "2-Step Garage",
+      "family": "Electronic",
+      "sound_seed": "2-step garage, shuffled kick-snare pattern, short chord stabs, sub bass, syncopated chords, sleek late-night UK club mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G088"
+    },
+    {
+      "genre": "Acid House",
+      "family": "Electronic",
+      "sound_seed": "Acid house, squelchy 303 bassline, raw drum machine, hypnotic four-on-the-floor groove, minimal vocal fragments, warehouse energy",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G089"
+    },
+    {
+      "genre": "Acousmatic music",
+      "family": "Electronic",
+      "sound_seed": "Sound-centered composition, shifting spatial and spectral textures",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G090"
+    },
+    {
+      "genre": "Afro house",
+      "family": "Electronic",
+      "sound_seed": "House beat with interlocking percussion and melodic layers, specify regional influence",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G091"
+    },
+    {
+      "genre": "Aggrotech",
+      "family": "Electronic",
+      "sound_seed": "Aggrotech-inspired electronics with distorted EBM kick, dark cyber synths and a driving mechanical bassline",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G092"
+    },
+    {
+      "genre": "Ambient",
+      "family": "Electronic",
+      "sound_seed": "Ambient electronic, slow evolving pads, soft texture layers, minimal rhythm, spacious stereo field, calm immersive atmosphere",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G093"
+    },
+    {
+      "genre": "Ambient pop",
+      "family": "Electronic",
+      "sound_seed": "Spacious textures supporting concise melodic song phrases",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G094"
+    },
+    {
+      "genre": "Ambient Techno",
+      "family": "Electronic",
+      "sound_seed": "Ambient techno, soft four-on-the-floor pulse, warm pads, gentle synth sequences, spacious atmosphere, low-pressure hypnotic groove",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G095"
+    },
+    {
+      "genre": "Amiga/Tracker",
+      "family": "Electronic",
+      "sound_seed": "Tracker module music, crunchy sampled drums, fast arpeggios, chip bass, compact loop-based sections, demo-scene digital texture",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G096"
+    },
+    {
+      "genre": "Anthem House",
+      "family": "Electronic",
+      "sound_seed": "Anthem house, stadium-sized piano chords, a memorable refrain, four-on-the-floor groove, sweeping risers, a rising instrumental arrangement",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G097"
+    },
+    {
+      "genre": "Atmospheric Jungle",
+      "family": "Electronic",
+      "sound_seed": "Atmospheric jungle, airy pads, fast chopped breaks, deep sub bass, floating melodic fragments, spacious intelligent drum and bass mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G098"
+    },
+    {
+      "genre": "Balearic beat",
+      "family": "Electronic",
+      "sound_seed": "Relaxed dance pulse, eclectic acoustic and electronic melodic colors",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G099"
+    },
+    {
+      "genre": "Balearic Trance",
+      "family": "Electronic",
+      "sound_seed": "Balearic trance, sunlit pads, gentle guitar or piano accents, rolling bass, relaxed island-club atmosphere, smooth melodic build",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G100"
+    },
+    {
+      "genre": "Bangin Techno",
+      "family": "Electronic",
+      "sound_seed": "Bangin techno, driving kick, looped percussion, hard synth stab, peak-time warehouse momentum, tight powerful mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G101"
+    },
+    {
+      "genre": "Berlin school electronic",
+      "family": "Electronic",
+      "sound_seed": "Cycling sequencer patterns, evolving synth layers, long-form development",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G102"
+    },
+    {
+      "genre": "Big Beat",
+      "family": "Electronic",
+      "sound_seed": "Big beat, oversized break drums, distorted bass riff, rock-like samples, turntable scratches, explosive festival-breaks energy",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G103"
+    },
+    {
+      "genre": "Bleep Techno",
+      "family": "Electronic",
+      "sound_seed": "Bleep techno, sub bass, sparse machine drums, short bleep synth motif, cold UK warehouse atmosphere, minimal club mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G104"
+    },
+    {
+      "genre": "Braindance",
+      "family": "Electronic",
+      "sound_seed": "Braindance IDM, playful complex rhythms, acidic melodies, odd synth timbres, melodic unpredictability, crisp electronic detail",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G105"
+    },
+    {
+      "genre": "Breakbeat",
+      "family": "Electronic",
+      "sound_seed": "Broken kick-snare groove, bass and rhythmic motif interplay",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G106"
+    },
+    {
+      "genre": "Breakcore",
+      "family": "Electronic",
+      "sound_seed": "Breakcore-influenced electronic, chopped amen breaks, rapid edits, distorted bass hits, intricate micro-rhythms, controlled arrangement clarity",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G107"
+    },
+    {
+      "genre": "Breaks",
+      "family": "Electronic",
+      "sound_seed": "Breakbeat house, funky drum breaks, syncopated bass, short rhythmic synth hits, club-ready groove, clean rhythmic focus",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G108"
+    },
+    {
+      "genre": "Brostep",
+      "family": "Electronic",
+      "sound_seed": "Brostep-influenced bass music, aggressive modulated bass growls, half-time drums, dramatic build, controlled high-end, punchy drop",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G109"
+    },
+    {
+      "genre": "Chicago House",
+      "family": "Electronic",
+      "sound_seed": "Chicago house, raw drum machine groove, jacking bassline, simple piano or acid riff, dry underground club mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G110"
+    },
+    {
+      "genre": "Chill Out",
+      "family": "Electronic",
+      "sound_seed": "Chillout electronica, relaxed downtempo beat, soft pads, mellow bass, warm melodic fragments, lounge-like spacious mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G111"
+    },
+    {
+      "genre": "Chillhop",
+      "family": "Electronic",
+      "sound_seed": "Relaxed hip-hop pulse, gentle harmonic loops, unobtrusive melodic figures",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G112"
+    },
+    {
+      "genre": "Chipbreak",
+      "family": "Electronic",
+      "sound_seed": "Chip-style melodies with chopped breakbeat rhythms",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G113"
+    },
+    {
+      "genre": "Chiptune",
+      "family": "Electronic",
+      "sound_seed": "8-bit chiptune, square-wave lead, pulse bass, arpeggiated chords, short filtered chip percussion, catchy game-music melody",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G114"
+    },
+    {
+      "genre": "Dark Ambient",
+      "family": "Electronic",
+      "sound_seed": "Dark ambient, ominous drones, sub-bass rumble, distant metallic textures, no clear beat, cinematic dread atmosphere",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G115"
+    },
+    {
+      "genre": "Darkpsy",
+      "family": "Electronic",
+      "sound_seed": "Dark psytrance, fast alien bassline, eerie FM leads, forest percussion, tense minor atmospheres, aggressive but controlled high-end",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G116"
+    },
+    {
+      "genre": "Darkside",
+      "family": "Electronic",
+      "sound_seed": "Darkside jungle, eerie rave pads, chopped breakbeats, heavy sub bass, ominous samples, raw early jungle tension",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G117"
+    },
+    {
+      "genre": "Darkstep",
+      "family": "Electronic",
+      "sound_seed": "Darkstep drum and bass, menacing reese bass, hard chopped breaks, horror pads, tense minor atmosphere, aggressive clean mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G118"
+    },
+    {
+      "genre": "Darkwave",
+      "family": "Electronic",
+      "sound_seed": "Darkwave with cold synth pads, a minor-key bass motif, restrained drum machine and melancholic guitar texture",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G119"
+    },
+    {
+      "genre": "Deeptech",
+      "family": "Electronic",
+      "sound_seed": "Deep tech house, low-slung bass groove, minimal chord stabs, crisp percussion, understated urban mood, dark clean club mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G120"
+    },
+    {
+      "genre": "Detroit Techno",
+      "family": "Electronic",
+      "sound_seed": "Detroit techno, machine funk rhythm, soulful synth chords, analog bass sequence, futuristic melodic restraint, clean deep club mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G121"
+    },
+    {
+      "genre": "Disco House",
+      "family": "Electronic",
+      "sound_seed": "Disco house, funky bassline, chopped disco strings, bright guitar licks, four-on-the-floor drums, joyful club mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G122"
+    },
+    {
+      "genre": "Downtempo",
+      "family": "Electronic",
+      "sound_seed": "Downtempo electronica, slow broken beat, warm bass, soft synth textures, mellow melodic motif",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G123"
+    },
+    {
+      "genre": "Downtempo instrumental",
+      "family": "Electronic",
+      "sound_seed": "Unhurried groove, evolving harmonic or melodic figures",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G124"
+    },
+    {
+      "genre": "Dream Trance",
+      "family": "Electronic",
+      "sound_seed": "Dream trance, soft piano motif, airy pads, gentle four-on-the-floor pulse, nostalgic melodic hook, smooth floating club mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G125"
+    },
+    {
+      "genre": "Drill n Bass",
+      "family": "Electronic",
+      "sound_seed": "Drill n bass, hyper-edited jungle breaks, complex syncopation, melodic synth fragments, fast nervous energy",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G126"
+    },
+    {
+      "genre": "Drum and bass",
+      "family": "Electronic",
+      "sound_seed": "Fast breakbeats, moving bass pattern, distinct rhythmic and melodic roles",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G127"
+    },
+    {
+      "genre": "Drumstep",
+      "family": "Electronic",
+      "sound_seed": "Drumstep, drum and bass tempo with half-time drops, aggressive bass modulation, punchy snare, cinematic build",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G128"
+    },
+    {
+      "genre": "Dub Techno",
+      "family": "Electronic",
+      "sound_seed": "Dub techno, deep kick, chord stabs through delay, sub bass, tape-like ambience, hypnotic spacious club mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G129"
+    },
+    {
+      "genre": "Dubstep",
+      "family": "Electronic",
+      "sound_seed": "Dubstep, half-time 140 BPM groove, deep sub bass, sparse snare, dark pads, restrained wobble",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G130"
+    },
+    {
+      "genre": "Dutch House",
+      "family": "Electronic",
+      "sound_seed": "Dutch house, bouncy syncopated lead synth, sharp club kick, minimal percussive groove, playful drop motif",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G131"
+    },
+    {
+      "genre": "EBM",
+      "family": "Electronic",
+      "sound_seed": "Electronic body music with militant drum-machine rhythm, dark sequenced bass and dry industrial synth stabs",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G132"
+    },
+    {
+      "genre": "Electro",
+      "family": "Electronic",
+      "sound_seed": "Electro, robotic drum machine beat, syncopated bass, short robotic synth hooks, futuristic synth stabs, breakdance-ready groove",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G133"
+    },
+    {
+      "genre": "Electro swing",
+      "family": "Electronic",
+      "sound_seed": "Swing-like brass or instrumental riffs over electronic dance rhythm",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G134"
+    },
+    {
+      "genre": "Electroacoustic music",
+      "family": "Electronic",
+      "sound_seed": "Acoustic and electronic sound interplay, timbral development",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G135"
+    },
+    {
+      "genre": "Electroclash",
+      "family": "Electronic",
+      "sound_seed": "Deadpan synthpunk electro-pop, analog drum machine groove, icy bassline, minimal neon synths, detached vocal attitude, dry retro-futurist mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G136"
+    },
+    {
+      "genre": "Electrohouse",
+      "family": "Electronic",
+      "sound_seed": "Electro house, sharp saw bass, punchy kick, bright synth hook, sidechain pump, energetic modern club mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G137"
+    },
+    {
+      "genre": "Euro Deep House",
+      "family": "Electronic",
+      "sound_seed": "Euro deep house, Balearic pads, soft tribal percussion, mellow piano or bell motif, steady warm club groove",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G138"
+    },
+    {
+      "genre": "Euro Techno",
+      "family": "Electronic",
+      "sound_seed": "Euro techno, rave synth stabs, four-on-the-floor drive, bright bassline, simple hook motifs, early club intensity",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G139"
+    },
+    {
+      "genre": "Eurobeat",
+      "family": "Electronic",
+      "sound_seed": "Fast Eurobeat, racing four-on-the-floor drive, rapid synth brass riffs, octave bass, memorable melodic hooks, high-energy arcade dance mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G140"
+    },
+    {
+      "genre": "Eurodance",
+      "family": "Electronic",
+      "sound_seed": "90s Eurodance, piano stabs, rap verse and sung hook contrast, driving kick, bright supersaw chords, energetic clean club mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G141"
+    },
+    {
+      "genre": "Eurohouse",
+      "family": "Electronic",
+      "sound_seed": "Eurohouse, bright piano stabs, simple vocal hook, driving club kick, polished synth bass, upbeat dance-pop energy",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G142"
+    },
+    {
+      "genre": "Eurotrance",
+      "family": "Electronic",
+      "sound_seed": "Eurotrance, bright supersaw melody, rolling bass, long breakdown, uplifting chord progression, glossy peak-time dance mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G143"
+    },
+    {
+      "genre": "Experimental Techno",
+      "family": "Electronic",
+      "sound_seed": "Experimental techno, nonstandard percussion, abstract synth sequences, irregular texture shifts, hypnotic pulse, sound-design-focused club mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G144"
+    },
+    {
+      "genre": "Fakebit",
+      "family": "Electronic",
+      "sound_seed": "Fakebit, chiptune-inspired synth leads, modern low-end, crisp pixel arpeggios, hybrid electronic drums",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G145"
+    },
+    {
+      "genre": "Fidget House",
+      "family": "Electronic",
+      "sound_seed": "Fidget house, wobbly bass cuts, jumpy syncopated drums, short rhythmic synth responses, scratchy electro texture, playful club energy",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G146"
+    },
+    {
+      "genre": "Filthy Electrohouse",
+      "family": "Electronic",
+      "sound_seed": "Dirty electro house, distorted saw bass, compressed four-on-the-floor kick, rounded distorted synth stabs, sweaty basement club energy",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G147"
+    },
+    {
+      "genre": "Florida Breaks",
+      "family": "Electronic",
+      "sound_seed": "Florida breaks, punchy electro breakbeat, deep bass hits, rave synth stabs, syncopated club groove",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G148"
+    },
+    {
+      "genre": "Footwork",
+      "family": "Electronic",
+      "sound_seed": "Fast syncopated drum patterns, short repeated motifs, abrupt rhythmic shifts",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G149"
+    },
+    {
+      "genre": "Freeform",
+      "family": "Electronic",
+      "sound_seed": "Freeform hardcore, fast kick, trance-like acid leads, dramatic chord changes, intense melodic drive, clean high-speed rave mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G150"
+    },
+    {
+      "genre": "Freestyle",
+      "family": "Electronic",
+      "sound_seed": "Freestyle electro-pop, Latin percussion accents, drum machine groove, emotional vocal hook, bright synth bass, nostalgic club mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G151"
+    },
+    {
+      "genre": "French House",
+      "family": "Electronic",
+      "sound_seed": "French house, filtered disco sample feel, sidechained bass, funky guitar or string loop, glossy compressed club groove",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G152"
+    },
+    {
+      "genre": "Full On",
+      "family": "Electronic",
+      "sound_seed": "Full-on psytrance, fast rolling bass, bright psychedelic leads, energetic snare fills, big sunrise breakdown",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G153"
+    },
+    {
+      "genre": "Future bass",
+      "family": "Electronic",
+      "sound_seed": "Syncopated beat, modulated chord swells, contrasting hook",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G154"
+    },
+    {
+      "genre": "Future funk",
+      "family": "Electronic",
+      "sound_seed": "Disco-funk grooves, filtered rhythmic loops, dance pulse",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G155"
+    },
+    {
+      "genre": "Future Garage",
+      "family": "Electronic",
+      "sound_seed": "Future garage, shuffled percussion, ghostly synth phrases, deep sub bass, rainy pads, melancholic spacious UK bass mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G156"
+    },
+    {
+      "genre": "Futurepop",
+      "family": "Electronic",
+      "sound_seed": "Futurepop, dark synthpop structure, trance-like arpeggios, driving EBM bass, polished club-goth mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G157"
+    },
+    {
+      "genre": "Garage",
+      "family": "Electronic",
+      "sound_seed": "Garage house, soulful vocal hook, warm organ chords, swinging drums, deep bassline",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G158"
+    },
+    {
+      "genre": "German Trance",
+      "family": "Electronic",
+      "sound_seed": "Hard German trance, acidic synth lines, driving kick, metallic offbeat bass, minor-key rave tension, stripped club intensity",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G159"
+    },
+    {
+      "genre": "Ghetto Tech",
+      "family": "Electronic",
+      "sound_seed": "Ghettotech, fast electro-techno beat, raw bassline, short rhythmic synth responses, minimal dirty groove, juke-adjacent club energy",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G160"
+    },
+    {
+      "genre": "Glitch Hop",
+      "family": "Electronic",
+      "sound_seed": "Glitch hop with a lurching hip-hop beat, deliberate micro-edits, warped bass and a clear swung groove",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G161"
+    },
+    {
+      "genre": "Goa Trance",
+      "family": "Electronic",
+      "sound_seed": "Goa trance, layered acid arpeggios, Eastern-modal melodies, fast rolling bass, cosmic pads, hypnotic long-form arrangement",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G162"
+    },
+    {
+      "genre": "Handsup",
+      "family": "Electronic",
+      "sound_seed": "Hands Up dancecore, fast uplifting kick-bass, simple anthemic synth lead, a clear melodic hook, big but clean festival-pop energy",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G163"
+    },
+    {
+      "genre": "Happy Hardcore",
+      "family": "Electronic",
+      "sound_seed": "Happy hardcore, fast kick, bright piano riffs, chipper vocal hook, euphoric synth lead, sugary high-energy rave mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G164"
+    },
+    {
+      "genre": "Hard Acid",
+      "family": "Electronic",
+      "sound_seed": "Hard acid, aggressive 303 lines, pounding kick, distorted percussion, fast rave tension, raw warehouse intensity",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G165"
+    },
+    {
+      "genre": "Hard dance",
+      "family": "Electronic",
+      "sound_seed": "Driving dance kick, forceful bass patterns, contrasting lead sections",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G166"
+    },
+    {
+      "genre": "Hard House",
+      "family": "Electronic",
+      "sound_seed": "Hard house, tough kick, bouncy bass, rave stabs, short percussive stabs, high-energy compact club arrangement",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G167"
+    },
+    {
+      "genre": "Hard Techno",
+      "family": "Electronic",
+      "sound_seed": "Hard techno, pounding kick, metallic percussion, dark synth stabs, relentless loop-based structure, raw warehouse power",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G168"
+    },
+    {
+      "genre": "Hard Trance",
+      "family": "Electronic",
+      "sound_seed": "Hard trance, pounding kick, aggressive offbeat bass, sharp acid lead, dark euphoric breakdown, high-pressure club mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G169"
+    },
+    {
+      "genre": "Hardgroove techno",
+      "family": "Electronic",
+      "sound_seed": "Interlocking percussion loops, driving pulse, gradual rhythmic changes",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G170"
+    },
+    {
+      "genre": "Hardstyle",
+      "family": "Electronic",
+      "sound_seed": "Hardstyle with a distorted reverse-bass kick, rounded hard-edged synth leads and a contrasting melodic breakdown",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G171"
+    },
+    {
+      "genre": "Hardwave",
+      "family": "Electronic",
+      "sound_seed": "Atmospheric synth layers, pronounced bass, trap-influenced rhythms",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G172"
+    },
+    {
+      "genre": "Hi NRG",
+      "family": "Electronic",
+      "sound_seed": "High-energy disco with fast four-on-the-floor pulse, octave bassline, bright strings and synth-brass responses",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G173"
+    },
+    {
+      "genre": "Hip House",
+      "family": "Electronic",
+      "sound_seed": "Hip house, house beat with rap vocal, piano stabs, funky bassline, short instrumental responses, clean energetic club mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G174"
+    },
+    {
+      "genre": "House",
+      "family": "Electronic",
+      "sound_seed": "Four-on-the-floor pulse, syncopated bass, chord or vocal figures",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G175"
+    },
+    {
+      "genre": "Hyperpop",
+      "family": "Electronic",
+      "sound_seed": "Exaggerated synth textures, processed vocals when sung, dramatic contrasts",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G176"
+    },
+    {
+      "genre": "IDM",
+      "family": "Electronic",
+      "sound_seed": "Detailed electronic rhythms, unusual timbres, developing motifs",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G177"
+    },
+    {
+      "genre": "Industrial",
+      "family": "Electronic",
+      "sound_seed": "Industrial electronic, metallic percussion, dry mechanical textures, cold synth drones, tense repetitive structure, raw experimental atmosphere",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G178"
+    },
+    {
+      "genre": "Italo Disco",
+      "family": "Electronic",
+      "sound_seed": "Italo disco, melodic synth bass, romantic minor-key hooks, vintage digital drum-machine sounds, glossy arpeggios, dramatic European club-pop atmosphere",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G179"
+    },
+    {
+      "genre": "Italo House",
+      "family": "Electronic",
+      "sound_seed": "Italo house, piano riff, a clear melodic hook, warm club bass, bright European chords, upbeat late-80s dance mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G180"
+    },
+    {
+      "genre": "Juke",
+      "family": "Electronic",
+      "sound_seed": "Quick dance pulse, clipped rhythmic phrases, sparse bass accents",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G181"
+    },
+    {
+      "genre": "Jumpstyle",
+      "family": "Electronic",
+      "sound_seed": "Jumpstyle, stomping hard dance kick, bouncy bass pattern, simple rave lead, compact call-and-response rhythm, energetic club mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G182"
+    },
+    {
+      "genre": "Jumpup",
+      "family": "Electronic",
+      "sound_seed": "Jump-up drum and bass, bouncy bassline, energetic breakbeats, simple hooky synth riff, playful high-pressure club mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G183"
+    },
+    {
+      "genre": "Jungle",
+      "family": "Electronic",
+      "sound_seed": "Chopped breakbeats, sub-bass, rhythmic variation",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G184"
+    },
+    {
+      "genre": "Liquid drum and bass",
+      "family": "Electronic",
+      "sound_seed": "Rolling breaks, fluid harmonic layers, melodic bass or lead",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G185"
+    },
+    {
+      "genre": "Liquid Funk",
+      "family": "Electronic",
+      "sound_seed": "Liquid funk drum and bass, soulful chords, rolling breakbeats, smooth sub bass, melodic vocal fragments, polished emotional mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G186"
+    },
+    {
+      "genre": "Melodic dubstep",
+      "family": "Electronic",
+      "sound_seed": "Half-time bass groove, melodic harmonic layers, contrasting drop",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G187"
+    },
+    {
+      "genre": "Melodic techno",
+      "family": "Electronic",
+      "sound_seed": "Steady techno pulse, evolving melodic sequences and harmonic tension",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G188"
+    },
+    {
+      "genre": "Microfunk",
+      "family": "Electronic",
+      "sound_seed": "Microfunk drum and bass, minimal rolling drums, subtle sub bass, tiny percussion details, atmospheric pads, refined late-night mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G189"
+    },
+    {
+      "genre": "Microhouse",
+      "family": "Electronic",
+      "sound_seed": "Microhouse, tiny click percussion, soft shuffled groove, minimal chord fragments, warm sub bass, precise intimate club mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G190"
+    },
+    {
+      "genre": "Minimal house",
+      "family": "Electronic",
+      "sound_seed": "Sparse dance pulse, small syncopated motifs, subtle variation",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G191"
+    },
+    {
+      "genre": "Minimal Tech",
+      "family": "Electronic",
+      "sound_seed": "Minimal tech house, reduced kick-hat groove, plucked synth blips, sparse bass, subtle automation, restrained late-night club mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G192"
+    },
+    {
+      "genre": "Minimal Techno",
+      "family": "Electronic",
+      "sound_seed": "Minimal techno, stripped kick and hat loop, tiny synth changes, dry bass pulse, hypnotic repetition, precise sparse mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G193"
+    },
+    {
+      "genre": "Neo Trance",
+      "family": "Electronic",
+      "sound_seed": "Neo trance, minimal trance pulse, microhouse percussion, soft melodic fragments, restrained emotional lift, clean modern club mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G194"
+    },
+    {
+      "genre": "Neurofunk",
+      "family": "Electronic",
+      "sound_seed": "Neurofunk, technical drum and bass, modulated reese bass, precise break edits, dark sci-fi atmosphere, clean surgical mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G195"
+    },
+    {
+      "genre": "New Age",
+      "family": "Electronic",
+      "sound_seed": "New age ambient, gentle pads, bell tones, slow melodic phrases, nature-like ambience, peaceful meditative structure",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G196"
+    },
+    {
+      "genre": "New Beat",
+      "family": "Electronic",
+      "sound_seed": "Slow dark disco, chugging bassline, heavy drum machine, cold spoken vocal attitude, industrial club haze, minimal tension",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G197"
+    },
+    {
+      "genre": "NRG",
+      "family": "Electronic",
+      "sound_seed": "Dark hard NRG, driving acid bass, tense minor synth riff, relentless kick, metallic percussion, focused high-pressure club mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G198"
+    },
+    {
+      "genre": "Nu Italo",
+      "family": "Electronic",
+      "sound_seed": "Modern Italo dance, nostalgic synth bass, euphoric but clean lead melodies, steady club kick",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G199"
+    },
+    {
+      "genre": "Nu Skool Breaks",
+      "family": "Electronic",
+      "sound_seed": "Nu skool breaks, heavy breakbeat drums, growling bass, dark synth stabs, dramatic build, punchy club mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G200"
+    },
+    {
+      "genre": "Oldskool Rave Hardcore",
+      "family": "Electronic",
+      "sound_seed": "Oldskool rave hardcore, breakbeat loops, hoover stabs, a bright instrumental hook, rave piano, raw warehouse euphoria",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G201"
+    },
+    {
+      "genre": "Organic house",
+      "family": "Electronic",
+      "sound_seed": "House pulse, acoustic percussion colors, evolving tonal figures",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G202"
+    },
+    {
+      "genre": "Progpsy",
+      "family": "Electronic",
+      "sound_seed": "Progressive psytrance, deep rolling bass, tribal percussion, restrained psychedelic synths, gradual tension curve",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G203"
+    },
+    {
+      "genre": "Progressive Breaks",
+      "family": "Electronic",
+      "sound_seed": "Progressive breaks, atmospheric pads, rolling breakbeat groove, deep bass, melodic build",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G204"
+    },
+    {
+      "genre": "Progressive electronic",
+      "family": "Electronic",
+      "sound_seed": "Developed synth sequences, shifting harmonic and rhythmic textures",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G205"
+    },
+    {
+      "genre": "Progressive House",
+      "family": "Electronic",
+      "sound_seed": "Progressive house, long gradual build, rolling bass, atmospheric pads, evolving melodic layers, clean spacious club arrangement",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G206"
+    },
+    {
+      "genre": "Progressive Trance",
+      "family": "Electronic",
+      "sound_seed": "Progressive trance, gradual melodic build, warm rolling bassline, evolving pads, subtle arpeggios, spacious clean club mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G207"
+    },
+    {
+      "genre": "Psychedelic Trance",
+      "family": "Electronic",
+      "sound_seed": "Psychedelic trance, galloping bass, spiraling synth sequences, long filter sweeps, tribal drive, immersive stereo movement",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G208"
+    },
+    {
+      "genre": "Psydub",
+      "family": "Electronic",
+      "sound_seed": "Psydub, slow dub bass pressure, psychedelic delays, ambient pads, organic percussion, meditative downtempo groove",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G209"
+    },
+    {
+      "genre": "Ragga Jungle",
+      "family": "Electronic",
+      "sound_seed": "Ragga jungle, chopped amen breaks, reggae vocal snippets, heavy sub bass, fast syncopation, raw sound-system energy",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G210"
+    },
+    {
+      "genre": "Schranz",
+      "family": "Electronic",
+      "sound_seed": "Schranz, hard driving techno, distorted percussion loops, relentless kick, industrial hi-hats, minimal melody, high-pressure warehouse mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G211"
+    },
+    {
+      "genre": "Spacesynth",
+      "family": "Electronic",
+      "sound_seed": "Cosmic space disco, bright analog lead synth, sequenced bass, short rounded synth responses, wide sci-fi pads, upbeat dance energy",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G212"
+    },
+    {
+      "genre": "Speed Garage",
+      "family": "Electronic",
+      "sound_seed": "Speed garage, four-on-the-floor swing, organ bass, syncopated synth hooks, shuffling hats, UK club bounce",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G213"
+    },
+    {
+      "genre": "Speedcore",
+      "family": "Electronic",
+      "sound_seed": "Speedcore-influenced hardcore, extremely fast distorted kicks, textured synths with rounded highs, short impact sections, articulate rhythmic intensity, defined transients",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G214"
+    },
+    {
+      "genre": "Synth funk",
+      "family": "Electronic",
+      "sound_seed": "Syncopated synth bass, clipped keyboard chords, groove-centered interplay",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G215"
+    },
+    {
+      "genre": "Synthpop",
+      "family": "Electronic",
+      "sound_seed": "Classic synthpop, melodic analog pads, arpeggiated bass, clean drum machine, memorable chorus melody, glossy but separated electronic pop mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G216"
+    },
+    {
+      "genre": "Synthwave",
+      "family": "Electronic",
+      "sound_seed": "Retro-futurist synthwave, pulsing arpeggiators, gated snare, neon minor-key pads, driving analog bass, cinematic night-drive mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G217"
+    },
+    {
+      "genre": "Tech House",
+      "family": "Electronic",
+      "sound_seed": "Tech house, tight percussion loop, dry bass groove, minimal synth stabs, functional club structure",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G218"
+    },
+    {
+      "genre": "Tech Trance",
+      "family": "Electronic",
+      "sound_seed": "Tech trance, techno-driven percussion, tight rolling bass, cold synth stabs, restrained breakdowns, hypnotic peak-time club energy",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G219"
+    },
+    {
+      "genre": "Techno",
+      "family": "Electronic",
+      "sound_seed": "Repetitive kick pulse, evolving rhythmic and timbral patterns",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G220"
+    },
+    {
+      "genre": "Techstep",
+      "family": "Electronic",
+      "sound_seed": "Techstep, cold drum and bass, hard reese bass, mechanical breakbeats, dystopian pads, stripped industrial club pressure",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G221"
+    },
+    {
+      "genre": "Trance",
+      "family": "Electronic",
+      "sound_seed": "Classic trance, hypnotic arpeggios, steady kick, evolving synth layers, spacious breakdown, melodic release, clean extended club structure",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G222"
+    },
+    {
+      "genre": "Trip Hop",
+      "family": "Electronic",
+      "sound_seed": "Trip hop, slow dusty breakbeat, heavy bass, noir strings or pads, vinyl texture, cinematic shadowy mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G223"
+    },
+    {
+      "genre": "UK garage",
+      "family": "Electronic",
+      "sound_seed": "Swung or syncopated drums, bass movement, chord stabs",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G224"
+    },
+    {
+      "genre": "UK Hardcore",
+      "family": "Electronic",
+      "sound_seed": "UK hardcore, fast pumping kick, an uplifting instrumental motif, bright rave lead, power-stomp rhythm, polished high-energy mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G225"
+    },
+    {
+      "genre": "UK Hardhouse",
+      "family": "Electronic",
+      "sound_seed": "UK hard house, tough bouncy kick, hoover stabs, rolling bass, cheeky rave hooks, fast club-party momentum",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G226"
+    },
+    {
+      "genre": "UK House",
+      "family": "Electronic",
+      "sound_seed": "UK house, piano-led club groove, soulful keyboard responses, crisp four-on-the-floor drums, bright bassline",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G227"
+    },
+    {
+      "genre": "US Deep House",
+      "family": "Electronic",
+      "sound_seed": "US deep house, soulful chords, jazzy bassline, warm analog pads, restrained vocal fragments, smooth underground groove",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G228"
+    },
+    {
+      "genre": "Vaporwave",
+      "family": "Electronic",
+      "sound_seed": "Warped nostalgic keyboard textures, slow pulse, sample-like phrasing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G229"
+    },
+    {
+      "genre": "Vocal Trance",
+      "family": "Electronic",
+      "sound_seed": "Vocal trance, airy supersaw pads, rolling bassline, long melodic build, euphoric chorus lift, smooth club mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G230"
+    },
+    {
+      "genre": "Wave",
+      "family": "Electronic",
+      "sound_seed": "Spacious electronic harmonies, rhythmic low end, flowing melodic phrases",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G231"
+    },
+    {
+      "genre": "Witch house",
+      "family": "Electronic",
+      "sound_seed": "Slow electronic beat, layered spectral synth textures, spacious low end",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G232"
+    },
+    {
+      "genre": "World House",
+      "family": "Electronic",
+      "sound_seed": "World house, global percussion, house kick, Latin or Afro melodic accents, warm bass groove, festive organic club mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G233"
+    },
+    {
+      "genre": "Collage",
+      "family": "Experimental",
+      "sound_seed": "Sound collage, chopped samples, tape-loop fragments, found-sound rhythm, abrupt edits, surreal experimental structure, controlled density",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G234"
+    },
+    {
+      "genre": "Drone",
+      "family": "Experimental",
+      "sound_seed": "Drone ambient, sustained tones, slow spectral movement, minimal rhythm, deep low-frequency bed, immersive meditative sound field",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G235"
+    },
+    {
+      "genre": "Experimental music",
+      "family": "Experimental",
+      "sound_seed": "Unconventional sound, form or rhythm; specify the actual experiment",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G236"
+    },
+    {
+      "genre": "Glitch",
+      "family": "Experimental",
+      "sound_seed": "Glitch electronica with intentional tiny rhythmic edits, sparse bass, fragmented melodies and softly articulated digital percussion",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G237"
+    },
+    {
+      "genre": "Musique Concrete",
+      "family": "Experimental",
+      "sound_seed": "Musique concrete-inspired, tape manipulation, field recordings, object percussion, nontraditional structure, abstract cinematic sound collage",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G238"
+    },
+    {
+      "genre": "Noise",
+      "family": "Experimental",
+      "sound_seed": "Noise music with sculpted sustained noise layers, softly edged distortion, sparse impact pulses and controlled high-frequency energy",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G239"
+    },
+    {
+      "genre": "Worldbeat",
+      "family": "Fusion",
+      "sound_seed": "Specified musical traditions combined with clearly assigned rhythmic and melodic roles",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G240"
+    },
+    {
+      "genre": "Alternative hip-hop",
+      "family": "Hip-hop",
+      "sound_seed": "Unusual sample-like motifs, flexible flow, changing rhythmic textures",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G241"
+    },
+    {
+      "genre": "Beatbox",
+      "family": "Hip-hop",
+      "sound_seed": "Vocal percussion patterns, bass-like vocal sounds, rhythmic breaks",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G242"
+    },
+    {
+      "genre": "Boom bap",
+      "family": "Hip-hop",
+      "sound_seed": "Kick-snare pocket, sampled-feeling motif, rhythmic rap phrasing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G243"
+    },
+    {
+      "genre": "Cloud rap",
+      "family": "Hip-hop",
+      "sound_seed": "Airy melodic textures, spacious beat, relaxed vocal cadence",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G244"
+    },
+    {
+      "genre": "Conscious hip-hop",
+      "family": "Hip-hop",
+      "sound_seed": "Narrative rap delivery, steady groove, space for lyrical detail",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G245"
+    },
+    {
+      "genre": "Conscious Rap",
+      "family": "Hip-hop",
+      "sound_seed": "Conscious rap, thoughtful lyrical focus, jazz or soul sample feel, steady boom-bap drums, warm bass, clear vocal-forward mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G246"
+    },
+    {
+      "genre": "Crunk",
+      "family": "Hip-hop",
+      "sound_seed": "Crunk-inspired hip-hop with heavy 808 drums, synth-brass responses, a simple club rhythm and a restrained rhythmic hook",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G247"
+    },
+    {
+      "genre": "Dirty South Rap",
+      "family": "Hip-hop",
+      "sound_seed": "Dirty south bass rap, booming 808 kick, a short rhythmic hook, minimal synth riff, rolling percussion, low-end-heavy club mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G248"
+    },
+    {
+      "genre": "Drill",
+      "family": "Hip-hop",
+      "sound_seed": "Sliding bass accents, sparse syncopated drums, rhythmic flow",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G249"
+    },
+    {
+      "genre": "Eastcoast Rap",
+      "family": "Hip-hop",
+      "sound_seed": "East Coast rap, gritty boom-bap drums, chopped soul or jazz sample, deep bass, clear rhythmic phrasing, raw street mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G250"
+    },
+    {
+      "genre": "G-funk",
+      "family": "Hip-hop",
+      "sound_seed": "Elastic synth lead, syncopated bass, laid-back drum pocket",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G251"
+    },
+    {
+      "genre": "Grime",
+      "family": "Hip-hop",
+      "sound_seed": "Grime, square-wave bass, sparse 140 BPM beat, cold synth stabs, aggressive rhythmic rap, raw urban tension",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G252"
+    },
+    {
+      "genre": "Jazz rap",
+      "family": "Hip-hop",
+      "sound_seed": "Swung or straight hip-hop beat, jazz-inflected harmonic figures",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G253"
+    },
+    {
+      "genre": "Lo-fi hip-hop",
+      "family": "Hip-hop",
+      "sound_seed": "Relaxed beats, soft chord loop, muted texture",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G254"
+    },
+    {
+      "genre": "Miami Bass",
+      "family": "Hip-hop",
+      "sound_seed": "Miami bass, fast 808 electro drums, huge sub bass, instrumental call-and-response, party energy, dry punchy mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G255"
+    },
+    {
+      "genre": "Phonk",
+      "family": "Hip-hop",
+      "sound_seed": "Looped melodic fragments, punchy rhythmic bass, rap-derived texture",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G256"
+    },
+    {
+      "genre": "Rap",
+      "family": "Hip-hop",
+      "sound_seed": "Rhythmic vocal phrasing, beat and intentional space for the words",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G257"
+    },
+    {
+      "genre": "Southern Rap",
+      "family": "Hip-hop",
+      "sound_seed": "Southern rap, heavy 808 kick, rolling hi-hats, drawled rhythmic flow, dark synth motif, spacious low-end-forward mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G258"
+    },
+    {
+      "genre": "Spoken word",
+      "family": "Hip-hop",
+      "sound_seed": "Speech rhythm and clear diction over intentionally placed musical responses",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G259"
+    },
+    {
+      "genre": "Trap",
+      "family": "Hip-hop",
+      "sound_seed": "Trap, heavy 808 sub bass, rapid hi-hat rolls, sparse dark synth melody, half-time drums, clean low-end-focused mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G260"
+    },
+    {
+      "genre": "Turntablism",
+      "family": "Hip-hop",
+      "sound_seed": "Turntablism, scratch routines, chopped breaks, beat juggling feel, sparse bass, DJ-led structure, crisp vinyl texture",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G261"
+    },
+    {
+      "genre": "UK drill",
+      "family": "Hip-hop",
+      "sound_seed": "Gliding low bass, displaced kick and snare patterns, clipped rap phrasing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G262"
+    },
+    {
+      "genre": "Westcoast Rap",
+      "family": "Hip-hop",
+      "sound_seed": "West Coast rap, laid-back G-funk synth lead, deep bassline, crisp clap groove, smooth talkbox-like texture, sunny street mood",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G263"
+    },
+    {
+      "genre": "Bebop",
+      "family": "Jazz",
+      "sound_seed": "Agile melodic improvisation over fast harmonic movement, ride cymbal pulse",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G264"
+    },
+    {
+      "genre": "Big band jazz",
+      "family": "Jazz",
+      "sound_seed": "Saxophone, trumpet and trombone sections, rhythmic ensemble riffs",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G265"
+    },
+    {
+      "genre": "Cool jazz",
+      "family": "Jazz",
+      "sound_seed": "Light ensemble textures, measured phrasing, subtle rhythmic interplay",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G266"
+    },
+    {
+      "genre": "Dixieland",
+      "family": "Jazz",
+      "sound_seed": "Collective horn lines, swinging or marching pulse, improvised interplay",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G267"
+    },
+    {
+      "genre": "Free jazz",
+      "family": "Jazz",
+      "sound_seed": "Open form, collective improvisatory textures, flexible pulse",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G268"
+    },
+    {
+      "genre": "Gypsy jazz",
+      "family": "Jazz",
+      "sound_seed": "Acoustic lead guitar runs, percussive rhythm guitar, upright bass",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G269"
+    },
+    {
+      "genre": "Hard bop",
+      "family": "Jazz",
+      "sound_seed": "Blues- and gospel-inflected phrasing, swinging rhythm section, solo exchanges",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G270"
+    },
+    {
+      "genre": "Jazz fusion",
+      "family": "Jazz",
+      "sound_seed": "Electric instruments, rhythmic interplay, developed solo themes",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G271"
+    },
+    {
+      "genre": "Jazz trio",
+      "family": "Jazz",
+      "sound_seed": "Piano or guitar, bass and drums, interactive comping and melodic lines",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G272"
+    },
+    {
+      "genre": "Latin jazz",
+      "family": "Jazz",
+      "sound_seed": "Jazz harmony with a specified Latin rhythmic tradition, percussion and improvisation",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G273"
+    },
+    {
+      "genre": "Modal jazz",
+      "family": "Jazz",
+      "sound_seed": "Modal harmonic fields, melodic exploration, flexible ensemble responses",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G274"
+    },
+    {
+      "genre": "Ragtime",
+      "family": "Jazz",
+      "sound_seed": "Syncopated melody over a regular bass-chord pulse",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G275"
+    },
+    {
+      "genre": "Smooth jazz",
+      "family": "Jazz",
+      "sound_seed": "Lyrical saxophone or guitar, steady groove, extended chords",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G276"
+    },
+    {
+      "genre": "Stride piano",
+      "family": "Jazz",
+      "sound_seed": "Alternating bass notes and chords in the left hand, nimble right-hand melody",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G277"
+    },
+    {
+      "genre": "Swing jazz",
+      "family": "Jazz",
+      "sound_seed": "Walking bass, swung cymbal pulse, horn section replies",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G278"
+    },
+    {
+      "genre": "Vocal jazz",
+      "family": "Jazz",
+      "sound_seed": "Expressive phrasing, jazz comping, flexible melodic timing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G279"
+    },
+    {
+      "genre": "Acid Jazz",
+      "family": "Jazz/Fusion",
+      "sound_seed": "Acid jazz, live funk bass, jazz chords, breakbeat groove, Rhodes keys, brass accents, smooth club-fusion mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G280"
+    },
+    {
+      "genre": "Jazzstep",
+      "family": "Jazz/Fusion",
+      "sound_seed": "Jazzstep, drum and bass with jazz chords, brushed or live-sampled breaks, upright bass feel, sax or Rhodes accents",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G281"
+    },
+    {
+      "genre": "Nu Jazz",
+      "family": "Jazz/Fusion",
+      "sound_seed": "Nu jazz, broken beat rhythm, upright or electric bass, modal jazz chords, electronic textures, sophisticated late-night mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G282"
+    },
+    {
+      "genre": "Andean folk",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Region-specific flute or charango textures, repeated melodic phrases",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G283"
+    },
+    {
+      "genre": "Bachata",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Interlocking guitar picking, güira and bongos, lyrical melody",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G284"
+    },
+    {
+      "genre": "Bolero",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Slow lyrical melody, gently moving guitar or ensemble accompaniment",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G285"
+    },
+    {
+      "genre": "Bossa nova",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Syncopated nylon guitar, gentle percussion, jazz-colored chords",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G286"
+    },
+    {
+      "genre": "Calypso",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Syncopated Caribbean groove, narrative melody, lively band responses",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G287"
+    },
+    {
+      "genre": "Cha-cha-cha",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Steady dance pulse, articulated percussion, melodic ensemble riffs",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G288"
+    },
+    {
+      "genre": "Corridos",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Narrative verses, regional Mexican ensemble accompaniment",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G289"
+    },
+    {
+      "genre": "Cumbia",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Repeated percussion groove, bass pulse, regional melodic instrumentation",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G290"
+    },
+    {
+      "genre": "Dancehall",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Dancehall, one-drop or digital riddim groove, toasting vocal flow, syncopated bass, reggae percussion, sound-system energy",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G291"
+    },
+    {
+      "genre": "Dub",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Dub, deep bassline, skanking rhythm accents, tape delay throws, spring reverb, spacious drum and bass focus, smoky mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G292"
+    },
+    {
+      "genre": "Forró",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Accordion, zabumba and triangle pulse, regional dance melody",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G293"
+    },
+    {
+      "genre": "Kompa",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Steady dance rhythm, interlocking guitars and bass, melodic phrasing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G294"
+    },
+    {
+      "genre": "Mambo",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Driving percussion and brass riffs, syncopated piano figures",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G295"
+    },
+    {
+      "genre": "Mariachi",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Vihuela and guitarrón rhythm, trumpet and violin responses, vocal melody",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G296"
+    },
+    {
+      "genre": "Merengue",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Fast güira and tambora groove, repeating melodic phrases",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G297"
+    },
+    {
+      "genre": "Milonga",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Syncopated guitar pulse, direct melodic phrasing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G298"
+    },
+    {
+      "genre": "Moombahton",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Moombahton, midtempo dembow-house groove, warm bass, tropical percussion, a clear melodic hook, bouncy club-pop mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G299"
+    },
+    {
+      "genre": "MPB",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Brazilian song tradition, expressive melody, acoustic or ensemble colors",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G300"
+    },
+    {
+      "genre": "Norteño",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Accordion and bajo sexto interplay, dance groove",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G301"
+    },
+    {
+      "genre": "Ranchera",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Expressive lead melody, guitar or mariachi accompaniment",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G302"
+    },
+    {
+      "genre": "Reggaeton",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Reggaeton, dembow rhythm, Latin percussion, deep sub bass, catchy vocal hook, sparse synth motif, clean club-pop mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G303"
+    },
+    {
+      "genre": "Rocksteady",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Measured offbeat chords, melodic bass, close vocal harmonies",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G304"
+    },
+    {
+      "genre": "Roots reggae",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Offbeat chords, deep moving bass, one-drop groove where suitable",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G305"
+    },
+    {
+      "genre": "Salsa",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Clave-oriented percussion, piano montuno, bass tumbao, brass replies",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G306"
+    },
+    {
+      "genre": "Samba",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Layered syncopated percussion, surdo pulse, rhythmic strings or cavaquinho",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G307"
+    },
+    {
+      "genre": "Ska",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Upstroke guitar or keyboard, lively bass, horn melodies",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G308"
+    },
+    {
+      "genre": "Soca",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Driving dance groove, syncopated percussion, celebratory hooks",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G309"
+    },
+    {
+      "genre": "Son cubano",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Tres guitar pattern, clave, bass and vocal call-response",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G310"
+    },
+    {
+      "genre": "Tango",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Rhythmic accents, bandoneon or strings, dramatic phrase contrasts",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G311"
+    },
+    {
+      "genre": "Zouk",
+      "family": "Latin/Caribbean",
+      "sound_seed": "Flowing dance groove, syncopated guitar or keyboard, melodic bass",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G312"
+    },
+    {
+      "genre": "A cappella",
+      "family": "Media/Functional",
+      "sound_seed": "Vocal-only texture, defined lead, harmony or vocal percussion roles",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G313"
+    },
+    {
+      "genre": "Advertising jingle",
+      "family": "Media/Functional",
+      "sound_seed": "Concise motif, immediate identity, decisive musical ending",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G314"
+    },
+    {
+      "genre": "Brand background music",
+      "family": "Media/Functional",
+      "sound_seed": "Clear tonal identity, appropriate density, space for voiceover",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G315"
+    },
+    {
+      "genre": "Children's song",
+      "family": "Media/Functional",
+      "sound_seed": "Age-appropriate lyrics, memorable melody, simple rhythmic phrasing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G316"
+    },
+    {
+      "genre": "Comedy underscore",
+      "family": "Media/Functional",
+      "sound_seed": "Light rhythmic motifs, contrasting staccato gestures, clear musical punctuation",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G317"
+    },
+    {
+      "genre": "Game battle music",
+      "family": "Media/Functional",
+      "sound_seed": "Active pulse, rhythmic motifs, sections with contrasting intensity",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G318"
+    },
+    {
+      "genre": "Game exploration music",
+      "family": "Media/Functional",
+      "sound_seed": "Repeatable motif, sustainable texture, subtle variation",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G319"
+    },
+    {
+      "genre": "Intimate film score",
+      "family": "Media/Functional",
+      "sound_seed": "Small ensemble, economical motifs, space for dialogue",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G320"
+    },
+    {
+      "genre": "Lullaby",
+      "family": "Media/Functional",
+      "sound_seed": "Gentle repeated melody, rocking or flexible pulse, suitable soft texture",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G321"
+    },
+    {
+      "genre": "Meditation music",
+      "family": "Media/Functional",
+      "sound_seed": "Gradual sound changes, spacious sustained textures, intentional pacing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G322"
+    },
+    {
+      "genre": "Nature soundscape",
+      "family": "Media/Functional",
+      "sound_seed": "Environmental sounds, slow or free temporal evolution, optional musical elements",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G323"
+    },
+    {
+      "genre": "Orchestral film score",
+      "family": "Media/Functional",
+      "sound_seed": "Recurring theme, orchestration changes, scene-shaped tension and release",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G324"
+    },
+    {
+      "genre": "Podcast theme",
+      "family": "Media/Functional",
+      "sound_seed": "Distinct compact motif, intentional edit points and ending",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G325"
+    },
+    {
+      "genre": "Puzzle game music",
+      "family": "Media/Functional",
+      "sound_seed": "Clear small melodic cells, unobtrusive rhythmic detail, loop intent",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G326"
+    },
+    {
+      "genre": "Soundtrack",
+      "family": "Media/Functional",
+      "sound_seed": "Music shaped for scene, motif, texture, and editing needs",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G327"
+    },
+    {
+      "genre": "Suspense underscore",
+      "family": "Media/Functional",
+      "sound_seed": "Sparse evolving motifs, controlled tension, dialogue-friendly dynamics",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G328"
+    },
+    {
+      "genre": "Black metal",
+      "family": "Metal",
+      "sound_seed": "Tremolo-picked guitars, sustained atmosphere, blast-beat passages",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G329"
+    },
+    {
+      "genre": "Death metal",
+      "family": "Metal",
+      "sound_seed": "Dense distorted riffs, intricate drums, growled vocals when sung",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G330"
+    },
+    {
+      "genre": "Deathcore",
+      "family": "Metal",
+      "sound_seed": "Extreme metal riffing, heavy breakdown accents, harsh vocals if wanted",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G331"
+    },
+    {
+      "genre": "Djent",
+      "family": "Metal",
+      "sound_seed": "Low-tuned syncopated guitar accents, tight drums, contrasting textures",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G332"
+    },
+    {
+      "genre": "Doom metal",
+      "family": "Metal",
+      "sound_seed": "Slow sustained riffs, weighty drum hits, long harmonic tension",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G333"
+    },
+    {
+      "genre": "Folk metal",
+      "family": "Metal",
+      "sound_seed": "Metal rhythm section with region-specific folk melody and instrumentation",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G334"
+    },
+    {
+      "genre": "Gothic metal",
+      "family": "Metal",
+      "sound_seed": "Heavy riffing, dramatic melodic lines and atmospheric layers",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G335"
+    },
+    {
+      "genre": "Heavy metal",
+      "family": "Metal",
+      "sound_seed": "Distorted guitar riffs, emphatic drums, melodic lead lines",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G336"
+    },
+    {
+      "genre": "Metalcore",
+      "family": "Metal",
+      "sound_seed": "Heavy riffs, contrasting melodic sections and breakdowns",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G337"
+    },
+    {
+      "genre": "Power metal",
+      "family": "Metal",
+      "sound_seed": "Galloping rhythms, melodic guitar harmonies, soaring themes",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G338"
+    },
+    {
+      "genre": "Progressive metal",
+      "family": "Metal",
+      "sound_seed": "Changing rhythmic groups, developed motifs, detailed guitar interplay",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G339"
+    },
+    {
+      "genre": "Sludge metal",
+      "family": "Metal",
+      "sound_seed": "Slow abrasive guitar textures, dense low register, heavy groove",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G340"
+    },
+    {
+      "genre": "Stoner rock",
+      "family": "Metal",
+      "sound_seed": "Fuzzy riffs, repetition, loose groove and sustained guitar tone",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G341"
+    },
+    {
+      "genre": "Symphonic metal",
+      "family": "Metal",
+      "sound_seed": "Heavy guitar and drums with orchestral or choral interplay",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G342"
+    },
+    {
+      "genre": "Thrash metal",
+      "family": "Metal",
+      "sound_seed": "Rapid picked riffs, sharp drum accents, angular changes",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G343"
+    },
+    {
+      "genre": "Adult contemporary",
+      "family": "Pop",
+      "sound_seed": "Melodic vocal foreground, balanced band accompaniment",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G344"
+    },
+    {
+      "genre": "Art pop",
+      "family": "Pop",
+      "sound_seed": "Unconventional phrase structure, timbral contrast, distinctive melody",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G345"
+    },
+    {
+      "genre": "C-pop",
+      "family": "Pop",
+      "sound_seed": "Melodic vocal phrases, flowing accompaniment, sectional transitions",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G346"
+    },
+    {
+      "genre": "Chamber pop",
+      "family": "Pop",
+      "sound_seed": "Acoustic ensemble colors, lyrical vocal line, orchestral counterphrases",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G347"
+    },
+    {
+      "genre": "City pop",
+      "family": "Pop",
+      "sound_seed": "Syncopated bass, electric piano extensions, clean rhythm guitar",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G348"
+    },
+    {
+      "genre": "Dance pop",
+      "family": "Pop",
+      "sound_seed": "Steady dance groove, memorable vocal refrain, rhythmic keyboard figures",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G349"
+    },
+    {
+      "genre": "Dream pop",
+      "family": "Pop",
+      "sound_seed": "Hazy guitar textures, spacious harmonies, floating lead melody",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G350"
+    },
+    {
+      "genre": "Folk pop",
+      "family": "Pop",
+      "sound_seed": "Acoustic strumming, narrative melody, repeated refrain",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G351"
+    },
+    {
+      "genre": "Indie pop",
+      "family": "Pop",
+      "sound_seed": "Economical guitar or keyboard figures, tuneful refrains",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G352"
+    },
+    {
+      "genre": "J-pop",
+      "family": "Pop",
+      "sound_seed": "Lyrical melodic phrasing, sectional contrast, supporting instrumental answers",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G353"
+    },
+    {
+      "genre": "K-pop",
+      "family": "Pop",
+      "sound_seed": "Rhythmic verse, vocal layering, sharply contrasting hook arrangement",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G354"
+    },
+    {
+      "genre": "Pop",
+      "family": "Pop",
+      "sound_seed": "Lead melody, clear chord movement, a contrasting refrain",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G355"
+    },
+    {
+      "genre": "Pop ballad",
+      "family": "Pop",
+      "sound_seed": "Spacious melodic phrasing, gradual accompaniment development",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G356"
+    },
+    {
+      "genre": "Power pop",
+      "family": "Pop",
+      "sound_seed": "Bright guitar chords, driving backbeat, concise melodic hooks",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G357"
+    },
+    {
+      "genre": "Schlager",
+      "family": "Pop",
+      "sound_seed": "Direct singable melody, steady pulse, repeating refrain",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G358"
+    },
+    {
+      "genre": "Sophisti-pop",
+      "family": "Pop",
+      "sound_seed": "Extended chords, fluid bass, polished ensemble interplay",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G359"
+    },
+    {
+      "genre": "Teen pop",
+      "family": "Pop",
+      "sound_seed": "Direct melodic phrases, crisp rhythmic backing, clear hook",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G360"
+    },
+    {
+      "genre": "Alternative rock",
+      "family": "Rock",
+      "sound_seed": "Distinct guitar textures, varied section dynamics, melodic bass",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G361"
+    },
+    {
+      "genre": "Blues rock",
+      "family": "Rock",
+      "sound_seed": "Blues-derived riffs, expressive guitar bends, driving rhythm section",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G362"
+    },
+    {
+      "genre": "Classic rock",
+      "family": "Rock",
+      "sound_seed": "Guitar riffs, live rhythm section, vocal or instrumental climaxes",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G363"
+    },
+    {
+      "genre": "Dancepunk",
+      "family": "Rock",
+      "sound_seed": "Raw punk-funk guitars, disco-punk drums, wiry synth bass, short muted guitar responses, club-rock energy",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G364"
+    },
+    {
+      "genre": "Emo",
+      "family": "Rock",
+      "sound_seed": "Expressive melodic lines, guitar interplay, changes in intensity",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G365"
+    },
+    {
+      "genre": "Folk rock",
+      "family": "Rock",
+      "sound_seed": "Acoustic strumming, electric band backing, narrative phrasing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G366"
+    },
+    {
+      "genre": "Garage rock",
+      "family": "Rock",
+      "sound_seed": "Raw guitar attack, direct riffs, energetic drums",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G367"
+    },
+    {
+      "genre": "Glam rock",
+      "family": "Rock",
+      "sound_seed": "Theatrical hooks, stomping drums, bold guitar riffs",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G368"
+    },
+    {
+      "genre": "Gothic rock",
+      "family": "Rock",
+      "sound_seed": "Atmospheric guitar lines, prominent bass, dramatic phrasing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G369"
+    },
+    {
+      "genre": "Grunge",
+      "family": "Rock",
+      "sound_seed": "Heavy guitar textures, dynamic contrast, loose live-band feel",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G370"
+    },
+    {
+      "genre": "Hard rock",
+      "family": "Rock",
+      "sound_seed": "Weighty guitar riffs, punchy drums, emphatic phrasing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G371"
+    },
+    {
+      "genre": "Hardcore punk",
+      "family": "Rock",
+      "sound_seed": "Compressed fast riffs, aggressive rhythmic attack, abrupt stops",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G372"
+    },
+    {
+      "genre": "Indie rock",
+      "family": "Rock",
+      "sound_seed": "Interlocking guitars, live drums, distinctive melodic phrasing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G373"
+    },
+    {
+      "genre": "Industrial Rock",
+      "family": "Rock",
+      "sound_seed": "Industrial rock with distorted guitars, machine drums, textured synth bass and a tight mechanical groove",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G374"
+    },
+    {
+      "genre": "Krautrock",
+      "family": "Rock",
+      "sound_seed": "Krautrock motorik groove, analog synth drones, steady live drums, cosmic guitar textures, repetitive hypnotic arrangement, vintage experimental rock energy",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G375"
+    },
+    {
+      "genre": "Math rock",
+      "family": "Rock",
+      "sound_seed": "Interlocking angular guitar figures, irregular accents, precise drums",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G376"
+    },
+    {
+      "genre": "Melodic hardcore",
+      "family": "Rock",
+      "sound_seed": "Fast downstrokes, propulsive rhythm, melodic guitar phrases",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G377"
+    },
+    {
+      "genre": "Midwest emo",
+      "family": "Rock",
+      "sound_seed": "Interlocking clean guitar arpeggios, elastic phrasing, live drums",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G378"
+    },
+    {
+      "genre": "Nu metal",
+      "family": "Rock",
+      "sound_seed": "Syncopated low guitar riffs, rhythmic vocal delivery, heavy groove",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G379"
+    },
+    {
+      "genre": "Pop punk",
+      "family": "Rock",
+      "sound_seed": "Power chords, fast drums, singable hooks",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G380"
+    },
+    {
+      "genre": "Post-punk",
+      "family": "Rock",
+      "sound_seed": "Interlocking bass and guitar figures, angular rhythm, spare textures",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G381"
+    },
+    {
+      "genre": "Post-rock",
+      "family": "Rock",
+      "sound_seed": "Instrumental motifs, gradual textural development, dynamic contrast",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G382"
+    },
+    {
+      "genre": "Progressive rock",
+      "family": "Rock",
+      "sound_seed": "Developed themes, changing meters, extended instrumental passages",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G383"
+    },
+    {
+      "genre": "Psychedelic rock",
+      "family": "Rock",
+      "sound_seed": "Evolving guitar effects, modal jams, shifting instrumental colors",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G384"
+    },
+    {
+      "genre": "Punk rock",
+      "family": "Rock",
+      "sound_seed": "Short direct riffs, brisk backbeat, forceful performance",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G385"
+    },
+    {
+      "genre": "Rock and roll",
+      "family": "Rock",
+      "sound_seed": "Walking bass or boogie riff, backbeat, guitar and piano replies",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G386"
+    },
+    {
+      "genre": "Rockabilly",
+      "family": "Rock",
+      "sound_seed": "Slap upright bass, twangy guitar, shuffle or backbeat",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G387"
+    },
+    {
+      "genre": "Shoegaze",
+      "family": "Rock",
+      "sound_seed": "Layered distorted guitar wash, melodic contours, sustained textures",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G388"
+    },
+    {
+      "genre": "Ska punk",
+      "family": "Rock",
+      "sound_seed": "Offbeat guitar, brisk drums, optional brass punctuations",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G389"
+    },
+    {
+      "genre": "Southern rock",
+      "family": "Rock",
+      "sound_seed": "Bluesy guitar interplay, organ, rolling band groove",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G390"
+    },
+    {
+      "genre": "Surf rock",
+      "family": "Rock",
+      "sound_seed": "Twangy reverberant guitar, rapid picking, driving drums",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G391"
+    },
+    {
+      "genre": "Classic soul",
+      "family": "Soul/R&B",
+      "sound_seed": "Vocal-led melody, groove-centered rhythm section, brass or backing responses",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G392"
+    },
+    {
+      "genre": "Contemporary R&B",
+      "family": "Soul/R&B",
+      "sound_seed": "Flexible vocal phrasing, defined bass and rhythmic accompaniment",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G393"
+    },
+    {
+      "genre": "Disco",
+      "family": "Soul/R&B",
+      "sound_seed": "Four-on-the-floor groove, active bass, strings or guitar accents",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G394"
+    },
+    {
+      "genre": "Funk",
+      "family": "Soul/R&B",
+      "sound_seed": "Syncopated bass and rhythmic guitar or keys interlock with drums",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G395"
+    },
+    {
+      "genre": "Go-go",
+      "family": "Soul/R&B",
+      "sound_seed": "Continuous syncopated percussion, interlocking band riffs, call and response",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G396"
+    },
+    {
+      "genre": "Gospel soul",
+      "family": "Soul/R&B",
+      "sound_seed": "Expressive vocal lead, choral answers, organ or piano chord movement",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G397"
+    },
+    {
+      "genre": "Motown-style soul",
+      "family": "Soul/R&B",
+      "sound_seed": "Steady backbeat, melodic bass, tambourine, layered vocal responses",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G398"
+    },
+    {
+      "genre": "Neo-soul",
+      "family": "Soul/R&B",
+      "sound_seed": "Pocket groove, extended keyboard chords, melodic bass, elastic vocal phrasing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G399"
+    },
+    {
+      "genre": "New Jack Swing",
+      "family": "Soul/R&B",
+      "sound_seed": "New jack swing, swung drum machine groove, R&B vocal hooks, bright synth bass, punchy snares, polished urban pop mix",
+      "source": "P01",
+      "audio_tested": false,
+      "id": "G400"
+    },
+    {
+      "genre": "Northern soul",
+      "family": "Soul/R&B",
+      "sound_seed": "Driving dance backbeat, syncopated bass, emphatic vocal hooks",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G401"
+    },
+    {
+      "genre": "P-funk",
+      "family": "Soul/R&B",
+      "sound_seed": "Syncopated bass, clipped guitars, keyboard and group-vocal responses",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G402"
+    },
+    {
+      "genre": "Quiet storm",
+      "family": "Soul/R&B",
+      "sound_seed": "Smooth sustained harmonies, relaxed rhythm, intimate phrasing",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G403"
+    },
+    {
+      "genre": "R&B",
+      "family": "Soul/R&B",
+      "sound_seed": "Rhythmic vocal melody, harmonic accompaniment, groove-led bass",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G404"
+    },
+    {
+      "genre": "Soul",
+      "family": "Soul/R&B",
+      "sound_seed": "Expressive lead melody, rhythmic accompaniment, vocal or instrumental responses",
+      "source": "P02",
+      "audio_tested": false,
+      "id": "G405"
+    }
+  ]
+}
