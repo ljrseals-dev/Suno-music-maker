@@ -48,7 +48,6 @@ class AudioAndCheckpointTests(unittest.TestCase):
             self.assertTrue(verify_msd_musicnn_checkpoint(p,expected)["verified"])
             self.assertFalse(verify_msd_musicnn_checkpoint(p,"0"*64)["verified"])
 
-if __name__ == "__main__": unittest.main()
 
 from suno_music_maker.arrangement import Arrangement, Section
 from suno_music_maker.lyrics import analyze_lyrics, estimate_syllables
@@ -65,7 +64,7 @@ class TheoryLyricsArrangementTests(unittest.TestCase):
         with self.assertRaises(ValueError): note_to_midi("H4")
         with self.assertRaises(ValueError): scale_notes("C", "lydian")
     def test_lyric_estimates_are_marked_approximate(self):
-        report = analyze_lyrics("Sing a melody\\nCarry me home")
+        report = analyze_lyrics("Sing a melody\nCarry me home")
         self.assertEqual(report["line_count"], 2)
         self.assertEqual(report["confidence"], "low")
         self.assertGreaterEqual(estimate_syllables("melody"), 2)
@@ -86,3 +85,6 @@ class ProjectStoreTests(unittest.TestCase):
             path = Path(temp) / "project.json"
             path.write_text('{"title": "only"}')
             with self.assertRaises((TypeError, ValueError)): load_project(path)
+
+if __name__ == "__main__":
+    unittest.main()
