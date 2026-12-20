@@ -44,3 +44,24 @@ conditioned Markov song model. Chord voicing, section transitions, drum
 articulation, tempo maps and model-driven generation require further work.
 MIDI reader/writer round-trip tests must pass in CI before this tranche can be
 called verified. No performance benchmark is claimed.
+
+## Corpus-conditioned generation
+
+Train local pitch and interval models from an explicitly supplied MIDI directory:
+
+    suno-music-maker compose train --input ./midi_corpus --output ./models/neo_soul
+
+Generate with the saved models:
+
+    suno-music-maker compose generate --style neo_soul --tempo 82 --key C \
+      --mode natural_minor --bars 32 --seed 20261220 \
+      --pitch-model ./models/neo_soul/pitch-model.json \
+      --interval-model ./models/neo_soul/interval-model.json \
+      --output generated_song.mid
+
+The current composer uses a supplied interval model first, or a pitch model
+when no interval model is supplied. Candidate notes remain constrained to the
+selected chord/scale candidate set and melody register. Model SHA-256 hashes
+are recorded in generation provenance. This is a first-order integration of
+trained pitch/interval distributions; duration, chord, rhythm and macro-form
+models are not yet consumed by generation.

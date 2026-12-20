@@ -7,6 +7,9 @@ from suno_music_maker.composition import (
     CompositionConfig, Composer, MarkovModel, read_midi, validate_midi, write_midi,
     evaluate_song, midi_notes,
 )
+from suno_music_maker.composition.training import (
+    ingest_midi_directory, train_pitch_model, train_interval_model, save_model, load_model,
+)
 
 class MarkovCompositionTests(unittest.TestCase):
     def test_markov_training_smoothing_and_temperature(self):
@@ -55,6 +58,28 @@ class MarkovCompositionTests(unittest.TestCase):
         self.assertIn("pitch",song.provenance["model_hashes"])
         self.assertIn("interval",song.provenance["model_hashes"])
         self.assertIn("corpus-interval-markov-v1",song.provenance["model_ids"])
+
+    def test_midi_corpus_train_save_reload_and_conditioned_generation(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)/"corpus"
+            root.mkdir()
+            source=Composer(CompositionConfig(bars=8,seed=77)).generate()
+            write_midi(source,root/"source.mid")
+            records,report=ingest_midi_directory(root)
+            self.assertEqual(report.files_loaded,1)
+            self.assertGreater(report.note_count,0)
+            pitch=train_pitch_model(records,order=2,alpha=.1)
+            interval=train_interval_model(records,order=2,alpha=.1)
+            pitch_path=Path(temp)/"pitch.json"
+            interval_path=Path(temp)/"interval.json"
+            save_model(pitch,pitch_path)
+            save_model(interval,interval_path)
+            loaded_pitch=load_model(pitch_path)
+            loaded_interval=load_model(interval_path)
+            generated=Composer(CompositionConfig(bars=8,seed=78),
+                               pitch_model=loaded_pitch,interval_model=loaded_interval).generate()
+            self.assertEqual(set(generated.provenance["model_hashes"]),{"pitch","interval"})
+            self.assertGreater(sum(len(t.notes) for t in generated.tracks),0)
 
     def test_song_metrics_are_descriptive(self):
         song=Composer(CompositionConfig(bars=8,seed=9)).generate()
