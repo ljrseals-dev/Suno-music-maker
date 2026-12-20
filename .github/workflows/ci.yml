@@ -49,3 +49,13 @@ jobs:
           JSON
           suno-music-maker compile /tmp/smm-project.json --output /tmp/smm-output.json
           python -c "import json; d=json.load(open('/tmp/smm-output.json')); assert d['style'] and len(d['project_sha256']) == 64"
+      - name: Toolchain doctor smoke test
+        run: |
+          suno-music-maker doctor --json > /tmp/smm-doctor.json
+          python -c "import json; d=json.load(open('/tmp/smm-doctor.json')); assert d['network_accessed'] is False and d['python']['supported']"
+      - name: Model registry smoke test
+        run: |
+          suno-music-maker models list --registry models/registry.json > /tmp/smm-models.json
+          python -c "import json; d=json.load(open('/tmp/smm-models.json')); assert d['models'][0]['enabled'] is False"
+      - name: Build wheel
+        run: python -m build --wheel --no-isolation
