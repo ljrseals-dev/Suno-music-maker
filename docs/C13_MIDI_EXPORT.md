@@ -18,3 +18,10 @@ modulation history rather than being represented as native MIDI modes.
 
 A complete event-by-event discrepancy report, external DAW interoperability,
 and verification of every tempo/meter/key transition remain open.
+
+## Independent parser test
+
+The optional test extra installs Mido in CI. A focused test parses a modulated
+export with Mido, checks key-signature positions/names, reconstructs note
+pairs, and compares pitch, velocity, duration, channel, and absolute timing
+against the generated Song. The final-head CI result is pending.
