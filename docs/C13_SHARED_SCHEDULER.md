@@ -8,8 +8,11 @@ tempo changes, and modulation events enter the same segment scheduler.
 Stable event IDs are hashes of segment position and event identity. The
 scheduler's stable ordering is the source used to reconstruct the segment
 note stream, which is then consumed by the existing Song/MIDI pipeline.
-The latest completed segment scheduler snapshot is stored in the JSON
-CompositionState arrangement data and validated on restore.
+After a segment is returned, its queue is drained into CompositionSegment;
+the checkpoint stores a versioned empty pending queue. This keeps checkpoint
+state independent of the caller's segment size while preserving safe restore
+validation. The in-memory composer.scheduler retains the just-completed
+segment's ordered event set for inspection.
 
 ## Boundaries and gaps
 
