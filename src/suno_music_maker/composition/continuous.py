@@ -15,7 +15,7 @@ from typing import Iterable, Sequence
 from .core import (
     CHORDS, MODES, TICKS_PER_QUARTER, ChordEvent, CompositionConfig, Composer,
     MarkovModel, NoteEvent, Section, Song, TempoEvent, TimeSignatureEvent,
-    Track, parse_key, scale_pitches,
+    Track, KeySignatureEvent, parse_key, scale_pitches,
 )
 from .state import CompositionState
 from .intelligence import (DurationModel, RhythmModel, optimize_voice_leading, substitute_chord)
@@ -585,6 +585,12 @@ class ContinuousComposer:
             part = tuple(sorted((note for note in notes if note.channel == channel), key=lambda n: (n.start, n.pitch)))
             if part:
                 tracks.append(Track(name, channel, program, part))
+        key_signatures = [KeySignatureEvent(0, self.config.key, self.config.mode)]
+        key_signatures.extend(
+            KeySignatureEvent(item["tick"], item["to_key"], item["to_mode"])
+            for item in self.c13_context.modulation_history
+        )
+        key_signatures.sort(key=lambda event: event.tick)
         return Song(
             "Continuous composition", TICKS_PER_QUARTER, tempo_events,
             (TimeSignatureEvent(0, self.config.numerator, self.config.denominator),),
@@ -611,4 +617,5 @@ class ContinuousComposer:
                 "segments": len(segments),
                 "note": "Procedural Markov-conditioned symbolic generation; not a claim of trained artist imitation.",
             },
+            key_signatures=tuple(key_signatures),
         )
