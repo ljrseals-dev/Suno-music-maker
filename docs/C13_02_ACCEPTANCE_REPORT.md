@@ -33,8 +33,11 @@
   Python 3.10 and 3.12 full CI passed, including the new 32/64/128-bar
   modulated checkpoint-continuation matrix.
 - Run 50698405326, head SHA b9f393c125fde32f0c81776fc526b659954375ac:
-  Mido parser test and test-extra dependency are queued/running at last
-  observation; no result is claimed yet.
+  Python 3.10 and 3.12 full CI passed, including the Mido parser test.
+- Run 50698467773, head SHA 7045f147f785ead6992f23225778122d0b6d468b:
+  Python 3.10 and 3.12 full CI passed on the docs-updated PR head. Both
+  matrices completed unit tests, all CLI smoke tests, MIDI corpus smoke tests,
+  and wheel builds.
 - Local execution: NOT RUN; the container could not resolve github.com, so the
   repository could not be cloned for local tests.
 
@@ -47,7 +50,7 @@
   cross-segment pending queue.
 - Full CLI command set requested by C13-02.
 - Exhaustive C11/C12 compatibility tests on the final head.
-- Final-head Python 3.10 and Python 3.12 CI after the Mido test addition.
+- Full requested C13 CLI command set and integration tests.
 - External DAW/player playback validation.
 
 ## NOT RUN
@@ -61,5 +64,6 @@
 
 NOT ACCEPTED. The branch now contains meaningful end-to-end modulation,
 segment scheduler, checkpoint, and MIDI key-signature integration, but
-acceptance remains blocked on final-head CI and the independent/long-form
-verification listed above.
+acceptance remains blocked on the remaining scheduler/generator API and
+CLI work, plus the complete MIDI discrepancy report and external playback
+validation listed above.
