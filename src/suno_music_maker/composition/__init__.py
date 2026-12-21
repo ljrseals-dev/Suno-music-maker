@@ -1,6 +1,6 @@
 """SMM-02-R2-C11 symbolic composition interfaces."""
 from .core import (
-    CHORDS, MODES, TICKS_PER_QUARTER, ChordEvent, CompositionConfig,
+    CHORDS, MODES, TICKS_PER_QUARTER, ChordEvent, KeySignatureEvent, CompositionConfig,
     Composer, MarkovModel, NoteEvent, ProgramEvent, Section, Song,
     TempoEvent, TimeSignatureEvent, Track, evaluate_song, midi_to_hz,
     parse_key, scale_pitches,
@@ -20,9 +20,10 @@ from .intelligence import (
 )
 from .training_intelligence import train_duration_model, train_rhythm_model
 from .c13 import (C13CompositionContext, GlobalEventScheduler, GroovePattern, InstrumentModelBinding, ScheduledEvent)
+from .modulation import ModulationEngine, ModulationEvent
 
 __all__ = [
-    "CHORDS", "MODES", "TICKS_PER_QUARTER", "ChordEvent", "CompositionConfig",
+    "CHORDS", "MODES", "TICKS_PER_QUARTER", "ChordEvent", "KeySignatureEvent", "CompositionConfig",
     "Composer", "MarkovModel", "MidiFile", "NoteEvent", "ProgramEvent",
     "Section", "Song", "TempoEvent", "TimeSignatureEvent", "Track",
     "CompositionState", "CompositionSegment", "ContinuousComposer", "Tick", "BeatPosition", "BarPosition", "MusicalDuration",
@@ -35,5 +36,5 @@ __all__ = [
     "plan_modulation", "substitute_chord", "transform_motif",
     "train_duration_model", "train_rhythm_model",
     "C13CompositionContext", "GlobalEventScheduler", "GroovePattern",
-    "InstrumentModelBinding", "ScheduledEvent",
+    "InstrumentModelBinding", "ScheduledEvent", "ModulationEngine", "ModulationEvent",
 ]

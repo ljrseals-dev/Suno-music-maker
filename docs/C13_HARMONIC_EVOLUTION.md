@@ -45,3 +45,23 @@ For resume, the CLI restores both harmonic settings from checkpoint metadata by 
 - GitHub CI for initial C13 commit `42cd7ca9fa0a4257a189204d19d4efa6782bfb62`: run `50682342510` passed.
 - GitHub CI for the subsequent harmonic integration commits: no run was returned for their latest SHA at the time of this report; latest integration test outcome is therefore NOT VERIFIED.
 - Generated MIDI artifact and independent MIDI reopening for this harmonic feature: NOT RUN.
+
+
+## C13-02 global modulation integration
+
+The current branch additionally derives each diatonic triad from the active
+scale in CompositionState, so chord roots and qualities follow scheduled
+global key/mode changes. Piano/electric-piano voicings, bass root/fifth,
+lead chord-tone and scale candidates, guitar stabs, and pads are generated
+from the resulting chord/scale. Existing C13 substitutions remain available
+and their source/result details are retained in bounded history.
+
+## Remaining gaps
+
+- Context-scored substitution ranking across all tension, phrase, and section
+  features is not complete.
+- Full extended-jazz/neo-soul voicing optimization across modulation boundaries
+  is not complete.
+- Exhaustive voice-leading and resolution-quality tests for every supported
+  mode are not complete.
+- Final-head CI and long-form continuation evidence are pending.

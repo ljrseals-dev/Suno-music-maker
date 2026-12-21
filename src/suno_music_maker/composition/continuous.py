@@ -13,12 +13,14 @@ import random
 from typing import Iterable, Sequence
 
 from .core import (
-    CHORDS, TICKS_PER_QUARTER, ChordEvent, CompositionConfig, Composer,
+    CHORDS, MODES, TICKS_PER_QUARTER, ChordEvent, CompositionConfig, Composer,
     MarkovModel, NoteEvent, Section, Song, TempoEvent, TimeSignatureEvent,
-    Track,
+    Track, KeySignatureEvent, parse_key, scale_pitches,
 )
 from .state import CompositionState
 from .intelligence import (DurationModel, RhythmModel, optimize_voice_leading, substitute_chord)
+from .c13 import C13CompositionContext, GlobalEventScheduler, ScheduledEvent
+from .modulation import ModulationEngine
 
 _SECTION_BARS = {
     "intro": 4, "verse": 8, "pre_chorus": 4, "chorus": 8,
@@ -69,6 +71,7 @@ class ContinuousComposer:
         duration_model: DurationModel | None = None,
         harmonic_substitution_probability: float = 0.0,
         enable_voice_leading: bool = False,
+        modulation_schedule: Sequence[dict] = (),
         state: CompositionState | None = None,
     ) -> None:
         if isinstance(segment_bars, bool) or not isinstance(segment_bars, int) or not 1 <= segment_bars <= 256:
@@ -89,6 +92,35 @@ class ContinuousComposer:
             raise ValueError("enable_voice_leading must be boolean")
         self.harmonic_substitution_probability = float(harmonic_substitution_probability)
         self.enable_voice_leading = enable_voice_leading
+        if not isinstance(modulation_schedule, (list, tuple)) or len(modulation_schedule) > 128:
+            raise ValueError("modulation_schedule must be a bounded list of at most 128 transitions")
+        normalized_schedule = []
+        previous_bar = -1
+        for item in modulation_schedule:
+            if not isinstance(item, dict) or set(item) - {"bar", "key", "mode", "phrase_position", "desired_tension", "decision_seed"}:
+                raise ValueError("each modulation schedule item must be an object with supported fields")
+            bar = item.get("bar")
+            if isinstance(bar, bool) or not isinstance(bar, int) or bar < 4 or bar <= previous_bar:
+                raise ValueError("modulation bars must be strictly increasing integers >= 4")
+            if not isinstance(item.get("key"), str) or item.get("mode") not in MODES:
+                raise ValueError("each modulation requires a valid key and mode")
+            phrase_position = item.get("phrase_position", bar % 4)
+            desired_tension = item.get("desired_tension", 0.5)
+            decision_seed = item.get("decision_seed")
+            if isinstance(phrase_position, bool) or not isinstance(phrase_position, int) or phrase_position < 0:
+                raise ValueError("phrase_position must be a non-negative integer")
+            if isinstance(desired_tension, bool) or not isinstance(desired_tension, (int, float)) or not 0 <= desired_tension <= 1:
+                raise ValueError("desired_tension must be in [0, 1]")
+            if decision_seed is not None and (isinstance(decision_seed, bool) or not isinstance(decision_seed, int)):
+                raise ValueError("decision_seed must be an integer or null")
+            normalized_schedule.append({
+                "bar": bar, "key": item["key"], "mode": item["mode"],
+                "phrase_position": phrase_position, "desired_tension": float(desired_tension),
+                "decision_seed": decision_seed,
+            })
+            previous_bar = bar
+        self.modulation_schedule = tuple(normalized_schedule)
+        self.modulation_engine = ModulationEngine()
         if rhythm_model is not None and rhythm_model.tokenizer.bar_ticks != self.ticks_per_bar:
             raise ValueError("rhythm model bar_ticks must match the composition time signature")
         self.model_fingerprints = {
@@ -122,6 +154,8 @@ class ContinuousComposer:
                     "enable_voice_leading": self.enable_voice_leading,
                 },
             }
+        if self.modulation_schedule:
+            digest_payload = {"base": digest_payload, "modulation_schedule": list(self.modulation_schedule)}
         self._config_digest = hashlib.sha256(
             json.dumps(digest_payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
         ).hexdigest()
@@ -144,6 +178,7 @@ class ContinuousComposer:
                     "duration_model_sha256": self.model_fingerprints["duration"],
                     "harmonic_substitution_probability": self.harmonic_substitution_probability,
                     "enable_voice_leading": self.enable_voice_leading,
+                    "modulation_schedule": list(self.modulation_schedule),
                     "harmonic_substitution_history": [],
                 },
                 instrument_states={"last_lead": 72, "last_bass": 36, "motif_cursor": 0},
@@ -160,6 +195,49 @@ class ContinuousComposer:
                 raise ValueError("checkpoint duration-model fingerprint mismatch")
             self.state = state
             self.rng = state.resume()
+        if self.state.arrangement_state.get("modulation_schedule", list(self.modulation_schedule)) != list(self.modulation_schedule):
+            raise ValueError("checkpoint modulation schedule does not match composer configuration")
+        saved_context = self.state.arrangement_state.get("c13_context")
+        if saved_context is None:
+            self.c13_context = C13CompositionContext(
+                seed=config.seed, tempo=round(config.tempo), key=self.state.current_key,
+                mode=self.state.current_mode, ticks_per_bar=self.ticks_per_bar,
+                current_tick=self.state.current_tick, current_bar=self.state.current_bar,
+                current_section=self.state.current_section,
+                modulation_history=list(self.state.arrangement_state.get("modulation_history", [])),
+            )
+        else:
+            self.c13_context = C13CompositionContext.from_dict(saved_context)
+            if (self.c13_context.current_tick != self.state.current_tick
+                    or self.c13_context.current_bar != self.state.current_bar):
+                raise ValueError("checkpoint C13 context position does not match composition state")
+        self.scale = scale_pitches(parse_key(self.state.current_key), self.state.current_mode)
+        self.state.arrangement_state["modulation_schedule"] = list(self.modulation_schedule)
+        self.state.arrangement_state["c13_context"] = self.c13_context.to_dict()
+        saved_scheduler = self.state.arrangement_state.get("scheduler_state")
+        self.scheduler = GlobalEventScheduler.from_dict(saved_scheduler) if saved_scheduler else GlobalEventScheduler(max_events=self.max_events_per_segment * 2 + 2048)
+
+    def _apply_due_modulation(self) -> None:
+        for item in self.modulation_schedule:
+            if item["bar"] == self.state.current_bar:
+                event = self.modulation_engine.plan(
+                    self.c13_context, destination_key=item["key"],
+                    destination_mode=item["mode"], phrase_position=item["phrase_position"],
+                    desired_tension=item["desired_tension"], decision_seed=item["decision_seed"],
+                )
+                self.modulation_engine.apply(self.c13_context, event)
+                self.state.current_key = event.destination_key
+                self.state.current_mode = event.destination_mode
+                self.scale = scale_pitches(parse_key(self.state.current_key), self.state.current_mode)
+                self.state.arrangement_state.setdefault("modulation_events", []).append(event.to_dict())
+                self.state.arrangement_state["modulation_events"] = self.state.arrangement_state["modulation_events"][-256:]
+                self.state.arrangement_state["modulation_history"] = list(self.c13_context.modulation_history)
+                self.state.transition_history.append({"kind": "modulation", "value": [event.destination_key, event.destination_mode]})
+                self.state.transition_history = self.state.transition_history[-32:]
+        self.c13_context.current_tick = self.state.current_tick
+        self.c13_context.current_bar = self.state.current_bar
+        self.c13_context.current_section = self.state.current_section
+        self.state.arrangement_state["c13_context"] = self.c13_context.to_dict()
 
     def _next_section(self) -> str:
         history = [
@@ -204,7 +282,12 @@ class ContinuousComposer:
         self.state.arrangement_state["degree_history"] = (history + [degree])[-16:]
         scale_degree = self.scale[degree % len(self.scale)]
         root_pc = scale_degree
-        quality = self.root._quality(degree)
+        third = self.scale[(degree + 2) % len(self.scale)]
+        fifth = self.scale[(degree + 4) % len(self.scale)]
+        intervals = ((third - root_pc) % 12, (fifth - root_pc) % 12)
+        quality = ("maj" if intervals == (4, 7) else "min" if intervals == (3, 7)
+                   else "dim" if intervals == (3, 6) else "aug" if intervals == (4, 8) else "maj")
+        source_quality = quality
         substitution = None
         if (self.harmonic_substitution_probability > 0.0
                 and self.rng.random() < self.harmonic_substitution_probability):
@@ -222,7 +305,7 @@ class ContinuousComposer:
             history = self.state.arrangement_state.setdefault("harmonic_substitution_history", [])
             history.append({
                 "tick": start, "section": section, "degree": degree,
-                "source_root_pc": scale_degree, "source_quality": self.root._quality(degree),
+                "source_root_pc": scale_degree, "source_quality": source_quality,
                 "result_root_pc": root_pc, "result_quality": quality, "rule": substitution,
             })
             del history[:-256]
@@ -350,11 +433,13 @@ class ContinuousComposer:
         if isinstance(count, bool) or not isinstance(count, int) or not 1 <= count <= 256:
             raise ValueError("segment bars must be in [1, 256]")
         start_tick = self.state.current_tick
+        modulation_event_start = len(self.state.arrangement_state.get("modulation_events", []))
         all_notes: list[NoteEvent] = []
         chords: list[ChordEvent] = []
         sections: list[Section] = []
         tempos: list[TempoEvent] = []
         for _ in range(count):
+            self._apply_due_modulation()
             arrangement = self.state.arrangement_state
             if arrangement.get("section_bars_remaining", 0) <= 0:
                 next_section = self._next_section() if arrangement.get("bars_generated", 0) else "intro"
@@ -381,15 +466,83 @@ class ContinuousComposer:
                 sections[-1] = Section(section, previous.start_bar, previous.bars + 1, energy, density)
             self.state.current_tick += self.ticks_per_bar
             self.state.current_bar += 1
+            self.c13_context.current_tick = self.state.current_tick
+            self.c13_context.current_bar = self.state.current_bar
+            self.c13_context.current_section = self.state.current_section
+            self.c13_context.tempo = self.state.current_tempo
+            self.state.arrangement_state["c13_context"] = self.c13_context.to_dict()
             arrangement["section_bars_remaining"] -= 1
             arrangement["bars_generated"] = arrangement.get("bars_generated", 0) + 1
         if not tempos and self.state.current_tick == start_tick + self.ticks_per_bar * count:
             tempos.append(TempoEvent(start_tick, float(self.state.current_tempo)))
+        # One shared scheduler is the ordering authority for every instrument,
+        # chord, section and tempo event in this generated segment.
+        self.scheduler = GlobalEventScheduler(max_events=self.max_events_per_segment * 2 + 2048)
+        for index, note in enumerate(sorted(all_notes, key=lambda n: (
+                n.start, n.channel, n.pitch, n.duration, n.instrument, n.velocity))):
+            identity = f"{start_tick}:{index}:{note.start}:{note.channel}:{note.pitch}:{note.duration}:{note.instrument}"
+            event_id = hashlib.sha256(identity.encode("utf-8")).hexdigest()[:24]
+            payload = {
+                "pitch": note.pitch, "velocity": note.velocity, "channel": note.channel,
+                "instrument": note.instrument, "duration": note.duration,
+                "section": note.section,
+            }
+            self.scheduler.add(ScheduledEvent(
+                tick=note.start, priority=2, track_id=f"channel-{note.channel}",
+                event_id=event_id + "-on", kind="NOTE_ON", payload=payload,
+            ))
+            self.scheduler.add(ScheduledEvent(
+                tick=note.start + note.duration, priority=0, track_id=f"channel-{note.channel}",
+                event_id=event_id + "-off", kind="NOTE_OFF",
+                payload={"pitch": note.pitch, "channel": note.channel, "instrument": note.instrument},
+            ))
+        for index, chord in enumerate(chords):
+            self.scheduler.add(ScheduledEvent(
+                tick=chord.start, priority=1, track_id="harmony",
+                event_id=hashlib.sha256(f"{start_tick}:chord:{index}:{chord.start}".encode()).hexdigest()[:24],
+                kind="CHORD_CHANGE", payload=asdict(chord),
+            ))
+        for index, section in enumerate(sections):
+            tick = section.start_bar * self.ticks_per_bar
+            self.scheduler.add(ScheduledEvent(
+                tick=tick, priority=1, track_id="arrangement",
+                event_id=hashlib.sha256(f"{start_tick}:section:{index}:{section.start_bar}".encode()).hexdigest()[:24],
+                kind="SECTION_CHANGE", payload=asdict(section),
+            ))
+        for index, tempo in enumerate(tempos):
+            self.scheduler.add(ScheduledEvent(
+                tick=tempo.tick, priority=1, track_id="conductor",
+                event_id=hashlib.sha256(f"{start_tick}:tempo:{index}:{tempo.tick}".encode()).hexdigest()[:24],
+                kind="TEMPO_CHANGE", payload=asdict(tempo),
+            ))
+        new_modulations = self.state.arrangement_state.get("modulation_events", [])[modulation_event_start:]
+        for item in new_modulations:
+            self.scheduler.add(ScheduledEvent(
+                tick=item["bar_position"] * self.ticks_per_bar, priority=1,
+                track_id="conductor", event_id=item["event_id"],
+                kind="MODULATION", payload=item,
+            ))
+        ordered_events = self.scheduler.ordered()
+        scheduled_notes = tuple(sorted((
+            NoteEvent(
+                event.tick, event.payload["duration"], event.payload["pitch"],
+                event.payload["velocity"], event.payload["channel"],
+                event.payload["instrument"], section=event.payload["section"],
+            )
+            for event in ordered_events if event.kind == "NOTE_ON"
+        ), key=lambda n: (n.start, n.channel, n.pitch)))
+        # The segment has been fully drained into CompositionSegment. Persist
+        # an empty, versioned pending queue so checkpoints remain independent
+        # of the caller's segment size while still validating scheduler restore.
+        self.state.arrangement_state["scheduler_state"] = {
+            "schema": "smm.c13.global-event-scheduler.v1",
+            "max_events": self.scheduler.max_events,
+            "events": [],
+        }
         self.state.rng_state = list(self.rng.getstate())
         self.state.validate_state()
         return CompositionSegment(start_tick, self.state.current_tick,
-                                  tuple(sorted(all_notes, key=lambda n: (n.start, n.channel, n.pitch))),
-                                  tuple(chords), tuple(sections), tuple(tempos))
+                                  scheduled_notes, tuple(chords), tuple(sections), tuple(tempos))
 
     def checkpoint(self, path: str) -> None:
         self.state.checkpoint(path)
@@ -402,13 +555,15 @@ class ContinuousComposer:
         duration_model: DurationModel | None = None,
         harmonic_substitution_probability: float = 0.0,
         enable_voice_leading: bool = False,
+        modulation_schedule: Sequence[dict] = (),
     ) -> "ContinuousComposer":
         state = CompositionState.load_state(path)
         return cls(config, segment_bars=segment_bars,
                    max_events_per_segment=max_events_per_segment,
                    rhythm_model=rhythm_model, duration_model=duration_model,
                    harmonic_substitution_probability=harmonic_substitution_probability,
-                   enable_voice_leading=enable_voice_leading, state=state)
+                   enable_voice_leading=enable_voice_leading,
+                   modulation_schedule=modulation_schedule, state=state)
 
     def generate_finite(self, bars: int | None = None) -> Song:
         total = self.config.bars if bars is None else bars
@@ -438,6 +593,12 @@ class ContinuousComposer:
             part = tuple(sorted((note for note in notes if note.channel == channel), key=lambda n: (n.start, n.pitch)))
             if part:
                 tracks.append(Track(name, channel, program, part))
+        key_signatures = [KeySignatureEvent(0, self.config.key, self.config.mode)]
+        key_signatures.extend(
+            KeySignatureEvent(item["tick"], item["to_key"], item["to_mode"])
+            for item in self.c13_context.modulation_history
+        )
+        key_signatures.sort(key=lambda event: event.tick)
         return Song(
             "Continuous composition", TICKS_PER_QUARTER, tempo_events,
             (TimeSignatureEvent(0, self.config.numerator, self.config.denominator),),
@@ -455,9 +616,14 @@ class ContinuousComposer:
                 "model_fingerprints": dict(self.model_fingerprints),
                 "harmonic_substitution_probability": self.harmonic_substitution_probability,
                 "harmonic_substitution_history": list(self.state.arrangement_state.get("harmonic_substitution_history", [])),
+                "modulation_history": list(self.c13_context.modulation_history),
+                "modulation_events": list(self.state.arrangement_state.get("modulation_events", [])),
+                "final_key": self.state.current_key,
+                "final_mode": self.state.current_mode,
                 "voice_leading_optimization": self.enable_voice_leading,
                 "config_sha256": self._config_digest,
                 "segments": len(segments),
                 "note": "Procedural Markov-conditioned symbolic generation; not a claim of trained artist imitation.",
             },
+            key_signatures=tuple(key_signatures),
         )
