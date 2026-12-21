@@ -191,6 +191,28 @@ class ContinuousCompositionTests(unittest.TestCase):
                 {"bar": 8, "key": "G", "mode": "unsupported"},
             ])
 
+    def test_modulation_emits_midi_key_signature_metadata(self):
+        schedule = [{"bar": 8, "key": "G", "mode": "major", "decision_seed": 3}]
+        composer = ContinuousComposer(self.config(), segment_bars=8,
+                                      modulation_schedule=schedule)
+        song = composer.generate_finite(16)
+        self.assertEqual([(event.tick, event.key, event.mode) for event in song.key_signatures],
+                         [(0, "C", "natural_minor"), (8 * self.config().ticks_per_bar, "G", "major")])
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "modulated.mid"
+            write_midi(song, path)
+            parsed = read_midi(path)
+        signatures = [event for event in parsed.tracks[0]["events"]
+                      if event["type"] == "key_signature"]
+        self.assertEqual(len(signatures), 2)
+        self.assertEqual(signatures[0], {
+            "tick": 0, "type": "key_signature", "sharps_flats": -3, "mode": "minor",
+        })
+        self.assertEqual(signatures[1], {
+            "tick": 8 * self.config().ticks_per_bar, "type": "key_signature",
+            "sharps_flats": 1, "mode": "major",
+        })
+
 
 if __name__ == "__main__":
     unittest.main()
