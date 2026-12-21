@@ -181,14 +181,6 @@ def write_midi(song: Song, path: str | Path) -> Path:
         is_minor = signature.mode in ("natural_minor", "harmonic_minor", "melodic_minor")
         signature_pc = (tonic_pc + 3) % 12 if is_minor else tonic_pc
         sf = fifths_by_pc[signature_pc]
-        conductor.append((signature.tick,0,_meta(0x59,bytes([sf & 0xFF,1 if is_minor else 0]))))
-    fifths_by_pc = {0: 0, 7: 1, 2: 2, 9: 3, 4: 4, 11: 5, 6: 6, 1: 7,
-                    5: -1, 10: -2, 3: -3, 8: -4}
-    for signature in song.key_signatures:
-        tonic_pc = parse_key(signature.key)
-        is_minor = signature.mode in ("natural_minor", "harmonic_minor", "melodic_minor")
-        signature_pc = (tonic_pc + 3) % 12 if is_minor else tonic_pc
-        sf = fifths_by_pc[signature_pc]
         conductor.append((signature.tick, 0, _meta(0x59, bytes([sf & 0xFF, 1 if is_minor else 0]))))
     tracks=[_track_chunk(conductor)]
     for track in song.tracks:
