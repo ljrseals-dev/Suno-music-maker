@@ -26,17 +26,23 @@
 ## Verification
 
 - GitHub Actions workflow: SMM Core CI.
-- Run 50697967867, head SHA 1b5e98658e9ef97fc4b91c7e3b8ad00a7623d7a4:
-  Python 3.12 source/test compilation passed; unit tests were running at last
-  observation. Python 3.10 setup was still running at last observation.
-- Subsequent documentation changes require checking the final-head CI.
+- Run 50698200104, head SHA f16c20f9ee405b1a09c24d987b07973cc2dbe571:
+  Python 3.10 and 3.12 full CI passed, including unit tests, CLI smoke tests,
+  MIDI corpus smoke tests, and wheel build.
+- Run 50698287499, head SHA 23320ab69311c77a794f3e07035b06078822e92c:
+  Python 3.10 and 3.12 full CI passed, including the new 32/64/128-bar
+  modulated checkpoint-continuation matrix.
+- Run 50698405326, head SHA b9f393c125fde32f0c81776fc526b659954375ac:
+  Mido parser test and test-extra dependency are queued/running at last
+  observation; no result is claimed yet.
 - Local execution: NOT RUN; the container could not resolve github.com, so the
   repository could not be cloned for local tests.
 
 ## Not implemented / NOT RUN
 
-- Third-party independent MIDI parser and complete discrepancy report.
-- Dedicated 32/64/128-bar deterministic acceptance matrix.
+- Mido-based independent MIDI test is implemented; final-head CI is pending.
+- Full event-by-event MIDI discrepancy report remains incomplete.
+- Dedicated 32/64/128-bar modulation continuation tests passed in run 50698287499.
 - Generalized per-instrument generator adapter interface.
 - Composer-level scheduler cancellation/replacement and persistent
   cross-segment pending queue.
