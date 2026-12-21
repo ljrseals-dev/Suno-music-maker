@@ -16,8 +16,9 @@
   pitch vocabulary used by applicable instrument generators.
 - Shared segment scheduler receives instrument note-on/off, chord, section,
   tempo, and modulation events. Scheduler-ordered notes feed Song/MIDI.
-- Scheduler snapshot, C13 context, modulation records, and RNG state are
-  retained in JSON checkpoint arrangement state.
+- C13 context, modulation records, an empty versioned pending-scheduler queue,
+  and RNG state are retained in JSON checkpoint arrangement state. Completed
+  segment events are drained and returned through CompositionSegment.
 - MIDI key-signature meta events are written and parsed by read_midi.
 - Focused tests were written for generated tonal change, modulation checkpoint
   continuation, scheduler categories, and MIDI key-signature round trip.
