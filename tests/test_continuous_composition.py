@@ -221,6 +221,60 @@ class ContinuousCompositionTests(unittest.TestCase):
             "sharps_flats": 1, "mode": "major",
         })
 
+    def test_32_64_128_bar_modulated_checkpoint_continuation(self):
+        config = self.config()
+        for total_bars in (32, 64, 128):
+            schedule = [
+                {"bar": 8, "key": "G", "mode": "major", "phrase_position": 3, "decision_seed": 8008},
+                {"bar": 24, "key": "E", "mode": "natural_minor", "phrase_position": 3, "decision_seed": 2424},
+            ]
+            if total_bars >= 64:
+                schedule.append({"bar": 40, "key": "C", "mode": "major",
+                                 "phrase_position": 3, "decision_seed": 4040})
+            if total_bars >= 128:
+                schedule.extend([
+                    {"bar": 72, "key": "D", "mode": "dorian",
+                     "phrase_position": 3, "decision_seed": 7272},
+                    {"bar": 96, "key": "F", "mode": "major",
+                     "phrase_position": 3, "decision_seed": 9696},
+                ])
+            with self.subTest(bars=total_bars):
+                uninterrupted = ContinuousComposer(
+                    config, segment_bars=8, modulation_schedule=schedule,
+                )
+                expected_parts = [
+                    uninterrupted.generate_segment(8)
+                    for _ in range(total_bars // 8)
+                ]
+                segmented = ContinuousComposer(
+                    config, segment_bars=16, modulation_schedule=schedule,
+                )
+                actual_parts = [segmented.generate_segment(16)]
+                with tempfile.TemporaryDirectory() as temp:
+                    checkpoint = Path(temp) / f"modulated-{total_bars}.json"
+                    segmented.checkpoint(str(checkpoint))
+                    resumed = ContinuousComposer.resume_from_checkpoint(
+                        config, str(checkpoint), segment_bars=8,
+                        modulation_schedule=schedule,
+                    )
+                    actual_parts.extend(
+                        resumed.generate_segment(8)
+                        for _ in range((total_bars - 16) // 8)
+                    )
+                expected_notes = tuple(note for part in expected_parts for note in part.notes)
+                actual_notes = tuple(note for part in actual_parts for note in part.notes)
+                expected_chords = tuple(chord for part in expected_parts for chord in part.chords)
+                actual_chords = tuple(chord for part in actual_parts for chord in part.chords)
+                self.assertEqual(actual_notes, expected_notes)
+                self.assertEqual(actual_chords, expected_chords)
+                self.assertEqual(resumed.state.to_dict(), uninterrupted.state.to_dict())
+                self.assertEqual(
+                    resumed.c13_context.modulation_history,
+                    uninterrupted.c13_context.modulation_history,
+                )
+                self.assertEqual(len(resumed.c13_context.modulation_history),
+                                 len(schedule))
+
 
 if __name__ == "__main__":
     unittest.main()
