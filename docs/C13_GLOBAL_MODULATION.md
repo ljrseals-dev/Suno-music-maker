@@ -27,10 +27,44 @@ built on the destination tonic with quality appropriate to its mode. The
 planner records actual pitch classes in each chord descriptor; it does not
 claim MIDI integration merely from this plan.
 
-## Explicit limitations
+## ContinuousComposer integration
 
-At this stage this module is a functional planning and context-transition
-component. ContinuousComposer consumption, shared-scheduler routing, generated
-instrument-note retuning, MIDI key-signature encoding, independent MIDI
-round-trip comparison, and 32/64/128-bar modulation continuation remain
-separate acceptance gates until end-to-end tests demonstrate them.
+ContinuousComposer accepts an optional `modulation_schedule` argument. Each
+entry identifies a zero-based bar, destination key and mode, and may include
+phrase position, desired tension, and an explicit decision seed. The schedule
+is validated for supported modes, bounded length, and strictly increasing
+bar positions. It participates in the composer configuration fingerprint.
+
+Example:
+
+```python
+schedule = [
+    {"bar": 8, "key": "G", "mode": "major", "phrase_position": 3},
+    {"bar": 24, "key": "E", "mode": "natural_minor", "phrase_position": 3},
+]
+composer = ContinuousComposer(config, modulation_schedule=schedule)
+song = composer.generate_finite(32)
+```
+
+At each scheduled bar, the planner updates the shared C13 context and legacy
+CompositionState tonal fields before harmony and instrument notes are generated.
+The active scale is recalculated. Chord roots and triad qualities are derived
+from that active scale, and applicable piano, bass, lead, guitar and pad
+generators use the new harmony. The applied transition is included in the
+modulation history and scheduler event stream. Song provenance records the
+initial/final tonal centers and complete bounded transition records.
+
+MIDI export emits a key-signature meta event for the initial key and each
+modulation. The full mode is retained in Song provenance because SMF key
+signature metadata represents major/minor only.
+
+## Current acceptance boundaries
+
+The schedule-driven path and checkpoint continuation are implemented and
+focused tests exist for actual generated note/chord changes. CI evidence for
+the dedicated 32/64/128-bar modulation continuation matrix is pending.
+The planner does not yet implement a full scored chord-progression bridge
+with audible preparation bars for every strategy; the current generated
+harmony switches to the destination scale at the scheduled bar. A third-party
+MIDI parser, full discrepancy report, CLI commands, and external playback
+validation remain open.
