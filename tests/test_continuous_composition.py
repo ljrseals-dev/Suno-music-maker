@@ -275,6 +275,49 @@ class ContinuousCompositionTests(unittest.TestCase):
                 self.assertEqual(len(resumed.c13_context.modulation_history),
                                  len(schedule))
 
+    def test_modulated_midi_with_independent_mido_parser(self):
+        import mido
+
+        schedule = [{"bar": 8, "key": "G", "mode": "major", "decision_seed": 1818}]
+        composer = ContinuousComposer(self.config(), segment_bars=8,
+                                      modulation_schedule=schedule)
+        song = composer.generate_finite(16)
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "independent-roundtrip.mid"
+            write_midi(song, path)
+            parsed = mido.MidiFile(str(path))
+
+        conductor = parsed.tracks[0]
+        absolute = 0
+        key_events = []
+        for message in conductor:
+            absolute += message.time
+            if message.type == "key_signature":
+                key_events.append((absolute, message.key))
+        self.assertEqual(key_events, [
+            (0, "Cm"), (8 * self.config().ticks_per_bar, "G"),
+        ])
+
+        expected = sorted(
+            (note.start, note.duration, note.pitch, note.velocity, note.channel)
+            for track in song.tracks for note in track.notes
+        )
+        actual = []
+        for midi_track in parsed.tracks[1:]:
+            absolute = 0
+            active = {}
+            for message in midi_track:
+                absolute += message.time
+                if message.type == "note_on" and message.velocity > 0:
+                    key = (message.channel, message.note)
+                    active.setdefault(key, []).append((absolute, message.velocity))
+                elif message.type == "note_off" or (message.type == "note_on" and message.velocity == 0):
+                    key = (message.channel, message.note)
+                    starts = active.get(key, [])
+                    self.assertTrue(starts, f"unmatched note-off: {message}")
+                    start, velocity = starts.pop(0)
+                    actual.append((start, absolute - start, message.note, velocity, message.channel))
+        self.assertEqual(sorted(actual), expected)
 
 if __name__ == "__main__":
     unittest.main()
