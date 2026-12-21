@@ -14,6 +14,16 @@ modulation boundary.
 
 ## Not yet verified
 
-Dedicated 32-, 64-, and 128-bar modulation continuation acceptance runs,
-independent event-stream/MIDI equivalence reports, and cross-version
-checkpoint fixture verification remain NOT RUN.
+Dedicated 32-, 64-, and 128-bar modulated uninterrupted-versus-resumed tests
+are implemented. They compare complete note/chord streams, final serialized
+CompositionState, and modulation history across a 16-bar checkpoint and a
+different post-resume segment size.
+
+GitHub Actions run 50698287499 on commit
+23320ab69311c77a794f3e07035b06078822e92c passed on Python 3.10 and Python 3.12,
+including the 32/64/128-bar modulation continuation matrix. Final-head CI
+after the additional Mido parser test is still pending.
+
+Independent MIDI/event-stream equivalence beyond the focused Mido note and key
+signature assertions, and cross-version checkpoint fixture verification,
+remain open.
