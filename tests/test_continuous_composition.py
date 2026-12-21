@@ -149,6 +149,10 @@ class ContinuousCompositionTests(unittest.TestCase):
                       if note.start >= 8 * self.config().ticks_per_bar and note.channel not in (6, 9)]
         self.assertTrue(post_notes)
         self.assertTrue(all(note.pitch % 12 in g_major for note in post_notes))
+        scheduled = composer.state.arrangement_state["scheduler_state"]["events"]
+        categories = {event["kind"] for event in scheduled}
+        self.assertTrue({"NOTE_ON", "NOTE_OFF", "CHORD_CHANGE", "SECTION_CHANGE", "MODULATION"} <= categories)
+        self.assertEqual(len({event["event_id"] for event in scheduled}), len(scheduled))
 
     def test_modulated_checkpoint_resume_matches_uninterrupted_output(self):
         schedule = [{
@@ -179,6 +183,10 @@ class ContinuousCompositionTests(unittest.TestCase):
         self.assertEqual(resumed.state.current_key, "G")
         self.assertEqual(resumed.state.current_mode, "major")
         self.assertEqual(resumed.state.rng_state, uninterrupted.state.rng_state)
+        self.assertEqual(
+            resumed.state.arrangement_state["scheduler_state"],
+            uninterrupted.state.arrangement_state["scheduler_state"],
+        )
 
     def test_modulation_schedule_rejects_unordered_or_invalid_transitions(self):
         with self.assertRaises(ValueError):
