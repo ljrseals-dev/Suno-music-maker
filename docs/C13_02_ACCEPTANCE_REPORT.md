@@ -40,16 +40,22 @@
 
 ## Not implemented / NOT RUN
 
-- Mido-based independent MIDI test is implemented; final-head CI is pending.
-- Full event-by-event MIDI discrepancy report remains incomplete.
-- Dedicated 32/64/128-bar modulation continuation tests passed in run 50698287499.
+- Full event-by-event MIDI discrepancy report across every track, metadata
+  transition, same-tick ordering, and section boundary.
 - Generalized per-instrument generator adapter interface.
 - Composer-level scheduler cancellation/replacement and persistent
   cross-segment pending queue.
 - Full CLI command set requested by C13-02.
 - Exhaustive C11/C12 compatibility tests on the final head.
-- Final-head Python 3.10 and Python 3.12 CI.
+- Final-head Python 3.10 and Python 3.12 CI after the Mido test addition.
 - External DAW/player playback validation.
+
+## NOT RUN
+
+- Local test execution: NOT RUN (container could not resolve github.com).
+- External DAW/player playback: NOT RUN.
+- Manual listening/subjective musical review: NOT RUN.
+- Full independent discrepancy report: NOT RUN.
 
 ## Acceptance decision
 
