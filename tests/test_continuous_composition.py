@@ -149,7 +149,7 @@ class ContinuousCompositionTests(unittest.TestCase):
                       if note.start >= 8 * self.config().ticks_per_bar and note.channel not in (6, 9)]
         self.assertTrue(post_notes)
         self.assertTrue(all(note.pitch % 12 in g_major for note in post_notes))
-        scheduled = composer.state.arrangement_state["scheduler_state"]["events"]
+        scheduled = composer.scheduler.to_dict()["events"]
         categories = {event["kind"] for event in scheduled}
         self.assertTrue({"NOTE_ON", "NOTE_OFF", "CHORD_CHANGE", "SECTION_CHANGE", "MODULATION"} <= categories)
         self.assertEqual(len({event["event_id"] for event in scheduled}), len(scheduled))
