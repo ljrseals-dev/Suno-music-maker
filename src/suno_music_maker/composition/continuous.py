@@ -285,7 +285,8 @@ class ContinuousComposer:
         third = self.scale[(degree + 2) % len(self.scale)]
         fifth = self.scale[(degree + 4) % len(self.scale)]
         intervals = ((third - root_pc) % 12, (fifth - root_pc) % 12)
-        quality = "maj" if intervals == (4, 7) else "min" if intervals == (3, 7) else "dim" if intervals == (3, 6) else "maj"
+        quality = ("maj" if intervals == (4, 7) else "min" if intervals == (3, 7)
+                   else "dim" if intervals == (3, 6) else "aug" if intervals == (4, 8) else "maj")
         source_quality = quality
         substitution = None
         if (self.harmonic_substitution_probability > 0.0
