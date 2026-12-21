@@ -530,7 +530,14 @@ class ContinuousComposer:
             )
             for event in ordered_events if event.kind == "NOTE_ON"
         ), key=lambda n: (n.start, n.channel, n.pitch)))
-        self.state.arrangement_state["scheduler_state"] = self.scheduler.to_dict()
+        # The segment has been fully drained into CompositionSegment. Persist
+        # an empty, versioned pending queue so checkpoints remain independent
+        # of the caller's segment size while still validating scheduler restore.
+        self.state.arrangement_state["scheduler_state"] = {
+            "schema": "smm.c13.global-event-scheduler.v1",
+            "max_events": self.scheduler.max_events,
+            "events": [],
+        }
         self.state.rng_state = list(self.rng.getstate())
         self.state.validate_state()
         return CompositionSegment(start_tick, self.state.current_tick,
