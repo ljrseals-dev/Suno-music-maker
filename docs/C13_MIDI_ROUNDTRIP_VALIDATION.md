@@ -15,5 +15,12 @@ meter, key signature, and section boundary. read_midi is a separate parser
 from the scheduler but is maintained by this repository; it is not a
 third-party independent MIDI implementation.
 
-Third-party parser validation: NOT RUN.
-Full discrepancy report: NOT IMPLEMENTED.
+A test-only optional dependency on Mido has now been added. The new integration
+test parses the exported modulated file through Mido (not read_midi), checks
+absolute key-signature event positions and names, reconstructs note-on/note-off
+pairs, and compares pitch, velocity, duration, channel, and absolute tick with
+the source Song. Final-head CI for this test is pending.
+
+The complete discrepancy report still needs to cover all conductor metadata,
+track/program identity, same-tick ordering, section boundaries, and every
+possible malformed/edge event.
